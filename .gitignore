@@ -1,3 +1,26 @@
+# Copyright 2026 DLYog Lab Research Services LLC
+# SPDX-License-Identifier: Apache-2.0
+data/
+runs/
+af.db
+__pycache__/
+af.json
+*.egg-info/
+models/
+.DS_Store
+.secret
+out/
+ui/.venv/
+ui/logs/
+ui/.service.pid
+logs/
+af.db-*
+.study-workspaces/
+.study-logs/
+campaigns/
+profiles/climbmix-nki/
+
+# Python (GitHub template)
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
@@ -159,9 +182,6 @@ ENV/
 env.bak/
 venv.bak/
 
-# Conda environments
-conda-meta/
-
 # Spyder project settings
 .spyderproject
 .spyproject
@@ -221,3 +241,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Demo video: raw recordings, screenshots and audio contain machine names and paths; frames and
+# the video are build outputs (publish the video as a release asset, not in git)
+demo/recordings/
+demo/shots/
+demo/audio/
+demo/video/frames/
+demo/video/preview/
+demo/video/img/
+demo/video/scenes.js
+demo/*.mp4
+demo/qa/
+demo/*.srt
+conda-meta/

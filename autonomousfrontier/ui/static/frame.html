@@ -1,0 +1,25 @@
+<!-- Copyright 2026 DLYog Lab Research Services LLC. SPDX-License-Identifier: Apache-2.0 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control Center</title>
+<link rel="stylesheet" href="/static/app.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header id="topbar" data-actions='<a class="pill light" id="standalone" target="_blank">Open on its own</a>'></header>
+<script src="/static/nav.js"></script>
+
+<iframe id="doc" class="doc-frame" title="documentation"></iframe>
+<script>
+  // /help and /cli show the matching page from /static/docs inside the Control Center.
+  const pages = { "/start": "start.html", "/help": "help.html", "/cli": "cli-reference.html" };
+  const page = pages[location.pathname] || "help.html";
+  const src = "/static/docs/" + page + location.hash;
+  document.getElementById("doc").src = src;
+  document.getElementById("standalone").href = src;
+</script>
+</body>
+</html>

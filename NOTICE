@@ -1,0 +1,11 @@
+AutonomousFrontier
+Copyright 2026 DLYog Lab Research Services LLC. All Rights Reserved.
+
+Created by Tarun Kumar Chawdhury.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes software from the AWS Neuron trainium-frontier starter kit
+(train.py, prepare.py and tokenizers/tokenizer_8192.zip):
+Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+Licensed under the Apache License, Version 2.0. The original license and notice are in
+third_party/aws-trainium-frontier/, with a list of the changes made.

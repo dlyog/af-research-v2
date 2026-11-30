@@ -1,0 +1,48 @@
+<!-- Copyright 2026 DLYog Lab Research Services LLC. SPDX-License-Identifier: Apache-2.0 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiments · Control Center</title>
+<link rel="stylesheet" href="/static/app.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header id="topbar"></header>
+<script src="/static/nav.js"></script>
+<main>
+  <section class="hero compact">
+    <div>
+      <div class="eyebrow">EXPERIMENTS</div>
+      <h1>Every run, and what it changed</h1>
+      <p class="lede">Runs are compared only with runs of the same training profile and metric. Click a run for its settings,
+        code changes against its parent, metrics, notes and log.</p>
+    </div>
+  </section>
+
+  <div class="filters">
+    <select id="f-task"></select>
+    <select id="f-node"><option value="">all nodes</option></select>
+    <select id="f-status"><option value="">any status</option><option>done</option><option>running</option>
+      <option>failed</option><option>lost</option></select>
+    <input id="f-q" class="field inline" placeholder="search run name or message">
+    <span class="count" id="count"></span>
+  </div>
+
+  <div class="split">
+    <div class="card flush"><div class="table-wrap"><table class="data" id="runs"></table></div></div>
+    <div class="card detail" id="detail"><div class="note">Select a run to see its details.</div></div>
+  </div>
+
+  <section class="card explorer">
+    <div class="card-head"><div><div class="card-title">Setting explorer</div>
+      <div class="card-sub">Every value of a setting tried in this profile, against the score.</div></div>
+      <select id="setting" class="push"></select></div>
+    <div class="chart tall"><canvas id="tried-chart"></canvas></div>
+    <div class="table-wrap"><table class="data" id="tried-table"></table></div>
+  </section>
+</main>
+<script src="/static/experiments.js"></script>
+</body>
+</html>

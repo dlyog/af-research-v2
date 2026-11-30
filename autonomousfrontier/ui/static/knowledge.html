@@ -1,0 +1,72 @@
+<!-- Copyright 2026 DLYog Lab Research Services LLC. SPDX-License-Identifier: Apache-2.0 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge · Control Center</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header id="topbar"></header>
+<script src="/static/nav.js"></script>
+<main>
+  <section class="hero compact">
+    <div>
+      <div class="eyebrow">KNOWLEDGE</div>
+      <h1>What every run has taught us</h1>
+      <p class="lede">Two kinds of knowledge, both read by agents before they choose an experiment.
+        <b>Distilled knowledge</b>: Tables of Knowledge imported, pulled from a knowledge server, or made here with
+        <code>af knowledge distill</code>, each with the workload it was learned on. <b>Learned here</b>: every finished
+        run in this workspace, updated after each one: which settings and code changed against its parent, and how
+        the score moved.</p>
+    </div>
+  </section>
+
+  <div class="filters"><div class="chips" id="tk-platforms" style="margin:0"></div>
+    <label class="push muted"><input type="checkbox" id="tk-all"> low-confidence rows too</label></div>
+  <section id="tables"></section>
+
+  <h2 class="section-title">Learned here <span class="muted">· updates after every run in this workspace</span></h2>
+  <div class="filters"><select id="profile"></select><div class="chips" id="platforms" style="margin:0"></div></div>
+  <section class="tiles six" id="tiles"></section>
+
+  <div class="split">
+    <div class="card flush">
+      <div class="card-head pad"><div><div class="card-title">Settings</div>
+        <div class="card-sub">How often each setting was changed, how often that helped, and the best and mean effect.
+          Effect is the score change against the parent run; negative helped. Click a row for every value tried.</div></div></div>
+      <div class="table-wrap"><table class="data compact" id="settings"></table></div>
+    </div>
+    <div class="card detail" id="setting-detail">
+      <div class="card-title">Pick a setting</div>
+      <p class="muted">Its value changes, how many times each was tried, and the effect.</p>
+    </div>
+  </div>
+
+  <div class="card flush" style="margin-top:20px">
+    <div class="card-head pad"><div><div class="card-title">Code changes</div>
+      <div class="card-sub">Code blocks changed against the parent run, ordered by effect. <i>retuned</i>: only numbers
+        changed; <i>changed</i>: the code itself.</div></div>
+      <label class="push muted"><input type="checkbox" id="helped" checked> only those that helped</label></div>
+    <div class="table-wrap"><table class="data compact" id="code"></table></div>
+  </div>
+
+  <div class="card flush" style="margin-top:20px">
+    <div class="card-head pad"><div><div class="card-title">Notes and checks</div>
+      <div class="card-sub">What people and agents wrote down, and kernel or numerical checks made outside full runs.</div></div></div>
+    <div class="table-wrap"><table class="data compact" id="notes"></table></div>
+  </div>
+
+  <div class="card flush" style="margin-top:20px">
+    <div class="card-head pad"><div><div class="card-title">How memory is used</div>
+      <div class="card-sub">Every read of memory by an agent or a person (who, what, rows returned), feedback, and the
+        runs that followed, newest first. Refreshes every 15 s.</div></div>
+      <select id="trace-filter" class="push"><option value="">everything</option><option value="read">memory reads</option>
+        <option value="feedback">feedback</option><option value="run">runs</option></select></div>
+    <div class="table-wrap"><table class="data compact" id="trace"></table></div>
+  </div>
+</main>
+<script src="/static/knowledge.js"></script>
+</body>
+</html>

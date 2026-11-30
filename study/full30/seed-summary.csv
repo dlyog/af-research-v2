@@ -1,0 +1,3 @@
+# Copyright 2026 DLYog Lab Research Services LLC. SPDX-License-Identifier: Apache-2.0
+hypothesis,node,agent,condition,source_workspace,source_run,initialization_seeds,n,mean_bpb,sample_sd_bpb,min_bpb,max_bpb
+H3,dgx-gb10,codex,knowledge (Codex),af-codex-dgx-v2,r003,42;43,2,1.0900560000000001,0.0006420529573174777,1.089602,1.09051

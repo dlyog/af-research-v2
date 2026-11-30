@@ -1,0 +1,20 @@
+Lessons from a month on Trainium2
+
+We trained language models on AWS Trainium2 continuously for a month and recorded every run. These observations shaped
+AutonomousFrontier.
+
+Measure at the length you will train. In 5-minute runs a 1,024-wide model looked worse than a 512-wide one
+ (1.2874 against 1.2371 bits per byte). Given 30 minutes, the wider model reached 1.0976. Short runs favor small models.
+
+Measure on the hardware you will use. One core is not four cores, and a GPU is not Trainium. Compare runs on
+ the same hardware, which is why every run records its node type.
+
+Fix the data before the model. Removing padding gave the largest single improvement.
+
+Speed is quality. With a fixed time budget, every extra token per second is more training. Reducing data
+ movement and fusing operations raised the score as surely as changing the model.
+
+Keep shapes fixed on Trainium. Compilation is per shape; stable shapes compile once.
+
+Most experiments do not help. Recording all of them, failures included, is what stops an agent from trying
+ the same idea twice.

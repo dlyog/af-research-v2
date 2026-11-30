@@ -1,0 +1,51 @@
+{
+  "copyright": "Copyright 2026 DLYog Lab Research Services LLC. SPDX-License-Identifier: Apache-2.0",
+  "captured_utc": "2026-10-04T22:53:05.720043+00:00",
+  "node": "aws-trn2",
+  "workspace": "af-nanogpt-port-v2",
+  "run": "r003",
+  "local_db_source_sha": "0f0dc0d2a74ac764",
+  "observation": "Read-only live process maps and device descriptors; not signed execution attestation",
+  "workers": [
+    {
+      "pid": 1503344,
+      "native_libraries": [
+        "libnrt.so.2.34.10.0",
+        "libnrtucode_extisa.so"
+      ],
+      "neuron_device_fds": [
+        "/dev/neuron0"
+      ]
+    },
+    {
+      "pid": 1503345,
+      "native_libraries": [
+        "libnrt.so.2.34.10.0",
+        "libnrtucode_extisa.so"
+      ],
+      "neuron_device_fds": [
+        "/dev/neuron0"
+      ]
+    },
+    {
+      "pid": 1503346,
+      "native_libraries": [
+        "libnrt.so.2.34.10.0",
+        "libnrtucode_extisa.so"
+      ],
+      "neuron_device_fds": [
+        "/dev/neuron0"
+      ]
+    },
+    {
+      "pid": 1503347,
+      "native_libraries": [
+        "libnrt.so.2.34.10.0",
+        "libnrtucode_extisa.so"
+      ],
+      "neuron_device_fds": [
+        "/dev/neuron0"
+      ]
+    }
+  ]
+}

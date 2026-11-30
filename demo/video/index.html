@@ -1,0 +1,251 @@
+<!doctype html>
+<!-- Copyright 2026 DLYog Lab Research Services LLC. SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AutonomousFrontier Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --fg: #0b0b0c; --muted: #5b6070; --line: #e6e7eb; --accent: #ff7a1a; --accent2: #6b5bff;
+          --term-bg: #0f1115; --term-fg: #e8e9ec; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #fff; color: var(--fg);
+               font-family: Inter, system-ui, sans-serif; }
+  #brand { position: absolute; top: 34px; left: 64px; font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
+  #brand span { color: var(--muted); font-weight: 500; }
+  #step { position: absolute; top: 36px; right: 64px; font-size: 20px; color: var(--muted); font-weight: 500; }
+  #progress { position: absolute; top: 0; left: 0; height: 5px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+  .scene { position: absolute; inset: 96px 64px 150px 64px; display: none; }
+  .scene.on { display: block; }
+  h1.big { font-size: 96px; font-weight: 800; letter-spacing: -.035em; line-height: 1.02; }
+  h2 { font-size: 54px; font-weight: 800; letter-spacing: -.025em; margin-bottom: 26px; }
+  .sub { font-size: 34px; color: var(--muted); margin-top: 26px; line-height: 1.35; max-width: 1500px; }
+  .grad { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; color: transparent; }
+  .bullets li { list-style: none; font-size: 38px; line-height: 1.3; margin: 0 0 26px 0; padding-left: 46px; position: relative;
+                opacity: 0; transform: translateY(14px); transition: none; }
+  .bullets li::before { content: ""; position: absolute; left: 0; top: 16px; width: 18px; height: 18px; border-radius: 5px;
+                        background: linear-gradient(135deg, var(--accent), var(--accent2)); }
+  .bullets li b { font-weight: 700; }
+  .term { position: absolute; left: 0; right: 0; top: 84px; bottom: 0; background: var(--term-bg); border-radius: 18px;
+          box-shadow: 0 30px 80px rgba(10, 12, 30, .25); overflow: hidden; }
+  .term .bar { height: 46px; background: #1b1e25; display: flex; align-items: center; padding: 0 18px; gap: 9px; }
+  .term .bar i { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+  .term .bar .t { color: #9aa0ad; font: 500 17px Inter; margin-left: 14px; }
+  .term pre { color: var(--term-fg); font: 400 19.5px/1.42 "JetBrains Mono", monospace; padding: 18px 26px; white-space: pre; }
+  .skip { position: absolute; right: 26px; top: 64px; background: rgba(255, 122, 26, .95); color: #fff; font: 700 22px Inter;
+          padding: 8px 16px; border-radius: 10px; display: none; }
+  .shot { position: absolute; left: 0; right: 0; top: 84px; bottom: 0; display: flex; justify-content: center; align-items: flex-start; }
+  .shot img { max-width: 100%; max-height: 100%; border-radius: 16px; border: 1px solid var(--line);
+              box-shadow: 0 30px 80px rgba(10, 12, 30, .18); }
+  .loop { display: flex; gap: 22px; margin-top: 50px; align-items: stretch; }
+  .loop div { flex: 1; border: 2px solid var(--line); border-radius: 18px; padding: 26px 24px; font-size: 27px; line-height: 1.3;
+              opacity: 0; }
+  .loop div b { display: block; font-size: 31px; margin-bottom: 10px; }
+  .loop div.hl { border-color: var(--accent); }
+  table.res { border-collapse: collapse; font-size: 32px; margin-top: 18px; }
+  table.res td, table.res th { padding: 14px 30px; border-bottom: 1px solid var(--line); text-align: left; }
+  table.res th { color: var(--muted); font-weight: 600; font-size: 24px; text-transform: uppercase; letter-spacing: .04em; }
+  table.res td.num { font-family: "JetBrains Mono", monospace; }
+  table.res tr { opacity: 0; }
+  .good { color: #0a8f4a; font-weight: 700; }
+  /* charts: orange = SQL memory (af), purple = Markdown and files; validated for CVD on white */
+  :root { --sql: #e8650a; --md: #5b4bea; --grid: #ececef; --ink2: #5b6070; }
+  .hero { font-size: 150px; font-weight: 800; letter-spacing: -.04em; line-height: 1; margin-top: 10px; }
+  .hero-sub { font-size: 34px; color: var(--ink2); margin: 14px 0 44px; }
+  .hbar { display: grid; grid-template-columns: 470px 1fr; align-items: center; gap: 24px; margin: 22px 0; font-size: 30px; }
+  .hbar .track { height: 30px; position: relative; }
+  .hbar .fill { height: 30px; border-radius: 0 6px 6px 0; }
+  .hbar .val { position: absolute; top: -4px; font: 600 30px "JetBrains Mono", monospace; color: var(--fg); white-space: nowrap; }
+  .key { display: inline-block; width: 18px; height: 18px; border-radius: 4px; margin-right: 12px; vertical-align: -1px; }
+  .foot { position: absolute; left: 0; bottom: -6px; font-size: 21px; color: var(--ink2); max-width: 1500px; }
+  .tiles { display: flex; gap: 36px; margin-top: 150px; }
+  .tile { flex: 1; border: 2px solid var(--line); border-radius: 22px; padding: 36px 40px; opacity: 0; }
+  .tile .k { font-size: 28px; color: var(--ink2); font-weight: 600; }
+  .tile .v { font-size: 92px; font-weight: 800; letter-spacing: -.03em; margin-top: 12px; }
+  .tile .v .from { color: #9aa0ad; font-weight: 700; }
+  .tile .d { display: inline-block; margin-top: 14px; font: 700 28px Inter; color: #0a8f4a; background: #e9f7ef; padding: 6px 14px; border-radius: 10px; }
+  svg.lc text { font-family: Inter; fill: var(--ink2); }
+  .chips { margin-top: 64px; display: flex; gap: 18px; flex-wrap: wrap; }
+  .chips span { font: 600 28px Inter; padding: 14px 26px; border-radius: 999px; border: 2px solid var(--line); }
+  #caption { display: none; }   /* subtitles ship as a separate .srt file */
+  .code { margin-top: 30px; background: var(--term-bg); color: var(--term-fg); border-radius: 18px; padding: 30px 36px;
+          font: 400 26px/1.5 "JetBrains Mono", monospace; white-space: pre; box-shadow: 0 30px 80px rgba(10,12,30,.2); }
+  .code .c { color: #8b93a3; }
+  #caption-old { left: 160px; right: 160px; bottom: 40px; min-height: 84px; text-align: center;
+             font-size: 30px; line-height: 1.62; color: #fff; }
+  #caption span { background: rgba(12, 13, 18, .82); padding: 8px 18px; border-radius: 10px; box-decoration-break: clone;
+                  -webkit-box-decoration-break: clone; }
+  .c-dim { opacity: .55; } .c-bold { font-weight: 700; } .c-green { color: #5ad18a; } .c-cyan { color: #6cc9f0; }
+  .c-red { color: #ff6b6b; } .c-yellow { color: #f2c94c; }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="brand">AutonomousFrontier <span>· DLYog Lab Research Services</span></div>
+<div id="step"></div>
+<div id="stage"></div>
+<div id="caption"></div>
+<script src="scenes.js"></script>
+<script>
+// Everything on screen is a function of t (seconds): setTime(t) renders one exact frame.
+const S = window.SCENES, stage = document.getElementById("stage");
+const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+
+// -- terminal: replay a cast (events [t, "o", data]) up to a time, into lines with colors ----------
+const SGR = { "1": "c-bold", "2": "c-dim", "31": "c-red", "32": "c-green", "33": "c-yellow", "36": "c-cyan" };
+function prepareCast(cast, maxGap) {
+  // long waits become short ones; each is remembered so the frame can say how much time passed
+  let t = 0, prev = 0; const ev = [], skips = [];
+  for (const [at, , data] of cast.events) {
+    let gap = at - prev; prev = at;
+    if (gap > maxGap) { skips.push({ at: t + 0.2, real: gap }); gap = maxGap; }
+    t += gap; ev.push([t, data]);
+  }
+  return { ev, skips, length: t };
+}
+function screen(events, upto, rows) {
+  const lines = [[]]; let style = [];
+  const put = (ch) => lines[lines.length - 1].push([ch, style.join(" ")]);
+  for (const [at, data] of events) {
+    if (at > upto) break;
+    for (let i = 0; i < data.length; i++) {
+      const c = data[i];
+      if (c === "\x1b" && data[i + 1] === "[") {
+        const m = /^\x1b\[([0-9;]*)([A-Za-z])/.exec(data.slice(i));
+        if (m) { if (m[2] === "m") { for (const code of (m[1] || "0").split(";"))
+                   code === "0" || code === "" ? (style = []) : SGR[code] && style.push(SGR[code]); }
+                 i += m[0].length - 1; continue; }
+      }
+      if (c === "\n") lines.push([]);
+      else if (c === "\r") { if (data[i + 1] !== "\n") lines[lines.length - 1] = []; }
+      else put(c);
+    }
+  }
+  return lines.slice(-rows).map((l) => {
+    let html = "", cur = null, buf = "";
+    for (const [ch, cls] of l) { if (cls !== cur) { if (buf) html += cur ? `<span class="${cur}">${esc(buf)}</span>` : esc(buf); buf = ""; cur = cls; } buf += ch; }
+    if (buf) html += cur ? `<span class="${cur}">${esc(buf)}</span>` : esc(buf);
+    return html;
+  }).join("\n");
+}
+
+// -- a line chart: one y-axis, hairline grid, 3px lines, end markers with a surface ring, direct labels --
+function lineChart(s) {
+  const W = 1500, H = 560, L = 110, R = 260, T = 30, B = 70, xs = s.x, n = xs.length;
+  const [y0, y1] = s.yRange, X = (i) => L + (i * (W - L - R)) / (n - 1), Y = (v) => T + (H - T - B) * (1 - (v - y0) / (y1 - y0));
+  let g = "";
+  for (const v of s.yTicks) g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)" stroke-width="1"/>
+      <text x="${L - 18}" y="${Y(v) + 9}" text-anchor="end" font-size="24">${v}</text>`;
+  xs.forEach((x, i) => g += `<text x="${X(i)}" y="${H - B + 44}" text-anchor="middle" font-size="24">${x}</text>`);
+  g += `<text x="${(L + W - R) / 2}" y="${H + 8}" text-anchor="middle" font-size="24">${s.xLabel}</text>
+        <text x="${L - 18}" y="${T - 4}" text-anchor="end" font-size="22">${s.yLabel}</text>`;
+  for (const ser of s.series) {
+    const pts = ser.values.map((v, i) => `${X(i)},${Y(v)}`).join(" ");
+    g += `<polyline class="ln" points="${pts}" fill="none" stroke="var(--${ser.color})" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`;
+    ser.values.forEach((v, i) => g += `<circle class="pt" data-i="${i}" cx="${X(i)}" cy="${Y(v)}" r="7" fill="var(--${ser.color})" stroke="#fff" stroke-width="3"/>`);
+    const last = ser.values[n - 1];
+    g += `<g class="lab"><rect x="${X(n - 1) + 22}" y="${Y(last) - 12}" width="18" height="18" rx="4" fill="var(--${ser.color})"/>
+          <text x="${X(n - 1) + 50}" y="${Y(last) + 4}" font-size="27" style="fill:var(--fg);font-weight:600">${ser.name} ${ser.end}</text></g>`;
+  }
+  return `<svg class="lc" viewBox="0 0 ${W} ${H + 20}" width="${W}" height="${H + 20}" style="margin-top:30px">${g}</svg>`;
+}
+
+// -- build the scenes once -------------------------------------------------------------------------
+const els = S.scenes.map((s, k) => {
+  const d = document.createElement("div"); d.className = "scene"; stage.appendChild(d);
+  if (s.kind === "title") d.innerHTML = `<div style="margin-top:170px"><h1 class="big">${s.title}</h1><div class="sub">${s.sub || ""}</div>${s.chips ? `<div class="chips">${s.chips.map((c) => `<span>${c}</span>`).join("")}</div>` : ""}</div>`;
+  if (s.kind === "bullets") d.innerHTML = `<h2>${s.title}</h2><ul class="bullets">${s.items.map((x) => `<li>${x}</li>`).join("")}</ul>`;
+  if (s.kind === "loop") d.innerHTML = `<h2>${s.title}</h2><div class="sub" style="margin-top:0">${s.sub || ""}</div><div class="loop">${
+      s.items.map((x, i) => `<div class="${i === s.highlight ? "hl" : ""}"><b>${x[0]}</b>${x[1]}</div>`).join("")}</div>`;
+  if (s.kind === "results") d.innerHTML = `<h2>${s.title}</h2><table class="res"><tr>${s.head.map((h) => `<th>${h}</th>`).join("")}</tr>${
+      s.rows.map((r) => `<tr>${r.map((c, i) => `<td class="${i ? "num" : ""}">${c}</td>`).join("")}</tr>`).join("")}</table>${s.note ? `<div class="sub">${s.note}</div>` : ""}`;
+  if (s.kind === "bars") d.innerHTML = `<h2>${s.title}</h2><div class="hero grad">${s.hero}</div><div class="hero-sub">${s.heroSub}</div>${
+      s.bars.map((b) => `<div class="hbar"><div><span class="key" style="background:var(--${b.color})"></span>${b.label}</div>
+        <div class="track"><div class="fill" style="background:var(--${b.color});width:0"></div><span class="val">${b.text}</span></div></div>`).join("")}`;
+  if (s.kind === "tiles") d.innerHTML = `<h2>${s.title}</h2><div class="tiles">${s.tiles.map((x) =>
+      `<div class="tile"><div class="k">${x.label}</div><div class="v"><span class="from">${x.before}</span> → ${x.after}</div><div class="d">${x.delta}</div></div>`).join("")}</div>`;
+  if (s.kind === "lines") d.innerHTML = `<h2>${s.title}</h2><div class="sub" style="margin-top:0">${s.sub || ""}</div>${lineChart(s)}`;
+  if (s.foot) d.insertAdjacentHTML("beforeend", `<div class="foot">${s.foot}</div>`);
+  if (s.kind === "code") d.innerHTML = `<h2>${s.title}</h2><div class="sub" style="margin-top:0">${s.sub || ""}</div>${
+      s.blocks.map((b) => `<div class="code">${b}</div>`).join("")}`;
+  if (s.kind === "shot") d.innerHTML = `<h2>${s.title}</h2><div class="shot"><img src="${s.image}"></div>`;
+  if (s.kind === "cast") {
+    d.innerHTML = `<h2>${s.title}</h2><div class="term"><div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="t">${s.window || "Terminal — af-demo"}</span></div><pre></pre><div class="skip"></div></div>`;
+    s._casts = s.casts.map((c) => prepareCast(c, s.maxGap || 1.2));
+    s._length = s._casts.reduce((a, c) => a + c.length + 0.8, 0);
+  }
+  return d;
+});
+
+function setTime(t) {
+  const total = S.total;
+  document.getElementById("progress").style.width = `${Math.min(100, (t / total) * 100)}%`;
+  let k = S.scenes.findIndex((s) => t >= s.start && t < s.start + s.dur);
+  if (k < 0) k = t < 0 ? 0 : S.scenes.length - 1;
+  const s = S.scenes[k], local = t - s.start;
+  els.forEach((e, i) => e.classList.toggle("on", i === k));
+  document.getElementById("step").textContent = s.step || "";
+  // captions: the sentence being spoken
+  const cap = (s.captions || []).find((c) => local >= c.start && local < c.end);
+  document.getElementById("caption").innerHTML = cap ? `<span>${esc(cap.text)}</span>` : "";
+  const d = els[k];
+  if (s.kind === "bullets") d.querySelectorAll("li").forEach((li, i) => {
+    const at = (s.reveal && s.reveal[i] !== undefined) ? s.reveal[i] : 0.6 + i * (s.dur - 2) / s.items.length;
+    const p = Math.max(0, Math.min(1, (local - at) / 0.45));
+    li.style.opacity = p; li.style.transform = `translateY(${(1 - p) * 14}px)`;
+  });
+  if (s.kind === "loop") d.querySelectorAll(".loop div").forEach((x, i) => {
+    x.style.opacity = Math.max(0, Math.min(1, (local - 0.5 - i * 1.1) / 0.5));
+  });
+  if (s.kind === "results") d.querySelectorAll("tr").forEach((x, i) => {
+    x.style.opacity = i === 0 ? 1 : Math.max(0, Math.min(1, (local - 0.4 - i * 0.9) / 0.4));
+  });
+  if (s.kind === "bars") {
+    const p = Math.max(0, Math.min(1, (local - 1.2) / 1.6)), max = Math.max(...s.bars.map((b) => b.value));
+    d.querySelectorAll(".hbar").forEach((row, i) => {
+      const w = (s.bars[i].value / max) * 82 * (i === 0 ? p : Math.max(0, Math.min(1, (local - 3.4) / 1.2)));
+      row.querySelector(".fill").style.width = `${Math.max(w, w > 0 ? 0.4 : 0)}%`;
+      row.querySelector(".val").style.left = `calc(${Math.max(w, 0.4)}% + 18px)`;
+      row.querySelector(".val").style.opacity = w > 0 ? 1 : 0;
+    });
+    d.querySelector(".hero").style.opacity = Math.max(0, Math.min(1, (local - 4.6) / 0.6));
+    d.querySelector(".hero-sub").style.opacity = d.querySelector(".hero").style.opacity;
+  }
+  if (s.kind === "tiles") d.querySelectorAll(".tile").forEach((x, i) => {
+    x.style.opacity = Math.max(0, Math.min(1, (local - 0.8 - i * (s.stagger || 5)) / 0.6));
+  });
+  if (s.kind === "lines") {
+    const p = Math.max(0, Math.min(1, (local - 1) / 4)), n = s.x.length;
+    d.querySelectorAll(".ln").forEach((ln) => { const len = ln.getTotalLength(); ln.style.strokeDasharray = len; ln.style.strokeDashoffset = len * (1 - p); });
+    d.querySelectorAll(".pt").forEach((c) => c.style.opacity = +c.dataset.i <= p * (n - 1) + 0.01 ? 1 : 0);
+    d.querySelectorAll(".lab").forEach((l) => l.style.opacity = p >= 1 ? 1 : 0);
+  }
+  if (s.kind === "cast") {
+    // play the step's casts one after another, sped up evenly if they are longer than the narration
+    const speed = Math.max(1, s._length / Math.max(1, s.dur - 1.5));
+    let rem = local * speed, html = "", skip = null;
+    for (const c of s._casts) {
+      const upto = Math.min(rem, c.length);
+      html = screen(c.ev, upto, s.rows || 30);
+      if (rem < c.length) for (const sk of c.skips) if (upto >= sk.at && upto < sk.at + 1.6 * speed) skip = sk;
+      if (rem <= c.length + 0.8) break;
+      rem -= c.length + 0.8;
+    }
+    d.querySelector("pre").innerHTML = html;
+    const sk = d.querySelector(".skip");
+    sk.style.display = skip ? "block" : "none";
+    if (skip) sk.textContent = skip.real >= 90 ? `⏩ ${Math.round(skip.real / 60)} min later` : `⏩ ${Math.round(skip.real)} s later`;
+  }
+}
+window.setTime = setTime;
+setTime(0);
+// preview in a browser: plays in real time (?t=SECONDS to jump)
+if (!navigator.webdriver) {
+  const t0 = performance.now() - (parseFloat(new URLSearchParams(location.search).get("t")) || 0) * 1000;
+  const tick = () => { setTime((performance.now() - t0) / 1000); requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

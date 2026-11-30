@@ -1,0 +1,22 @@
+{
+  "profile": "aws-baseline",
+  "controller": {
+    "name": "my-laptop",
+    "database": "af.db"
+  },
+  "default_node": "dgx-gb10",
+  "execution_nodes": {
+    "dgx-gb10": {
+      "type": "cuda",
+      "subtype": "gb10",
+      "ssh": "you@dgx-spark",
+      "path": "/home/you/autonomous-frontier",
+      "activate": "source /home/you/autonomous-frontier/.venv/bin/activate",
+      "python": "python",
+      "command": "torchrun --standalone --nproc_per_node=1 {script}"
+    }
+  },
+  "settings": {
+    "TIME_BUDGET": 1800
+  }
+}

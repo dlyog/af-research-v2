@@ -1,0 +1,22 @@
+{
+  "profile": "aws-baseline",
+  "controller": {
+    "name": "my-laptop",
+    "database": "af.db"
+  },
+  "default_node": "linux-cpu",
+  "execution_nodes": {
+    "linux-cpu": {
+      "type": "cpu",
+      "subtype": "x86_64",
+      "ssh": "you@linux-box",
+      "path": "/home/you/autonomous-frontier",
+      "activate": "source /home/you/autonomous-frontier/.venv/bin/activate",
+      "python": "python3",
+      "command": "{python} {script}"
+    }
+  },
+  "settings": {
+    "TIME_BUDGET": 1800
+  }
+}

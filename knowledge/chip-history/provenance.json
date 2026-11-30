@@ -1,0 +1,31 @@
+{
+  "copyright": "Copyright 2026 DLYog Lab Research Services LLC",
+  "license": "SPDX-License-Identifier: Apache-2.0",
+  "builder_version": 1,
+  "source_sha256": "d1fed291010b1ffec4331a2e86d915d1add7a195cb9bd7c57adc155489ab5fb7",
+  "source_path": "~/Documents/Tranium-Hackathon/calude/trainium-frontier-claude/offline-analysis/experiments.db",
+  "source_experiments": 415,
+  "master_experiments": 1245,
+  "chips": [
+    "neuron",
+    "dgx",
+    "mlx"
+  ],
+  "code": {
+    "files": 1218,
+    "distinct_blobs": 811,
+    "source_coverage": {
+      "local_snapshot": 190,
+      "matches_recorded_md5": 205,
+      "missing": 20
+    }
+  },
+  "documentation": {
+    "nki": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/nki/index.html",
+    "cuda_attention": "https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html",
+    "mlx_lazy": "https://github.com/ml-explore/mlx/blob/main/docs/src/usage/lazy_evaluation.rst",
+    "mlx_memory": "https://github.com/ml-explore/mlx/blob/main/docs/src/usage/unified_memory.rst"
+  },
+  "method": "Deterministic per-row transfer hypotheses from original settings, parent comparisons and code annotations. No agent tokens or training. Target performance is unknown. Original tables are retained, with the original experiments table renamed neuron_source_experiments.",
+  "database_sha256": "d12ad57e8f0de6189771037ee237b6bbb1b4f0b379d26c00e9dc6f1dcb3fb5e6"
+}

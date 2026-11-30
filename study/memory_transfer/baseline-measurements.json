@@ -1,0 +1,70 @@
+{
+  "copyright": "Copyright 2026 DLYog Lab Research Services LLC",
+  "spdx_license_identifier": "Apache-2.0",
+  "description": "Historical original baselines used for this development pilot; costs are shared and excluded from search-attempt totals.",
+  "baselines": {
+    "af-full": {
+      "name": "r001",
+      "node": "aws-trn2",
+      "profile": "aws-baseline",
+      "status": "done",
+      "metric": 1.263187,
+      "seconds": 1526.0,
+      "started_at": "2026-10-04 13:08:23",
+      "finished_at": "2026-10-04 13:34:06",
+      "source_sha": "ced59aa6194f89c9",
+      "metrics": {
+        "budget_seconds": 1800.0,
+        "causality_max_abs": 0.0,
+        "charged_seconds_est": 1475.5,
+        "compile_seconds": 29.0,
+        "eval_seconds": 18.6,
+        "eval_timeout": 1200.0,
+        "lnc": 2.0,
+        "max_train_seconds": 1800.0,
+        "num_params_M": 59.6,
+        "num_steps": 1000.0,
+        "public_val_bpb": 1.263187,
+        "seq_len": 1024.0,
+        "startup_allowance_est": 29.0,
+        "target_steps": 1000.0,
+        "total_seconds": 1503.1,
+        "total_tokens_M": 65.5,
+        "training_seconds": 1475.3,
+        "world_size": 4.0
+      },
+      "requested_budget_seconds": 1800.0
+    },
+    "af-full-dgx": {
+      "name": "r001",
+      "node": "dgx-gb10",
+      "profile": "aws-baseline",
+      "status": "done",
+      "metric": 1.313652,
+      "seconds": 1855.0,
+      "started_at": "2026-10-04 13:40:41",
+      "finished_at": "2026-10-04 14:11:48",
+      "source_sha": "ced59aa6194f89c9",
+      "metrics": {
+        "budget_seconds": 1800.0,
+        "causality_max_abs": 0.0,
+        "charged_seconds_est": 1797.0,
+        "compile_seconds": 19.7,
+        "eval_seconds": 36.1,
+        "eval_timeout": 1200.0,
+        "max_train_seconds": 1800.0,
+        "num_params_M": 59.6,
+        "num_steps": 527.0,
+        "public_val_bpb": 1.313652,
+        "seq_len": 1024.0,
+        "startup_allowance_est": 19.7,
+        "target_steps": 1000.0,
+        "total_seconds": 1850.9,
+        "total_tokens_M": 34.5,
+        "training_seconds": 1794.8,
+        "world_size": 1.0
+      },
+      "requested_budget_seconds": 1800.0
+    }
+  }
+}

@@ -1,0 +1,53 @@
+<!-- Copyright 2026 DLYog Lab Research Services LLC. SPDX-License-Identifier: Apache-2.0 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory · Control Center</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header id="topbar"></header>
+<script src="/static/nav.js"></script>
+<main>
+  <section class="hero compact">
+    <div>
+      <div class="eyebrow">MEMORY</div>
+      <h1>Ask what has been tried</h1>
+      <p class="lede">Every run, its settings, code changes and notes, in one SQLite database (<code>af.db</code>), with SQL.
+        Knowledge per platform is in the views <code>knowledge_settings</code> and <code>knowledge_code</code> (see the
+        Knowledge page), and every read of memory is in <code>memory_log</code>. Queries are read-only; up to 1,000 rows are shown.
+        Press <code>Cmd</code>/<code>Ctrl</code> + <code>Enter</code> to run.</p>
+    </div>
+  </section>
+  <section class="card feedback">
+    <div class="card-head"><div><div class="card-title">Human feedback</div>
+      <div class="card-sub">Guidance for whoever runs the experiments, people or coding agents. Active entries
+        must be followed (<code>af feedback active</code>); switch one off to keep it only as history.</div></div></div>
+    <div class="feedback-add">
+      <textarea id="fb-text" class="field" rows="2" placeholder="e.g. Keep the batch size fixed; explore the learning-rate schedule first"></textarea>
+      <select id="fb-node"><option value="">every node</option></select>
+      <button class="pill dark" id="fb-add">Add feedback</button>
+    </div>
+    <div id="fb-status" class="count"></div>
+    <table class="data compact" id="fb-list"></table>
+  </section>
+
+  <div class="sql-layout">
+    <aside class="card schema" id="schema"></aside>
+    <div>
+      <div class="chips" id="examples"></div>
+      <textarea id="query" class="editor" spellcheck="false">SELECT name, node_subtype, metric, why
+FROM runs
+WHERE status = 'done' AND profile = 'aws-baseline'
+ORDER BY metric
+LIMIT 20;</textarea>
+      <div class="card-actions"><button class="pill dark" id="run">Run query</button><span class="count" id="status"></span></div>
+      <div class="card flush result"><div class="table-wrap"><table class="data" id="result"></table></div></div>
+    </div>
+  </div>
+</main>
+<script src="/static/memory.js"></script>
+</body>
+</html>

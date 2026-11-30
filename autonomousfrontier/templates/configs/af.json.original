@@ -1,0 +1,22 @@
+{
+  "profile": "aws-baseline",
+  "controller": {
+    "name": "<your laptop's name>",
+    "database": "af.db"
+  },
+  "default_node": "my-node",
+  "execution_nodes": {
+    "my-node": {
+      "type": "<cuda | neuron | mps | cpu>",
+      "subtype": "<the exact hardware, e.g. gb10, h100, trn2>",
+      "ssh": "<user>@<host>",
+      "path": "<folder on the node where af keeps runs, e.g. /home/you/af/enwik8>",
+      "activate": "<command that activates your existing environment, e.g. source /home/you/venv/bin/activate>",
+      "python": "python",
+      "command": "<how a run starts, e.g. torchrun --standalone --nproc_per_node=<cores> {script}>"
+    }
+  },
+  "settings": {
+    "TIME_BUDGET": 1800
+  }
+}

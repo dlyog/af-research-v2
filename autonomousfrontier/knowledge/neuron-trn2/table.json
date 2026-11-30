@@ -1,0 +1,2198 @@
+{
+ "format": "autonomousfrontier-table-of-knowledge/1",
+ "noise": 0.0005,
+ "rerun_offset": 0.003793,
+ "source": {
+  "runs": 431,
+  "platform": "neuron",
+  "profile": "climbmix-nki",
+  "hardware": [
+   "trn2"
+  ],
+  "metric": "public_val_bpb",
+  "goal": "min",
+  "period": [
+   "2026-09-15",
+   "2026-10-01"
+  ]
+ },
+ "method": {
+  "evidence": "a change counts only when it was the single change against its parent run; changes made together with others are counted under 'bundled' as weak evidence",
+  "effect": "metric change against the parent run, signed so that negative is better",
+  "rerun_offset": "+0.0038: how much worse a plain rerun of a parent scores, because parents are mostly the best run so far and partly lucky (measured: SEED-only reruns, effects [0.003314, 0.003793, 0.00414])",
+  "helped": "beat its parent by more than 0.0005 (conservative: the parent had the luck)",
+  "hurt": "worse than a plain rerun would be (effect above +0.0043); in between: no better than a rerun, counted as neutral",
+  "effect_per_doubling": "least-squares slope of the effect on log2(new/old), numeric settings, 3+ changes",
+  "confidence": "high: 4+ isolated changes, 75%+ agreeing; medium: 2+, 66%+; else low"
+ },
+ "settings": [
+  {
+   "subject": "ASPECT_RATIO",
+   "n": 2,
+   "helped": 0,
+   "hurt": 2,
+   "neutral": 0,
+   "median_effect": 0.012148,
+   "best_effect": 0.008766,
+   "raised": {
+    "n": 1,
+    "helped": 0,
+    "hurt": 1,
+    "neutral": 0,
+    "median_effect": 0.015531,
+    "best_effect": 0.015531
+   },
+   "lowered": {
+    "n": 1,
+    "helped": 0,
+    "hurt": 1,
+    "neutral": 0,
+    "median_effect": 0.008766,
+    "best_effect": 0.008766
+   },
+   "values_tried": [
+    153.0,
+    240.0
+   ],
+   "best_runs_values": [
+    180.0,
+    180.0
+   ],
+   "bundled": 6,
+   "confidence": "medium",
+   "finding": "Already tuned near 180: raising it (1 of 1) and lowering it (1 of 1) were worse than a rerun."
+  },
+  {
+   "subject": "WEIGHT_DECAY",
+   "n": 12,
+   "helped": 2,
+   "hurt": 1,
+   "neutral": 9,
+   "median_effect": 5.3e-05,
+   "best_effect": -0.00113,
+   "raised": {
+    "n": 8,
+    "helped": 2,
+    "hurt": 1,
+    "neutral": 5,
+    "median_effect": -2.7e-05,
+    "best_effect": -0.00113
+   },
+   "lowered": {
+    "n": 4,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 4,
+    "median_effect": 0.000217,
+    "best_effect": -0.000387
+   },
+   "values_tried": [
+    0.0015625,
+    0.015
+   ],
+   "best_runs_values": [
+    0.01,
+    0.0125
+   ],
+   "effect_per_doubling": 0.001038,
+   "bundled": 14,
+   "confidence": "low",
+   "finding": "Raising it helped (2 helped, 1 hurt of 8; median -0.0000); Lowering it made no measurable difference (0 helped, 0 hurt of 4; median +0.0002); best runs used 0.01\u20130.0125."
+  },
+  {
+   "subject": "WARMDOWN_RATIO",
+   "n": 11,
+   "helped": 0,
+   "hurt": 0,
+   "neutral": 11,
+   "median_effect": 9.9e-05,
+   "best_effect": -0.000206,
+   "raised": {
+    "n": 8,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 8,
+    "median_effect": 7.2e-05,
+    "best_effect": -0.000206
+   },
+   "lowered": {
+    "n": 3,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 3,
+    "median_effect": 0.000349,
+    "best_effect": 5e-05
+   },
+   "values_tried": [
+    0.45,
+    0.65
+   ],
+   "best_runs_values": [
+    0.55,
+    0.65
+   ],
+   "effect_per_doubling": -0.000384,
+   "bundled": 0,
+   "confidence": "low",
+   "finding": "No measurable effect: 11 changes, none beyond a rerun of the parent. Best runs used 0.55\u20130.65."
+  },
+  {
+   "subject": "BIGRAM_WEIGHT_DECAY",
+   "n": 10,
+   "helped": 0,
+   "hurt": 0,
+   "neutral": 10,
+   "median_effect": 0.000572,
+   "best_effect": -0.000183,
+   "raised": {
+    "n": 6,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 6,
+    "median_effect": 0.000572,
+    "best_effect": -0.000183
+   },
+   "lowered": {
+    "n": 4,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 4,
+    "median_effect": 0.000489,
+    "best_effect": -3e-06
+   },
+   "values_tried": [
+    0.0025,
+    0.01
+   ],
+   "best_runs_values": [
+    0.003,
+    0.0035
+   ],
+   "effect_per_doubling": 0.00014,
+   "bundled": 1,
+   "confidence": "low",
+   "finding": "No measurable effect: 10 changes, none beyond a rerun of the parent. Best runs used 0.003\u20130.0035."
+  },
+  {
+   "subject": "MLP_DIM",
+   "n": 10,
+   "helped": 3,
+   "hurt": 4,
+   "neutral": 3,
+   "median_effect": 0.003945,
+   "best_effect": -0.00606,
+   "raised": {
+    "n": 6,
+    "helped": 3,
+    "hurt": 2,
+    "neutral": 1,
+    "median_effect": 0.000988,
+    "best_effect": -0.00606
+   },
+   "lowered": {
+    "n": 4,
+    "helped": 0,
+    "hurt": 2,
+    "neutral": 2,
+    "median_effect": 0.005021,
+    "best_effect": 0.000237
+   },
+   "values_tried": [
+    4096.0,
+    12288.0
+   ],
+   "best_runs_values": [
+    10240.0,
+    10240.0
+   ],
+   "effect_per_doubling": -0.00765,
+   "bundled": 18,
+   "confidence": "low",
+   "finding": "Raising it helped (3 helped, 2 hurt of 6; median +0.0010); Lowering it hurt (0 helped, 2 hurt of 4; median +0.0050); best runs used 10240."
+  },
+  {
+   "subject": "BIGRAM_LR",
+   "n": 9,
+   "helped": 2,
+   "hurt": 0,
+   "neutral": 7,
+   "median_effect": 0.000303,
+   "best_effect": -0.000646,
+   "raised": {
+    "n": 4,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 4,
+    "median_effect": 0.000911,
+    "best_effect": -0.000237
+   },
+   "lowered": {
+    "n": 5,
+    "helped": 2,
+    "hurt": 0,
+    "neutral": 3,
+    "median_effect": 0.000104,
+    "best_effect": -0.000646
+   },
+   "values_tried": [
+    0.25,
+    0.75
+   ],
+   "best_runs_values": [
+    0.5,
+    0.5
+   ],
+   "effect_per_doubling": 0.000268,
+   "bundled": 7,
+   "confidence": "low",
+   "finding": "Raising it made no measurable difference (0 helped, 0 hurt of 4; median +0.0009); Lowering it helped (2 helped, 0 hurt of 5; median +0.0001); best runs used 0.5."
+  },
+  {
+   "subject": "MATRIX_LR",
+   "n": 8,
+   "helped": 0,
+   "hurt": 0,
+   "neutral": 8,
+   "median_effect": 0.001117,
+   "best_effect": 0.000566,
+   "raised": {
+    "n": 4,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 4,
+    "median_effect": 0.001267,
+    "best_effect": 0.001009
+   },
+   "lowered": {
+    "n": 4,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 4,
+    "median_effect": 0.000769,
+    "best_effect": 0.000566
+   },
+   "values_tried": [
+    0.045,
+    0.06
+   ],
+   "best_runs_values": [
+    0.049,
+    0.05
+   ],
+   "effect_per_doubling": 0.00417,
+   "bundled": 4,
+   "confidence": "low",
+   "finding": "No measurable effect: 8 changes, none beyond a rerun of the parent. Best runs used 0.049\u20130.05."
+  },
+  {
+   "subject": "FINAL_LR_FRAC",
+   "n": 7,
+   "helped": 1,
+   "hurt": 0,
+   "neutral": 6,
+   "median_effect": 2.4e-05,
+   "best_effect": -0.000953,
+   "raised": {
+    "n": 4,
+    "helped": 1,
+    "hurt": 0,
+    "neutral": 3,
+    "median_effect": -1.4e-05,
+    "best_effect": -0.000953
+   },
+   "lowered": {
+    "n": 3,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 3,
+    "median_effect": 0.000325,
+    "best_effect": 2.4e-05
+   },
+   "values_tried": [
+    0.0,
+    0.03
+   ],
+   "best_runs_values": [
+    0.02,
+    0.03
+   ],
+   "effect_per_doubling": -0.000272,
+   "bundled": 5,
+   "confidence": "low",
+   "finding": "Raising it helped (1 helped, 0 hurt of 4; median -0.0000); Lowering it made no measurable difference (0 helped, 0 hurt of 3; median +0.0003); best runs used 0.02\u20130.03."
+  },
+  {
+   "subject": "UNEMBEDDING_LR",
+   "n": 7,
+   "helped": 1,
+   "hurt": 1,
+   "neutral": 5,
+   "median_effect": 0.001815,
+   "best_effect": -0.004501,
+   "raised": {
+    "n": 4,
+    "helped": 1,
+    "hurt": 1,
+    "neutral": 2,
+    "median_effect": 0.001156,
+    "best_effect": -0.004501
+   },
+   "lowered": {
+    "n": 3,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 3,
+    "median_effect": 0.002278,
+    "best_effect": 0.001815
+   },
+   "values_tried": [
+    0.001,
+    0.004
+   ],
+   "best_runs_values": [
+    0.002,
+    0.002
+   ],
+   "effect_per_doubling": 0.000437,
+   "bundled": 5,
+   "confidence": "low",
+   "finding": "Raising it was mixed (1 helped, 1 hurt of 4; median +0.0012); Lowering it made no measurable difference (0 helped, 0 hurt of 3; median +0.0023); best runs used 0.002."
+  },
+  {
+   "subject": "BIGRAM_VOCAB_SIZE",
+   "n": 6,
+   "helped": 1,
+   "hurt": 0,
+   "neutral": 5,
+   "median_effect": 0.00092,
+   "best_effect": -0.002606,
+   "raised": {
+    "n": 5,
+    "helped": 1,
+    "hurt": 0,
+    "neutral": 4,
+    "median_effect": 0.000389,
+    "best_effect": -0.002606
+   },
+   "lowered": {
+    "n": 1,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 1,
+    "median_effect": 0.001654,
+    "best_effect": 0.001654
+   },
+   "values_tried": [
+    131072.0,
+    1048576.0
+   ],
+   "best_runs_values": [
+    524288.0,
+    524288.0
+   ],
+   "effect_per_doubling": -7.5e-05,
+   "bundled": 5,
+   "confidence": "low",
+   "finding": "Raising it helped (1 helped, 0 hurt of 5; median +0.0004); Lowering it made no measurable difference (0 helped, 0 hurt of 1; median +0.0017); best runs used 524288."
+  },
+  {
+   "subject": "EMBEDDING_BETAS_1",
+   "n": 6,
+   "helped": 1,
+   "hurt": 0,
+   "neutral": 5,
+   "median_effect": 0.001477,
+   "best_effect": -0.000644,
+   "raised": {
+    "n": 1,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 1,
+    "median_effect": 0.001276,
+    "best_effect": 0.001276
+   },
+   "lowered": {
+    "n": 5,
+    "helped": 1,
+    "hurt": 0,
+    "neutral": 4,
+    "median_effect": 0.001678,
+    "best_effect": -0.000644
+   },
+   "values_tried": [
+    0.98,
+    0.995
+   ],
+   "best_runs_values": [
+    0.99,
+    0.99
+   ],
+   "effect_per_doubling": -0.111809,
+   "bundled": 0,
+   "confidence": "low",
+   "finding": "Raising it made no measurable difference (0 helped, 0 hurt of 1; median +0.0013); Lowering it helped (1 helped, 0 hurt of 5; median +0.0017); best runs used 0.99."
+  },
+  {
+   "subject": "EMBEDDING_WEIGHT_DECAY",
+   "n": 6,
+   "helped": 0,
+   "hurt": 0,
+   "neutral": 6,
+   "median_effect": 0.001019,
+   "best_effect": 0.000171,
+   "raised": {
+    "n": 3,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 3,
+    "median_effect": 0.000682,
+    "best_effect": 0.000171
+   },
+   "lowered": {
+    "n": 3,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 3,
+    "median_effect": 0.001349,
+    "best_effect": 0.000689
+   },
+   "values_tried": [
+    0.0005,
+    0.002
+   ],
+   "best_runs_values": [
+    0.001,
+    0.001
+   ],
+   "effect_per_doubling": -0.000186,
+   "bundled": 0,
+   "confidence": "low",
+   "finding": "No measurable effect: 6 changes, none beyond a rerun of the parent. Best runs used 0.001."
+  },
+  {
+   "subject": "LOGIT_SOFTCAP",
+   "n": 6,
+   "helped": 0,
+   "hurt": 0,
+   "neutral": 6,
+   "median_effect": 0.000278,
+   "best_effect": -0.000184,
+   "raised": {
+    "n": 5,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 5,
+    "median_effect": 9.5e-05,
+    "best_effect": -0.000184
+   },
+   "lowered": {
+    "n": 1,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 1,
+    "median_effect": 0.00046,
+    "best_effect": 0.00046
+   },
+   "values_tried": [
+    11.0,
+    17.0
+   ],
+   "best_runs_values": [
+    15.0,
+    15.0
+   ],
+   "effect_per_doubling": 0.000934,
+   "bundled": 5,
+   "confidence": "low",
+   "finding": "No measurable effect: 6 changes, none beyond a rerun of the parent. Best runs used 15."
+  },
+  {
+   "subject": "MUON_MOMENTUM_END",
+   "n": 6,
+   "helped": 1,
+   "hurt": 0,
+   "neutral": 5,
+   "median_effect": 0.000119,
+   "best_effect": -0.000502,
+   "lowered": {
+    "n": 6,
+    "helped": 1,
+    "hurt": 0,
+    "neutral": 5,
+    "median_effect": 0.000119,
+    "best_effect": -0.000502
+   },
+   "values_tried": [
+    0.85,
+    0.95
+   ],
+   "best_runs_values": [
+    0.88,
+    0.9
+   ],
+   "effect_per_doubling": -0.005133,
+   "bundled": 1,
+   "confidence": "low",
+   "finding": "Lowering it helped (1 helped, 0 hurt of 6; median +0.0001); best runs used 0.88\u20130.9."
+  },
+  {
+   "subject": "MUON_MOMENTUM_START",
+   "n": 6,
+   "helped": 0,
+   "hurt": 1,
+   "neutral": 5,
+   "median_effect": 0.000949,
+   "best_effect": -0.000234,
+   "raised": {
+    "n": 2,
+    "helped": 0,
+    "hurt": 1,
+    "neutral": 1,
+    "median_effect": 0.003069,
+    "best_effect": 0.001392
+   },
+   "lowered": {
+    "n": 4,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 4,
+    "median_effect": 0.000463,
+    "best_effect": -0.000234
+   },
+   "values_tried": [
+    0.75,
+    0.9
+   ],
+   "best_runs_values": [
+    0.75,
+    0.85
+   ],
+   "effect_per_doubling": 0.012319,
+   "bundled": 0,
+   "confidence": "low",
+   "finding": "Raising it hurt (0 helped, 1 hurt of 2; median +0.0031); Lowering it made no measurable difference (0 helped, 0 hurt of 4; median +0.0005); best runs used 0.75\u20130.85."
+  },
+  {
+   "subject": "MUON_BETA2",
+   "n": 5,
+   "helped": 0,
+   "hurt": 0,
+   "neutral": 5,
+   "median_effect": 0.00022,
+   "best_effect": -8.4e-05,
+   "raised": {
+    "n": 2,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 2,
+    "median_effect": 0.000259,
+    "best_effect": 0.000204
+   },
+   "lowered": {
+    "n": 3,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 3,
+    "median_effect": 0.00022,
+    "best_effect": -8.4e-05
+   },
+   "values_tried": [
+    0.8706,
+    0.92
+   ],
+   "best_runs_values": [
+    0.88,
+    0.9
+   ],
+   "effect_per_doubling": -0.014326,
+   "bundled": 1,
+   "confidence": "low",
+   "finding": "No measurable effect: 5 changes, none beyond a rerun of the parent. Best runs used 0.88\u20130.9."
+  },
+  {
+   "subject": "EMBEDDING_LR",
+   "n": 4,
+   "helped": 1,
+   "hurt": 0,
+   "neutral": 3,
+   "median_effect": 0.000817,
+   "best_effect": -0.000509,
+   "raised": {
+    "n": 1,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 1,
+    "median_effect": 0.000937,
+    "best_effect": 0.000937
+   },
+   "lowered": {
+    "n": 3,
+    "helped": 1,
+    "hurt": 0,
+    "neutral": 2,
+    "median_effect": 0.000697,
+    "best_effect": -0.000509
+   },
+   "values_tried": [
+    0.15,
+    0.3
+   ],
+   "best_runs_values": [
+    0.2,
+    0.2
+   ],
+   "effect_per_doubling": -0.001371,
+   "bundled": 8,
+   "confidence": "low",
+   "finding": "Raising it made no measurable difference (0 helped, 0 hurt of 1; median +0.0009); Lowering it helped (1 helped, 0 hurt of 3; median +0.0007); best runs used 0.2."
+  },
+  {
+   "subject": "HEAD_BETAS_1",
+   "n": 4,
+   "helped": 0,
+   "hurt": 0,
+   "neutral": 4,
+   "median_effect": 0.001246,
+   "best_effect": 0.001097,
+   "raised": {
+    "n": 3,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 3,
+    "median_effect": 0.001177,
+    "best_effect": 0.001097
+   },
+   "lowered": {
+    "n": 1,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 1,
+    "median_effect": 0.001581,
+    "best_effect": 0.001581
+   },
+   "values_tried": [
+    0.94,
+    0.99
+   ],
+   "best_runs_values": [
+    0.96,
+    0.96
+   ],
+   "effect_per_doubling": 0.015436,
+   "bundled": 0,
+   "confidence": "low",
+   "finding": "No measurable effect: 4 changes, none beyond a rerun of the parent. Best runs used 0.96."
+  },
+  {
+   "subject": "HEAD_WEIGHT_DECAY",
+   "n": 4,
+   "helped": 0,
+   "hurt": 0,
+   "neutral": 4,
+   "median_effect": 0.000101,
+   "best_effect": 3e-06,
+   "raised": {
+    "n": 1,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 1,
+    "median_effect": 3e-06,
+    "best_effect": 3e-06
+   },
+   "lowered": {
+    "n": 3,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 3,
+    "median_effect": 0.000184,
+    "best_effect": 1.9e-05
+   },
+   "values_tried": [
+    0.005,
+    0.015
+   ],
+   "best_runs_values": [
+    0.01,
+    0.01
+   ],
+   "effect_per_doubling": -0.000235,
+   "bundled": 1,
+   "confidence": "low",
+   "finding": "No measurable effect: 4 changes, none beyond a rerun of the parent. Best runs used 0.01."
+  },
+  {
+   "subject": "MUON_MOMENTUM_WARMUP",
+   "n": 4,
+   "helped": 0,
+   "hurt": 0,
+   "neutral": 4,
+   "median_effect": 0.000381,
+   "best_effect": -0.000465,
+   "raised": {
+    "n": 2,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 2,
+    "median_effect": -0.00023,
+    "best_effect": -0.000465
+   },
+   "lowered": {
+    "n": 2,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 2,
+    "median_effect": 0.001663,
+    "best_effect": 0.000757
+   },
+   "values_tried": [
+    200.0,
+    400.0
+   ],
+   "best_runs_values": [
+    300.0,
+    400.0
+   ],
+   "effect_per_doubling": -0.003622,
+   "bundled": 1,
+   "confidence": "low",
+   "finding": "No measurable effect: 4 changes, none beyond a rerun of the parent. Best runs used 300\u2013400."
+  },
+  {
+   "subject": "MUON_NS_STEPS",
+   "n": 4,
+   "helped": 0,
+   "hurt": 0,
+   "neutral": 4,
+   "median_effect": 0.00091,
+   "best_effect": 2e-05,
+   "raised": {
+    "n": 3,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 3,
+    "median_effect": 6.2e-05,
+    "best_effect": 2e-05
+   },
+   "lowered": {
+    "n": 1,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 1,
+    "median_effect": 0.003974,
+    "best_effect": 0.003974
+   },
+   "values_tried": [
+    4.0,
+    6.0
+   ],
+   "best_runs_values": [
+    5.0,
+    5.0
+   ],
+   "effect_per_doubling": -0.002556,
+   "bundled": 1,
+   "confidence": "low",
+   "finding": "No measurable effect: 4 changes, none beyond a rerun of the parent. Best runs used 5."
+  },
+  {
+   "subject": "ADAM_EPS",
+   "n": 3,
+   "helped": 0,
+   "hurt": 0,
+   "neutral": 3,
+   "median_effect": 0.001013,
+   "best_effect": 0.000582,
+   "raised": {
+    "n": 3,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 3,
+    "median_effect": 0.001013,
+    "best_effect": 0.000582
+   },
+   "values_tried": [
+    1e-10,
+    1e-08
+   ],
+   "best_runs_values": [
+    1e-10,
+    1e-10
+   ],
+   "effect_per_doubling": 0.000153,
+   "bundled": 0,
+   "confidence": "low",
+   "finding": "No measurable effect: 3 changes, none beyond a rerun of the parent. Best runs used 1e-10."
+  },
+  {
+   "subject": "BIGRAM_BETAS_0",
+   "n": 3,
+   "helped": 0,
+   "hurt": 0,
+   "neutral": 3,
+   "median_effect": 0.00137,
+   "best_effect": -0.000146,
+   "raised": {
+    "n": 2,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 2,
+    "median_effect": 0.000795,
+    "best_effect": -0.000146
+   },
+   "lowered": {
+    "n": 1,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 1,
+    "median_effect": 0.00137,
+    "best_effect": 0.00137
+   },
+   "values_tried": [
+    0.75,
+    0.95
+   ],
+   "best_runs_values": [
+    0.85,
+    0.85
+   ],
+   "effect_per_doubling": 0.002483,
+   "bundled": 0,
+   "confidence": "low",
+   "finding": "No measurable effect: 3 changes, none beyond a rerun of the parent. Best runs used 0.85."
+  },
+  {
+   "subject": "BIGRAM_BETAS_1",
+   "n": 3,
+   "helped": 0,
+   "hurt": 0,
+   "neutral": 3,
+   "median_effect": 0.000625,
+   "best_effect": 0.000421,
+   "raised": {
+    "n": 3,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 3,
+    "median_effect": 0.000625,
+    "best_effect": 0.000421
+   },
+   "values_tried": [
+    0.95,
+    0.98
+   ],
+   "best_runs_values": [
+    0.95,
+    0.95
+   ],
+   "effect_per_doubling": 0.018225,
+   "bundled": 1,
+   "confidence": "low",
+   "finding": "No measurable effect: 3 changes, none beyond a rerun of the parent. Best runs used 0.95."
+  },
+  {
+   "subject": "EMBEDDING_BETAS_0",
+   "n": 3,
+   "helped": 0,
+   "hurt": 0,
+   "neutral": 3,
+   "median_effect": 0.001952,
+   "best_effect": 0.000536,
+   "raised": {
+    "n": 1,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 1,
+    "median_effect": 0.003632,
+    "best_effect": 0.003632
+   },
+   "lowered": {
+    "n": 2,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 2,
+    "median_effect": 0.001244,
+    "best_effect": 0.000536
+   },
+   "values_tried": [
+    0.7,
+    0.9
+   ],
+   "best_runs_values": [
+    0.8,
+    0.8
+   ],
+   "effect_per_doubling": 0.00517,
+   "bundled": 0,
+   "confidence": "low",
+   "finding": "No measurable effect: 3 changes, none beyond a rerun of the parent. Best runs used 0.8."
+  },
+  {
+   "subject": "HEAD_BETAS_0",
+   "n": 3,
+   "helped": 0,
+   "hurt": 0,
+   "neutral": 3,
+   "median_effect": 0.001591,
+   "best_effect": 0.001562,
+   "raised": {
+    "n": 1,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 1,
+    "median_effect": 0.004258,
+    "best_effect": 0.004258
+   },
+   "lowered": {
+    "n": 2,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 2,
+    "median_effect": 0.001577,
+    "best_effect": 0.001562
+   },
+   "values_tried": [
+    0.7,
+    0.9
+   ],
+   "best_runs_values": [
+    0.8,
+    0.8
+   ],
+   "effect_per_doubling": 0.005415,
+   "bundled": 0,
+   "confidence": "low",
+   "finding": "No measurable effect: 3 changes, none beyond a rerun of the parent. Best runs used 0.8."
+  },
+  {
+   "subject": "SCALAR_BETAS_1",
+   "n": 3,
+   "helped": 0,
+   "hurt": 0,
+   "neutral": 3,
+   "median_effect": 0.001865,
+   "best_effect": 0.00075,
+   "raised": {
+    "n": 1,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 1,
+    "median_effect": 0.001865,
+    "best_effect": 0.001865
+   },
+   "lowered": {
+    "n": 2,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 2,
+    "median_effect": 0.001372,
+    "best_effect": 0.00075
+   },
+   "values_tried": [
+    0.9,
+    0.99
+   ],
+   "best_runs_values": [
+    0.95,
+    0.95
+   ],
+   "effect_per_doubling": -0.000824,
+   "bundled": 0,
+   "confidence": "low",
+   "finding": "No measurable effect: 3 changes, none beyond a rerun of the parent. Best runs used 0.95."
+  },
+  {
+   "subject": "BIGRAM_DIM",
+   "n": 2,
+   "helped": 0,
+   "hurt": 1,
+   "neutral": 1,
+   "median_effect": 0.004129,
+   "best_effect": 0.003343,
+   "raised": {
+    "n": 2,
+    "helped": 0,
+    "hurt": 1,
+    "neutral": 1,
+    "median_effect": 0.004129,
+    "best_effect": 0.003343
+   },
+   "values_tried": [
+    256.0,
+    384.0
+   ],
+   "best_runs_values": [
+    256.0,
+    256.0
+   ],
+   "bundled": 3,
+   "confidence": "low",
+   "finding": "Raising it hurt (0 helped, 1 hurt of 2; median +0.0041); best runs used 256."
+  },
+  {
+   "subject": "SCALAR_BETAS_0",
+   "n": 2,
+   "helped": 0,
+   "hurt": 0,
+   "neutral": 2,
+   "median_effect": 0.003182,
+   "best_effect": 0.002277,
+   "raised": {
+    "n": 1,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 1,
+    "median_effect": 0.002277,
+    "best_effect": 0.002277
+   },
+   "lowered": {
+    "n": 1,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 1,
+    "median_effect": 0.004086,
+    "best_effect": 0.004086
+   },
+   "values_tried": [
+    0.8,
+    0.95
+   ],
+   "best_runs_values": [
+    0.9,
+    0.9
+   ],
+   "bundled": 0,
+   "confidence": "low",
+   "finding": "No measurable effect: 2 changes, none beyond a rerun of the parent. Best runs used 0.9."
+  },
+  {
+   "subject": "SCALAR_LR",
+   "n": 2,
+   "helped": 0,
+   "hurt": 0,
+   "neutral": 2,
+   "median_effect": 0.00355,
+   "best_effect": 0.003125,
+   "raised": {
+    "n": 1,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 1,
+    "median_effect": 0.003974,
+    "best_effect": 0.003974
+   },
+   "lowered": {
+    "n": 1,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 1,
+    "median_effect": 0.003125,
+    "best_effect": 0.003125
+   },
+   "values_tried": [
+    0.2,
+    0.5
+   ],
+   "best_runs_values": [
+    0.3,
+    0.3
+   ],
+   "bundled": 1,
+   "confidence": "low",
+   "finding": "No measurable effect: 2 changes, none beyond a rerun of the parent. Best runs used 0.3."
+  },
+  {
+   "subject": "ATTN_GATE_LR",
+   "n": 1,
+   "helped": 0,
+   "hurt": 0,
+   "neutral": 1,
+   "median_effect": 0.001603,
+   "best_effect": 0.001603,
+   "raised": {
+    "n": 1,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 1,
+    "median_effect": 0.001603,
+    "best_effect": 0.001603
+   },
+   "values_tried": [
+    0.002,
+    0.004
+   ],
+   "best_runs_values": [
+    0.001,
+    0.004
+   ],
+   "bundled": 5,
+   "confidence": "low",
+   "finding": "No measurable effect: 1 changes, none beyond a rerun of the parent. Best runs used 0.001\u20130.004."
+  },
+  {
+   "subject": "ATTN_WEIGHT_DECAY",
+   "n": 1,
+   "helped": 0,
+   "hurt": 0,
+   "neutral": 1,
+   "median_effect": 0.0004,
+   "best_effect": 0.0004,
+   "lowered": {
+    "n": 1,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 1,
+    "median_effect": 0.0004,
+    "best_effect": 0.0004
+   },
+   "values_tried": [
+    0.0075,
+    0.01
+   ],
+   "best_runs_values": [
+    0.0075,
+    0.01
+   ],
+   "bundled": 1,
+   "confidence": "low",
+   "finding": "No measurable effect: 1 changes, none beyond a rerun of the parent. Best runs used 0.0075\u20130.01."
+  },
+  {
+   "subject": "BIGRAM_INIT_LAMBDA",
+   "n": 1,
+   "helped": 0,
+   "hurt": 0,
+   "neutral": 1,
+   "median_effect": 0.000363,
+   "best_effect": 0.000363,
+   "lowered": {
+    "n": 1,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 1,
+    "median_effect": 0.000363,
+    "best_effect": 0.000363
+   },
+   "values_tried": [
+    0.025,
+    0.05
+   ],
+   "best_runs_values": [
+    0.05,
+    0.05
+   ],
+   "bundled": 4,
+   "confidence": "low",
+   "finding": "No measurable effect: 1 changes, none beyond a rerun of the parent. Best runs used 0.05."
+  },
+  {
+   "subject": "CHECKPOINT_RESERVE_SECONDS",
+   "n": 1,
+   "helped": 0,
+   "hurt": 0,
+   "neutral": 1,
+   "median_effect": -7.6e-05,
+   "best_effect": -7.6e-05,
+   "lowered": {
+    "n": 1,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 1,
+    "median_effect": -7.6e-05,
+    "best_effect": -7.6e-05
+   },
+   "values_tried": [
+    1.0,
+    5.0
+   ],
+   "best_runs_values": [
+    1.0,
+    3.0
+   ],
+   "bundled": 43,
+   "confidence": "low",
+   "finding": "No measurable effect: 1 changes, none beyond a rerun of the parent. Best runs used 1\u20133."
+  },
+  {
+   "subject": "LOSS_ROW_CHUNK",
+   "n": 1,
+   "helped": 0,
+   "hurt": 0,
+   "neutral": 1,
+   "median_effect": 0.000128,
+   "best_effect": 0.000128,
+   "raised": {
+    "n": 1,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 1,
+    "median_effect": 0.000128,
+    "best_effect": 0.000128
+   },
+   "values_tried": [
+    16384.0,
+    32768.0
+   ],
+   "best_runs_values": [
+    16384.0,
+    32768.0
+   ],
+   "bundled": 1,
+   "confidence": "low",
+   "finding": "No measurable effect: 1 changes, none beyond a rerun of the parent. Best runs used 16384\u201332768."
+  },
+  {
+   "subject": "LOSS_VOCAB_CHUNK",
+   "n": 1,
+   "helped": 0,
+   "hurt": 0,
+   "neutral": 1,
+   "median_effect": 0.00306,
+   "best_effect": 0.00306,
+   "raised": {
+    "n": 1,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 1,
+    "median_effect": 0.00306,
+    "best_effect": 0.00306
+   },
+   "values_tried": [
+    0.0,
+    2048.0
+   ],
+   "best_runs_values": [
+    0.0,
+    0.0
+   ],
+   "bundled": 0,
+   "confidence": "low",
+   "finding": "No measurable effect: 1 changes, none beyond a rerun of the parent. Best runs used 0."
+  },
+  {
+   "subject": "TOKENIZER_THREADS",
+   "n": 1,
+   "helped": 0,
+   "hurt": 0,
+   "neutral": 1,
+   "median_effect": 3.3e-05,
+   "best_effect": 3.3e-05,
+   "raised": {
+    "n": 1,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 1,
+    "median_effect": 3.3e-05,
+    "best_effect": 3.3e-05
+   },
+   "values_tried": [
+    4.0,
+    8.0
+   ],
+   "best_runs_values": [
+    4.0,
+    4.0
+   ],
+   "bundled": 0,
+   "confidence": "low",
+   "finding": "No measurable effect: 1 changes, none beyond a rerun of the parent. Best runs used 4."
+  },
+  {
+   "subject": "USE_SMEAR",
+   "n": 1,
+   "helped": 0,
+   "hurt": 0,
+   "neutral": 1,
+   "median_effect": 0.003362,
+   "best_effect": 0.003362,
+   "raised": {
+    "n": 1,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 1,
+    "median_effect": 0.003362,
+    "best_effect": 0.003362
+   },
+   "values_tried": [
+    0.0,
+    1.0
+   ],
+   "best_runs_values": [
+    0.0,
+    0.0
+   ],
+   "bundled": 0,
+   "confidence": "low",
+   "finding": "No measurable effect: 1 changes, none beyond a rerun of the parent. Best runs used 0."
+  },
+  {
+   "subject": "USE_VALUE_RESIDUAL",
+   "n": 1,
+   "helped": 0,
+   "hurt": 0,
+   "neutral": 1,
+   "median_effect": 0.00402,
+   "best_effect": 0.00402,
+   "raised": {
+    "n": 1,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 1,
+    "median_effect": 0.00402,
+    "best_effect": 0.00402
+   },
+   "values_tried": [
+    0.0,
+    1.0
+   ],
+   "best_runs_values": [
+    0.0,
+    0.0
+   ],
+   "bundled": 0,
+   "confidence": "low",
+   "finding": "No measurable effect: 1 changes, none beyond a rerun of the parent. Best runs used 0."
+  },
+  {
+   "subject": "VO_INIT_STD_MULT",
+   "n": 1,
+   "helped": 0,
+   "hurt": 0,
+   "neutral": 1,
+   "median_effect": 0.00214,
+   "best_effect": 0.00214,
+   "raised": {
+    "n": 1,
+    "helped": 0,
+    "hurt": 0,
+    "neutral": 1,
+    "median_effect": 0.00214,
+    "best_effect": 0.00214
+   },
+   "values_tried": [
+    0.5,
+    1.0
+   ],
+   "best_runs_values": [
+    0.51718,
+    0.51718
+   ],
+   "bundled": 37,
+   "confidence": "low",
+   "finding": "No measurable effect: 1 changes, none beyond a rerun of the parent. Best runs used 0.51718."
+  },
+  {
+   "subject": "BATCH_GROW_PROGRESS",
+   "n": 0,
+   "best_runs_values": [
+    0.0,
+    0.0
+   ],
+   "bundled": 1,
+   "confidence": "low",
+   "finding": "Only changed together with other things (1 runs): no isolated evidence."
+  },
+  {
+   "subject": "DEPTH",
+   "n": 0,
+   "best_runs_values": [
+    5.0,
+    5.0
+   ],
+   "bundled": 6,
+   "confidence": "low",
+   "finding": "Only changed together with other things (6 runs): no isolated evidence."
+  },
+  {
+   "subject": "DEVICE_BATCH_SIZE",
+   "n": 0,
+   "best_runs_values": [
+    16.0,
+    32.0
+   ],
+   "bundled": 4,
+   "confidence": "low",
+   "finding": "Only changed together with other things (4 runs): no isolated evidence."
+  },
+  {
+   "subject": "EARLY_TOTAL_BATCH_SIZE",
+   "n": 0,
+   "best_runs_values": [
+    131072.0,
+    131072.0
+   ],
+   "bundled": 3,
+   "confidence": "low",
+   "finding": "Only changed together with other things (3 runs): no isolated evidence."
+  },
+  {
+   "subject": "FULL_TOTAL_BATCH_SIZE",
+   "n": 0,
+   "best_runs_values": [
+    131072.0,
+    131072.0
+   ],
+   "bundled": 2,
+   "confidence": "low",
+   "finding": "Only changed together with other things (2 runs): no isolated evidence."
+  },
+  {
+   "subject": "HEAD_DIM",
+   "n": 0,
+   "best_runs_values": [
+    128.0,
+    128.0
+   ],
+   "bundled": 1,
+   "confidence": "low",
+   "finding": "Only changed together with other things (1 runs): no isolated evidence."
+  },
+  {
+   "subject": "INIT_CFC_MULT",
+   "n": 0,
+   "best_runs_values": [
+    0.24996,
+    0.24996
+   ],
+   "bundled": 39,
+   "confidence": "low",
+   "finding": "Only changed together with other things (39 runs): no isolated evidence."
+  },
+  {
+   "subject": "INIT_HEAD_STD",
+   "n": 0,
+   "best_runs_values": [
+    0.00054,
+    0.00054
+   ],
+   "bundled": 6,
+   "confidence": "low",
+   "finding": "Only changed together with other things (6 runs): no isolated evidence."
+  },
+  {
+   "subject": "INIT_WTE_STD",
+   "n": 0,
+   "best_runs_values": [
+    0.3343,
+    0.3343
+   ],
+   "bundled": 41,
+   "confidence": "low",
+   "finding": "Only changed together with other things (41 runs): no isolated evidence."
+  },
+  {
+   "subject": "INIT_X0_LAMBDA",
+   "n": 0,
+   "best_runs_values": [
+    0.06,
+    0.06
+   ],
+   "bundled": 37,
+   "confidence": "low",
+   "finding": "Only changed together with other things (37 runs): no isolated evidence."
+  },
+  {
+   "subject": "LONG_DEVICE_BATCH_SIZE",
+   "n": 0,
+   "best_runs_values": [
+    16.0,
+    32.0
+   ],
+   "bundled": 6,
+   "confidence": "low",
+   "finding": "Only changed together with other things (6 runs): no isolated evidence."
+  },
+  {
+   "subject": "LONG_SEQ_LEN",
+   "n": 0,
+   "best_runs_values": [
+    1024.0,
+    1024.0
+   ],
+   "bundled": 2,
+   "confidence": "low",
+   "finding": "Only changed together with other things (2 runs): no isolated evidence."
+  },
+  {
+   "subject": "OPT_OWNERS_4_0",
+   "n": 0,
+   "best_runs_values": [
+    0.0,
+    2.0
+   ],
+   "bundled": 2,
+   "confidence": "low",
+   "finding": "Only changed together with other things (2 runs): no isolated evidence."
+  },
+  {
+   "subject": "OPT_OWNERS_4_1",
+   "n": 0,
+   "best_runs_values": [
+    0.0,
+    3.0
+   ],
+   "bundled": 3,
+   "confidence": "low",
+   "finding": "Only changed together with other things (3 runs): no isolated evidence."
+  },
+  {
+   "subject": "OPT_OWNERS_4_2",
+   "n": 0,
+   "best_runs_values": [
+    2.0,
+    3.0
+   ],
+   "bundled": 2,
+   "confidence": "low",
+   "finding": "Only changed together with other things (2 runs): no isolated evidence."
+  },
+  {
+   "subject": "OPT_OWNERS_4_3",
+   "n": 0,
+   "best_runs_values": [
+    0.0,
+    2.0
+   ],
+   "bundled": 2,
+   "confidence": "low",
+   "finding": "Only changed together with other things (2 runs): no isolated evidence."
+  },
+  {
+   "subject": "OPT_OWNERS_4_5",
+   "n": 0,
+   "best_runs_values": [
+    2.0,
+    3.0
+   ],
+   "bundled": 2,
+   "confidence": "low",
+   "finding": "Only changed together with other things (2 runs): no isolated evidence."
+  },
+  {
+   "subject": "OPT_OWNERS_4_6",
+   "n": 0,
+   "best_runs_values": [
+    0.0,
+    2.0
+   ],
+   "bundled": 3,
+   "confidence": "low",
+   "finding": "Only changed together with other things (3 runs): no isolated evidence."
+  },
+  {
+   "subject": "OPT_OWNERS_4_7",
+   "n": 0,
+   "best_runs_values": [
+    0.0,
+    3.0
+   ],
+   "bundled": 3,
+   "confidence": "low",
+   "finding": "Only changed together with other things (3 runs): no isolated evidence."
+  },
+  {
+   "subject": "OPT_OWNERS_4_8",
+   "n": 0,
+   "best_runs_values": [
+    1.0,
+    1.0
+   ],
+   "bundled": 3,
+   "confidence": "low",
+   "finding": "Only changed together with other things (3 runs): no isolated evidence."
+  },
+  {
+   "subject": "OPT_OWNERS_4_9",
+   "n": 0,
+   "best_runs_values": [
+    3.0,
+    3.0
+   ],
+   "bundled": 3,
+   "confidence": "low",
+   "finding": "Only changed together with other things (3 runs): no isolated evidence."
+  },
+  {
+   "subject": "QK_INIT_MULT",
+   "n": 0,
+   "best_runs_values": [
+    0.55148,
+    0.55148
+   ],
+   "bundled": 29,
+   "confidence": "low",
+   "finding": "Only changed together with other things (29 runs): no isolated evidence."
+  },
+  {
+   "subject": "ROPE_BASE",
+   "n": 0,
+   "best_runs_values": [
+    100000.0,
+    100000.0
+   ],
+   "bundled": 4,
+   "confidence": "low",
+   "finding": "Only changed together with other things (4 runs): no isolated evidence."
+  },
+  {
+   "subject": "SEQ_LEN",
+   "n": 0,
+   "best_runs_values": [
+    1024.0,
+    1024.0
+   ],
+   "bundled": 1,
+   "confidence": "low",
+   "finding": "Only changed together with other things (1 runs): no isolated evidence."
+  },
+  {
+   "subject": "SHORT_DEVICE_BATCH_SIZE",
+   "n": 0,
+   "best_runs_values": [
+    16.0,
+    32.0
+   ],
+   "bundled": 4,
+   "confidence": "low",
+   "finding": "Only changed together with other things (4 runs): no isolated evidence."
+  },
+  {
+   "subject": "TOTAL_BATCH_SIZE",
+   "n": 0,
+   "best_runs_values": [
+    131072.0,
+    131072.0
+   ],
+   "bundled": 2,
+   "confidence": "low",
+   "finding": "Only changed together with other things (2 runs): no isolated evidence."
+  },
+  {
+   "subject": "WARMUP_STEPS",
+   "n": 0,
+   "best_runs_values": [
+    20.0,
+    20.0
+   ],
+   "bundled": 4,
+   "confidence": "low",
+   "finding": "Only changed together with other things (4 runs): no isolated evidence."
+  }
+ ],
+ "code": [
+  {
+   "subject": "05_architecture",
+   "n": 11,
+   "helped": 2,
+   "hurt": 5,
+   "neutral": 4,
+   "median_effect": 0.003075,
+   "best_effect": -0.001327,
+   "bundled": 128,
+   "confidence": "low",
+   "finding": "Changes here mostly hurt: 2 helped, 5 hurt, 4 neutral of 11 (median +0.0031, best -0.0013)."
+  },
+  {
+   "subject": "03_nki_kernels",
+   "n": 7,
+   "helped": 0,
+   "hurt": 0,
+   "neutral": 7,
+   "median_effect": 2.2e-05,
+   "best_effect": 1.8e-05,
+   "bundled": 51,
+   "confidence": "low",
+   "finding": "Changes here made no measurable difference: 0 helped, 0 hurt, 7 neutral of 7 (median +0.0000, best +0.0000)."
+  },
+  {
+   "subject": "01_imports_config",
+   "n": 3,
+   "helped": 0,
+   "hurt": 0,
+   "neutral": 3,
+   "median_effect": -4.5e-05,
+   "best_effect": -5.5e-05,
+   "bundled": 19,
+   "confidence": "low",
+   "finding": "Changes here made no measurable difference: 0 helped, 0 hurt, 3 neutral of 3 (median -0.0000, best -0.0001)."
+  },
+  {
+   "subject": "06_optimizer",
+   "n": 3,
+   "helped": 0,
+   "hurt": 0,
+   "neutral": 3,
+   "median_effect": 0.000177,
+   "best_effect": 4.4e-05,
+   "bundled": 13,
+   "confidence": "low",
+   "finding": "Changes here made no measurable difference: 0 helped, 0 hurt, 3 neutral of 3 (median +0.0002, best +0.0000)."
+  },
+  {
+   "subject": "08_data_sampler",
+   "n": 3,
+   "helped": 1,
+   "hurt": 1,
+   "neutral": 1,
+   "median_effect": -6.5e-05,
+   "best_effect": -0.003833,
+   "bundled": 16,
+   "confidence": "low",
+   "finding": "Changes here were mixed: 1 helped, 1 hurt, 1 neutral of 3 (median -0.0001, best -0.0038)."
+  },
+  {
+   "subject": "11_train_loop",
+   "n": 3,
+   "helped": 0,
+   "hurt": 0,
+   "neutral": 3,
+   "median_effect": -1.5e-05,
+   "best_effect": -0.000169,
+   "bundled": 20,
+   "confidence": "low",
+   "finding": "Changes here made no measurable difference: 0 helped, 0 hurt, 3 neutral of 3 (median -0.0000, best -0.0002)."
+  },
+  {
+   "subject": "04_loss_head",
+   "n": 2,
+   "helped": 0,
+   "hurt": 0,
+   "neutral": 2,
+   "median_effect": -0.000181,
+   "best_effect": -0.000322,
+   "bundled": 6,
+   "confidence": "low",
+   "finding": "Changes here made no measurable difference: 0 helped, 0 hurt, 2 neutral of 2 (median -0.0002, best -0.0003)."
+  },
+  {
+   "subject": "09_schedule",
+   "n": 1,
+   "helped": 0,
+   "hurt": 0,
+   "neutral": 1,
+   "median_effect": 2.3e-05,
+   "best_effect": 2.3e-05,
+   "bundled": 9,
+   "confidence": "low",
+   "finding": "Changes here made no measurable difference: 0 helped, 0 hurt, 1 neutral of 1 (median +0.0000, best +0.0000)."
+  },
+  {
+   "subject": "07_checkpoint_eval",
+   "n": 0,
+   "bundled": 5,
+   "confidence": "low",
+   "finding": "Only changed together with other things (5 runs): no isolated evidence."
+  }
+ ],
+ "lessons": [
+  {
+   "text": "Fastest route to the best known result on this workload: start from the reference implementation (af knowledge reference neuron-trn2 --to profiles/aws-baseline/train.py), check it with a 3-minute run, then train. On other hardware, check that it runs and adapt only what that hardware needs.",
+   "evidence": "the reference is the best model's code",
+   "confidence": "high",
+   "status": "draft"
+  },
+  {
+   "text": "Start from the recipe, not from tuning: in one 30-minute attempt from AWS's baseline, an agent that tuned settings and throughput reached 1.157 BPB; the best model's redesign reached 1.032 and its full recipe 0.953. Implement the recipe's components in order and verify each with a short run.",
+   "evidence": "one-shot run and the improvement path",
+   "confidence": "high",
+   "status": "draft"
+  },
+  {
+   "text": "The baseline's data sampler discards about 39% of the training tokens; streaming every token like the evaluation does was the largest single gain after the redesign (about 0.037 BPB).",
+   "evidence": "the improvement path",
+   "confidence": "high",
+   "status": "draft"
+  },
+  {
+   "text": "Single-setting tuning had plateaued: most of the 171 isolated setting changes were no better than a rerun of the best run. The gains came from numerics, throughput and kernels, not from one more knob.",
+   "evidence": "this table: 171 isolated setting changes against the rerun offset",
+   "confidence": "high",
+   "status": "draft"
+  },
+  {
+   "text": "The best run so far is optimistic. Re-running it with three other seeds scored 0.0033 to 0.0041 worse, while one 30-minute run otherwise varies by about 0.0004 (up to 0.0015). Confirm a small win with a rerun or a longer evaluation before promoting it.",
+   "evidence": "three seed-only reruns; repeated-run measurements",
+   "confidence": "high",
+   "status": "draft"
+  },
+  {
+   "text": "A 2M-token validation cannot rank changes smaller than about 0.001. A 16M-token evaluation tracked an independent held-out evaluation within +0.0003 to +0.0006 in four checks.",
+   "evidence": "four comparisons of 16M-token and independent held-out scores",
+   "confidence": "medium",
+   "status": "draft"
+  },
+  {
+   "text": "At a fixed time budget, speed is score: about 0.0005 BPB per 1% more tokens per second for this model. Take a change when its speed gain plus its quality change is net better.",
+   "evidence": "throughput experiments",
+   "confidence": "medium",
+   "status": "draft"
+  },
+  {
+   "text": "A step took about 450 ms: forward 142 ms and backward 256 ms in compiled graphs, plus about 50 ms of optimizer and collectives. Dense matmuls ran at 38-44 TF/s of a peak near 87; compiler-inserted transposes took about 35% of forward matrix-engine time.",
+   "evidence": "step profiles",
+   "confidence": "medium",
+   "status": "draft"
+  },
+  {
+   "text": "Making the Linear matmuls nearly free cut the step by 25%: faster matmul kernels are the largest speed opportunity left on this model.",
+   "evidence": "a ceiling experiment",
+   "confidence": "medium",
+   "status": "draft"
+  },
+  {
+   "text": "An all-reduce of the 277M bf16 gradients took 7.5-7.9 ms; reduce-scatter plus all-gather was slower (11 + 38 ms).",
+   "evidence": "collective timings",
+   "confidence": "medium",
+   "status": "draft"
+  },
+  {
+   "text": "Splitting Muon's MLP parameter groups across ranks, balanced by measured cost, cut the optimizer's critical path from 23 to about 19 ms and improved the score.",
+   "evidence": "optimizer timing and score",
+   "confidence": "medium",
+   "status": "draft"
+  },
+  {
+   "text": "bf16 stochastic rounding in training improved the 16M-token score by about 0.0003 and, with a fixed seed, is deterministic from run to run.",
+   "evidence": "paired runs",
+   "confidence": "medium",
+   "status": "draft"
+  },
+  {
+   "text": "Compiler option -O3 crashed. The nemo distribution strategy, a 1024 scratchpad, mixed-precision accumulation and model-type options gave no gain; --distribution-strategy=llm-training helped slightly.",
+   "evidence": "compiler-option runs",
+   "confidence": "medium",
+   "status": "draft"
+  },
+  {
+   "text": "At 5 layers and width 1,024, an MLP of 10,240 was best: 9,216 (+0.006) and 11,264 (+0.002 to +0.004) were worse. Batches of 164k or 197k tokens, 16 heads of 64, a tail EMA, and data filtering or reordering did not help.",
+   "evidence": "closed directions",
+   "confidence": "medium",
+   "status": "draft"
+  }
+ ],
+ "context": "GPT-style language model (5 layers, width 1,024, MLP 10,240, 277M parameters, 8,192-entry BPE vocabulary) pre-trained on ClimbMix web text for 30 minutes on one trn2.3xlarge (Trainium2, 4 logical NeuronCores at LNC=2), Muon for matrices and AdamW for the rest, scored by validation bits per byte. Lessons transfer best to similar models and budgets.",
+ "recipe": {
+  "summary": "From AWS's baseline train.py (1.263 BPB in 30 minutes), the best model reached 0.953. About three quarters of that came from the redesign and the data loader below; the rest from many small refinements. Implement the components in this order; the settings are the exact values of the best model.",
+  "components": [
+   {
+    "name": "Train on every token",
+    "what": "Build training rows the way the evaluation builds validation rows: append every BOS-prefixed document to one token stream and cut rows of 1,025 tokens with stride 1,024, reading this rank's row groups in order and reshuffling document order on every pass after the first. The baseline's sampler packs whole documents best-fit and throws away about 39% of the tokens.",
+    "effect": -0.037,
+    "confidence": "high",
+    "code": "def make_stream_dataloader(tokenizer, batch_size: int, seq_len: int, device, rank: int, world_size: int):\n    \"\"\"Train rows built the way the trusted scorer builds validation rows (prepare.make_eval_dataloader).\n\n    The scorer appends every document (BOS-prefixed) to one token stream and cuts rows of seq_len + 1 tokens with\n    stride seq_len, so every token is scored, rows usually start mid-document and span document boundaries. The\n    default training sampler instead packs whole documents best-fit, discards document tails (~39% of tokens on the\n    provided shards) and repeats identical rows each pass. This sampler reads the provided train row groups of this\n    rank, discards nothing, and reshuffles row-group and document order on every pass after the first.\n    \"\"\"\n    import random\n    import pyarrow.parquet as pq\n    from prepare import _row_groups_for_split\n    row_cap = seq_len + 1\n    bos = tokenizer.get_bos_token_id()\n    groups = _row_groups_for_split(\"train\", rank, world_size)\n    state = {\"epoch\": 0}\n    token_stream: list[int] = []\n    row_buffer = torch.empty((batch_size, row_cap), dtype=torch.long)\n    inputs = torch.empty((batch_size, seq_len), dtype=torch.int32, device=device)\n    targets = torch.empty((batch_size, seq_len), dtype=torch.long, device=device)\n\n    def documents():\n        epoch = 0\n        while True:\n            epoch += 1\n            order = list(groups)   # ablation: no per-pass reshuffling of row groups\n            for path, rg_idx in order:\n                texts = pq.ParquetFile(path).read_row_group(rg_idx).column(\"text\").to_pylist()\n                for i in range(0, len(texts), TOKENIZER_BATCH_SIZE):\n                    yield tokenizer.encode(texts[i:i + TOKENIZER_BATCH_SIZE], prepend=bos,\n                                           num_threads=TOKENIZER_THREADS), epoch\n\n    stream = documents()\n    start = 0\n    while True:\n        for row_idx in range(batch_size):\n            while len(token_stream) - start < row_cap:\n                docs, epoch = next(stream)\n                state[\"epoch\"] = epoch\n                if start:\n                    del token_stream[:start]\n                    start = 0\n                for doc in docs:\n                    token_stream.extend(doc)\n            row_buffer[row_idx] = torch.tensor(token_stream[start:start + row_cap], dtype=torch.long)\n            start += seq_len          # stride seq_len, like the scorer: every target token is used exactly once\n        inputs.copy_(row_buffer[:, :-1].to(dtype=torch.int32))\n        # (Codex X-001): BOS targets have zero bytes and are excluded from the scored BPB\n        # (prepare.evaluate_bpb masks nbytes == 0), so do not spend training loss on them.\n        # Inputs keep BOS; only the target is ignored (-1), which the fused loss already handles.\n        train_y = row_buffer[:, 1:].clone()\n        train_y.masked_fill_(train_y == bos, -1)\n        targets.copy_(train_y)\n        yield inputs, targets, dict(state)"
+   },
+   {
+    "name": "Model shape",
+    "what": "DEPTH 5, ASPECT_RATIO 180, HEAD_DIM 128: width DEPTH*ASPECT_RATIO rounded up to a multiple of 128 = 1,024, so 8 heads; MLP width 10,240 with ReLU-squared; sequence length 1,024; about 277M parameters including the bigram table.",
+    "confidence": "high"
+   },
+   {
+    "name": "Batch and time",
+    "what": "16 to 32 sequences per device with no gradient accumulation (DEVICE_BATCH_SIZE 32 at the end), TOTAL_BATCH_SIZE 131,072 tokens (32 x 1,024 x 4 processes). Train on time, not steps: NUM_STEPS very large so the 1,800 s budget ends training (the baseline stops at 1,000 steps). Memory: 32 sequences per device fit only with the fused, chunked cross-entropy (Numerics and speed), which never builds the full logits; without it use 16 per device with 2-step gradient accumulation (same 131k batch), or the device runs out of memory.",
+    "confidence": "high"
+   },
+   {
+    "name": "Hashed-bigram embedding",
+    "what": "A second embedding table of 524,288 rows x 256 dimensions indexed by a hash of (previous token, current token), e.g. (36313*cur XOR 27191*prev) mod (rows-1), with a reserved row for the first position and a random +-1 sign per (cur XOR prev); its rows are added to the first 256 dimensions of the token embedding, scaled by a learned scalar initialized to 0.05.",
+    "effect": -0.0026,
+    "confidence": "medium",
+    "code": "    def forward(self, idx: torch.Tensor, targets: torch.Tensor | None = None, loss_reduction: str = \"mean\"):\n        _b, t = idx.shape\n        assert t <= self.config.sequence_len\n        cos, sin = self.cos[:, :t], self.sin[:, :t]\n        nki_embed = (USE_NKI_EMBED_BWD and _HAS_NKI and self.bigram_embed is not None and idx.device.type == \"neuron\"\n                     and idx.numel() % _NKI_PARTITION == 0)\n        if not nki_embed:\n            x = self.transformer.wte(idx).to(COMPUTE_DTYPE)\n        if self.bigram_embed is not None:\n            # Hash [previous token, current token] into a compact embedding table.\n            # The first token of each sequence uses a reserved row.\n            cur = idx.to(torch.int32)\n            prev = torch.cat([torch.zeros_like(cur[:, :1]), cur[:, :-1]], dim=1)\n            mod = BIGRAM_VOCAB_SIZE - 1\n            h_tail = torch.bitwise_xor(36313 * cur, 27191 * prev) % mod\n            h = torch.cat([torch.full_like(h_tail[:, :1], mod), h_tail[:, 1:]], dim=1)\n            sign_idx = torch.bitwise_xor(cur, prev) % self.bigram_sign_table.shape[0]\n            signs = self.bigram_sign_table[sign_idx].to(COMPUTE_DTYPE)\n            if nki_embed:\n                x, bg_rows = _EmbedPairNKI.apply(self.transformer.wte.weight, self.bigram_embed.weight, idx, h)\n                x = x.to(COMPUTE_DTYPE)\n                bg = bg_rows.to(COMPUTE_DTYPE) * signs\n            else:\n                bg = _EmbeddingIndexAdd.apply(self.bigram_embed.weight, h).to(COMPUTE_DTYPE) * signs\n            x = torch.cat([\n                x[..., :BIGRAM_DIM] + self.bigram_lambda.to(x.dtype) * bg,\n                x[..., BIGRAM_DIM:],\n            ], dim=-1)\n        if self.smear_lambda is not None:\n            # Direct one-token look-back. No future-token access; causality is preserved.\n            prev_x = torch.cat([torch.zeros_like(x[:, :1]), x[:, :-1]], dim=1)\n            x = x + self.smear_lambda.to(x.dtype) * prev_x\n        x = norm(x)\n        x0 = x\n        v0 = None\n        for block in self.transformer.h:\n            x, v0 = block(x, x0, cos, sin, v0)\n        x = norm(x)\n        if targets is None or loss_reduction != \"mean\":\n            # Scoring path, untouched: prepare.py's evaluate_bpb calls model(x) with no\n            # targets and recomputes cross-entropy from these logits itself.\n            logits = self.lm_head(x)[..., :self.config.vocab_size].float()\n            logits = LOGIT_SOFTCAP * torch.tanh(logits / LOGIT_SOFTCAP)\n            if targets is None:\n                return logits\n            loss = F.cross_entropy(\n                logits.reshape(-1, logits.size(-1)),\n                targets.reshape(-1),\n                ignore_index=-1,\n                reduction=loss_reduction,\n            )\n            if loss_reduction == \"none\":\n                return loss.view_as(targets)\n            return loss\n        return fused_softcap_cross_entropy(\n            x.reshape(-1, x.size(-1)),\n            self.lm_head.weight[:self.config.vocab_size].to(x.dtype),\n            targets.reshape(-1),\n            LOGIT_SOFTCAP,\n            self.config.vocab_size,\n        )\n\nclass _EmbeddingIndexAdd(torch.autograd.Function):\n    \"\"\"Dense embedding gradient without a vocabulary-sized one-hot matrix.\"\"\"\n    @staticmethod\n    def forward(ctx, weight, indices):\n        ctx.save_for_backward(indices)\n        ctx.weight_shape = weight.shape\n        ctx.weight_dtype = weight.dtype\n        return F.embedding(indices, weight)\n\n    @staticmethod\n    def backward(ctx, grad_output):\n        (indices,) = ctx.saved_tensors\n        grad_weight = torch.zeros(ctx.weight_shape, dtype=ctx.weight_dtype, device=grad_output.device)\n        grad_weight.index_add_(0, indices.reshape(-1).long(), grad_output.reshape(-1, ctx.weight_shape[1]))\n        return grad_weight, None"
+   },
+   {
+    "name": "Blocks",
+    "what": "Pre-norm RMSNorm. Each block first mixes x = a*x + b*x0 with learned scalars, where x0 is the normalized embedding; attention uses rotary embeddings, RMSNorm on q and k after rotary, scale 1/sqrt(128); MLP is ReLU-squared. Output logits softcapped: 15*tanh(z/15).",
+    "confidence": "high",
+    "code": "def norm(x: torch.Tensor) -> torch.Tensor:\n    return F.rms_norm(x, (x.size(-1),))\n\ndef apply_rotary_emb(x: torch.Tensor, cos: torch.Tensor, sin: torch.Tensor) -> torch.Tensor:\n    d = x.shape[-1] // 2\n    rot = torch.cat((x[..., d:], x[..., :d]), dim=-1)\n    return x * cos + rot * sin\n\ndef relu_squared(x: torch.Tensor) -> torch.Tensor:\n    \"\"\"relu(x)**2, via the example NKI kernel when enabled, else eager.\"\"\"\n\n    if USE_NKI_RELU2 and _HAS_NKI and x.device.type == \"neuron\" and (x.numel() // x.shape[-1]) % _NKI_PARTITION == 0:\n        return _ReluSquaredNKI.apply(x)\n    return F.relu(x).square()\n\nclass Linear(nn.Linear):\n    \"\"\"Linear without bias that casts weight to input dtype (allows bf16 input with f32 weight).\"\"\"\n    def forward(self, x: torch.Tensor) -> torch.Tensor:\n        return F.linear(x, self.weight.to(dtype=x.dtype), None)\n\nclass MLP(nn.Module):\n    def __init__(self, config: GPTConfig):\n        super().__init__()\n        self.c_fc = Linear(config.n_embd, MLP_DIM, bias=False)\n        self.c_proj = Linear(MLP_DIM, config.n_embd, bias=False)\n    def forward(self, x: torch.Tensor) -> torch.Tensor:\n        if x.device.type == \"neuron\" and (x.numel() // x.shape[-1]) % 256 == 0:\n            hidden = _MLPProjectionReluSquaredNKI.apply(x, self.c_fc.weight.to(dtype=x.dtype))\n            return self.c_proj(hidden)\n        return self.c_proj(relu_squared(self.c_fc(x)))\n\nclass CausalSelfAttention(nn.Module):\n    def __init__(self, config: GPTConfig):\n        super().__init__()\n        self.n_head = config.n_head\n        self.n_embd = config.n_embd\n        self.head_dim = config.n_embd // config.n_head\n        assert self.head_dim * self.n_head == self.n_embd\n        self.c_q = Linear(config.n_embd, config.n_embd, bias=False)\n        self.c_k = Linear(config.n_embd, config.n_embd, bias=False)\n        self.c_v = Linear(config.n_embd, config.n_embd, bias=False)\n        self.c_proj = Linear(config.n_embd, config.n_embd, bias=False)\n        self.gate_weight = nn.Parameter(torch.zeros(config.n_head, config.n_embd))  # no RNG draw\n        self.sink = nn.Parameter(torch.zeros(config.n_head))   # learned sink logit per head (no RNG draw)\n    def _gate(self, x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:\n        # per-token, per-head output gate from this layer's normalized input; 2*sigmoid(0) = 1 at init.\n        b, t, c = y.shape\n        gate = (2.0 * torch.sigmoid(F.linear(x, self.gate_weight.to(x.dtype)).float())).to(y.dtype)\n        return (y.view(b, t, self.n_head, self.head_dim) * gate.unsqueeze(-1)).view(b, t, c)\n    def forward(\n        self, x: torch.Tensor, cos: torch.Tensor, sin: torch.Tensor,\n        v0: torch.Tensor | None = None,\n    ) -> tuple[torch.Tensor, torch.Tensor | None]:\n        b, t, c = x.shape\n        q = self.c_q(x).view(b, t, self.n_head, self.head_dim)\n        k = self.c_k(x).view(b, t, self.n_head, self.head_dim)\n        v = self.c_v(x).view(b, t, self.n_head, self.head_dim)\n        if USE_VALUE_RESIDUAL:\n            if v0 is None:\n                # Preserve the first layer's raw values and their gradient path.\n                v0 = v\n            else:\n                # This is always V from layer 1, not the previous layer's mixture.\n                v = 0.5 * v + 0.5 * v0\n        if x.device.type == \"neuron\" and t % 512 == 0 and self.head_dim == _NKI_PARTITION:\n            # rope, q/k RMSNorm and the softmax scale happen inside the flash kernels.\n            # q, k, v stay [B, T, C]; the kernels address each head by stride (no head-major copies).\n            cos_t = cos[0, :, 0, :].contiguous()\n            sin_t = sin[0, :, 0, :].contiguous()\n            z = F.linear(x, self.gate_weight.to(x.dtype))   # gate logits; the gate is applied in-kernel\n            y = _NormedFlashAttention.apply(q.reshape(b, t, c), k.reshape(b, t, c), v.reshape(b, t, c), cos_t, sin_t, z, self.sink)\n            return self.c_proj(y), v0\n        q = norm(apply_rotary_emb(q, cos, sin))\n        k = norm(apply_rotary_emb(k, cos, sin))\n        q = q.transpose(1, 2)\n        k = k.transpose(1, 2)\n        v = v.transpose(1, 2)\n        # explicit causal softmax with the zero-value sink column (same maths as the flash kernels)\n        att = torch.matmul(q, k.transpose(-1, -2)) * (1.0 / math.sqrt(self.head_dim))\n        causal = torch.ones(t, t, dtype=torch.bool, device=q.device).tril()\n        att = att.masked_fill(~causal, float(\"-inf\"))\n        sink = self.sink.to(att.dtype).view(1, -1, 1, 1).expand(b, -1, t, 1)\n        p = torch.softmax(torch.cat([att, sink], dim=-1).float(), dim=-1)[..., :t].to(v.dtype)\n        y = torch.matmul(p, v)\n        y = y.transpose(1, 2).contiguous().view(b, t, c)\n        return self.c_proj(self._gate(x, y)), v0\n\nclass Block(nn.Module):\n    def __init__(self, config: GPTConfig):\n        super().__init__()\n        self.attn = CausalSelfAttention(config)\n        self.mlp = MLP(config)\n        self.resid_lambda = nn.Parameter(torch.ones(1))\n        # x0 skip: mixes initial embedding into each layer's input (stabilizes deep nets)\n        self.x0_lambda = nn.Parameter(torch.zeros(1))\n    def forward(\n        self, x: torch.Tensor, x0: torch.Tensor, cos: torch.Tensor,\n        sin: torch.Tensor, v0: torch.Tensor | None = None,\n    ) -> tuple[torch.Tensor, torch.Tensor | None]:\n        x = self.resid_lambda.to(x.dtype) * x + self.x0_lambda.to(x0.dtype) * x0\n        attn_out, v0 = self.attn(norm(x), cos, sin, v0)\n        x = x + attn_out\n        x = x + self.mlp(norm(x))\n        return x, v0"
+   },
+   {
+    "name": "Attention output gate and sink",
+    "what": "Multiply each head's attention output by 2*sigmoid(W x) per token (W initialized to zero, so the gate starts at 1), and add a learned per-head sink: an extra key with zero value whose logit is a learned scalar in the softmax.",
+    "effect": -0.0013,
+    "confidence": "medium",
+    "code": "    def _gate(self, x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:\n        # per-token, per-head output gate from this layer's normalized input; 2*sigmoid(0) = 1 at init.\n        b, t, c = y.shape\n        gate = (2.0 * torch.sigmoid(F.linear(x, self.gate_weight.to(x.dtype)).float())).to(y.dtype)\n        return (y.view(b, t, self.n_head, self.head_dim) * gate.unsqueeze(-1)).view(b, t, c)\n\n    def __init__(self, config: GPTConfig):\n        super().__init__()\n        self.n_head = config.n_head\n        self.n_embd = config.n_embd\n        self.head_dim = config.n_embd // config.n_head\n        assert self.head_dim * self.n_head == self.n_embd\n        self.c_q = Linear(config.n_embd, config.n_embd, bias=False)\n        self.c_k = Linear(config.n_embd, config.n_embd, bias=False)\n        self.c_v = Linear(config.n_embd, config.n_embd, bias=False)\n        self.c_proj = Linear(config.n_embd, config.n_embd, bias=False)\n        self.gate_weight = nn.Parameter(torch.zeros(config.n_head, config.n_embd))  # no RNG draw\n        self.sink = nn.Parameter(torch.zeros(config.n_head))   # learned sink logit per head (no RNG draw)"
+   },
+   {
+    "name": "Initialization",
+    "what": "Nonzero V and output-projection init (std multiplier about 0.52) and Q/K init multiplier about 0.55; zero-initialized gate.",
+    "effect": -0.0016,
+    "confidence": "medium",
+    "code": "    @torch.no_grad()\n    def init_weights(self) -> None:\n        torch.nn.init.normal_(self.transformer.wte.weight, mean=0.0, std=0.3343)\n        torch.nn.init.normal_(self.lm_head.weight, mean=0.0, std=0.00054)\n        s = math.sqrt(3.0) * self.config.n_embd**-0.5\n        for block in self.transformer.h:\n            torch.nn.init.uniform_(block.attn.c_q.weight, -QK_INIT_MULT * s, QK_INIT_MULT * s)\n            torch.nn.init.uniform_(block.attn.c_k.weight, -QK_INIT_MULT * s, QK_INIT_MULT * s)\n            if USE_NONZERO_VO_INIT:\n                # Record-setting modded-nanoGPT variants moved V/O away from the\n                # old random-V/zero-O start. Keep the scale deliberately small.\n                vo_bound = math.sqrt(3.0) * VO_INIT_STD_MULT * self.config.n_embd**-0.5\n                torch.nn.init.uniform_(block.attn.c_v.weight, -vo_bound, vo_bound)\n                torch.nn.init.uniform_(block.attn.c_proj.weight, -vo_bound, vo_bound)\n            else:\n                torch.nn.init.uniform_(block.attn.c_v.weight, -s, s)\n                torch.nn.init.zeros_(block.attn.c_proj.weight)\n            torch.nn.init.uniform_(block.mlp.c_fc.weight, -0.24996 * s, 0.24996 * s)\n            torch.nn.init.zeros_(block.mlp.c_proj.weight)\n            torch.nn.init.zeros_(block.attn.gate_weight)\n            torch.nn.init.zeros_(block.attn.sink)\n            block.resid_lambda.fill_(1.0)\n            block.x0_lambda.fill_(0.06)\n        if self.bigram_embed is not None:\n            # Zero init makes the feature start as an exact no-op; the learned\n            # lambda is therefore safe even though it starts at 0.05.\n            torch.nn.init.zeros_(self.bigram_embed.weight)\n            self.bigram_lambda.fill_(BIGRAM_INIT_LAMBDA)\n        if self.smear_lambda is not None:\n            self.smear_lambda.fill_(SMEAR_INIT_LAMBDA)\n        cos, sin = self._precompute_rotary_embeddings(self.config.sequence_len, self.config.n_embd // self.config.n_head)\n        self.cos.copy_(cos)\n        self.sin.copy_(sin)"
+   },
+   {
+    "name": "Optimizer",
+    "what": "Muon (5 Newton-Schulz steps) for the 2-D weights: learning rate 0.05, weight decay 0.0125 (attention 0.01), momentum warming up from 0.80 to 0.89 over 350 steps, second-moment beta 0.89; Q and K updated as adjacent head pairs. AdamW (eps 1e-10) for the rest: token embedding LR 0.2, betas (0.8, 0.99), decay 0.001; output layer LR 0.002, betas (0.8, 0.96), decay 0.01; scalars LR 0.3, betas (0.9, 0.95), no decay; bigram table LR 0.5, betas (0.85, 0.95), decay 0.0035; gate LR 0.001; sink LR 0.01.",
+    "effect": -0.0065,
+    "confidence": "high",
+    "code": "    def setup_optimizer(self):\n        scalar_params = []\n        qk_params = []\n        matrix_params = []\n        for block in self.transformer.h:\n            scalar_params.extend([block.resid_lambda, block.x0_lambda])\n            qk_params.extend([block.attn.c_q.weight, block.attn.c_k.weight])\n            matrix_params.extend([block.attn.c_v.weight, block.attn.c_proj.weight])\n            matrix_params.extend(block.mlp.parameters())\n        if self.smear_lambda is not None:\n            scalar_params.append(self.smear_lambda)\n        if self.bigram_lambda is not None:\n            scalar_params.append(self.bigram_lambda)\n        embedding_params = list(self.transformer.wte.parameters())\n        lm_head_params = list(self.lm_head.parameters())\n        dmodel_lr_scale = (self.config.n_embd / 768) ** -0.5\n        param_groups = [\n            dict(kind=\"adamw\", params=embedding_params, lr=EMBEDDING_LR * dmodel_lr_scale, betas=EMBEDDING_BETAS, eps=ADAM_EPS, weight_decay=EMBEDDING_WEIGHT_DECAY),\n            dict(kind=\"adamw\", params=lm_head_params, lr=UNEMBEDDING_LR * dmodel_lr_scale, betas=HEAD_BETAS, eps=ADAM_EPS, weight_decay=HEAD_WEIGHT_DECAY),\n            dict(kind=\"adamw\", params=scalar_params, lr=SCALAR_LR, betas=SCALAR_BETAS, eps=ADAM_EPS, weight_decay=SCALAR_WEIGHT_DECAY),\n        ]\n        gate_params = [block.attn.gate_weight for block in self.transformer.h]\n        sink_params = [block.attn.sink for block in self.transformer.h]\n        if self.bigram_embed is not None:\n            param_groups.append(dict(\n                kind=\"adamw\", params=list(self.bigram_embed.parameters()),\n                lr=BIGRAM_LR * dmodel_lr_scale, betas=BIGRAM_BETAS,\n                eps=ADAM_EPS, weight_decay=BIGRAM_WEIGHT_DECAY,\n            ))\n        if USE_QK_PAIR_MUON:\n            param_groups.append(dict(\n                kind=\"muon_qk_pair\", params=qk_params, lr=MATRIX_LR, momentum=MUON_MOMENTUM_END,\n                beta2=MUON_BETA2, ns_steps=MUON_NS_STEPS, weight_decay=ATTN_WEIGHT_DECAY,\n                n_head=self.config.n_head, head_dim=self.config.n_embd // self.config.n_head,\n            ))\n        else:\n            matrix_params.extend(qk_params)\n        # the MLP Muon groups (5 matrices each, 23.1 / 20.8 ms, were the\n        # optimizer's critical path. Split each into 3 + 2 matrices; per-matrix maths is\n        # unchanged (every Muon op is batched per matrix). OPT_OWNERS below balances ranks.\n        for shape in sorted({p.shape for p in matrix_params}):\n            params = [p for p in matrix_params if p.shape == shape]\n            chunks = [params[:3], params[3:]] if MLP_DIM in shape and len(params) == 5 else [params]\n            wd = WEIGHT_DECAY if MLP_DIM in shape else ATTN_WEIGHT_DECAY\n            for chunk in chunks:\n                param_groups.append(dict(kind=\"muon\", params=chunk, lr=MATRIX_LR, momentum=MUON_MOMENTUM_END, beta2=MUON_BETA2, ns_steps=MUON_NS_STEPS, weight_decay=wd))\n        # appended last so the existing group indices/owners are unchanged\n        param_groups.append(dict(kind=\"adamw\", params=gate_params, lr=ATTN_GATE_LR * dmodel_lr_scale, betas=HEAD_BETAS, eps=ADAM_EPS, weight_decay=0.0))\n        param_groups.append(dict(kind=\"adamw\", params=sink_params, lr=ATTN_SINK_LR, betas=SCALAR_BETAS, eps=ADAM_EPS, weight_decay=0.0))\n        opt = MuonAdamW(param_groups)\n        for group in opt.param_groups:\n            group[\"initial_lr\"] = group[\"lr\"]\n            group[\"family_weight_decay\"] = group[\"weight_decay\"]\n        return opt\n\ndef _polar_express_impl(g, momentum_buffer, second, momentum, beta2, ns_steps):\n    momentum_buffer.lerp_(g, 1 - momentum)\n    g = g.lerp_(momentum_buffer, momentum)\n    x = g.bfloat16() if COMPUTE_DTYPE == torch.bfloat16 else g\n    x = x / (x.norm(dim=(-2, -1), keepdim=True) * 1.01 + 1e-6)\n    if x.shape[-2] > x.shape[-1]:\n        for a, b, c in POLAR_EXPRESS_COEFFS[:ns_steps]:\n            xtx = x.mT @ x\n            x = a * x + x @ (b * xtx + c * (xtx @ xtx))\n    else:\n        for a, b, c in POLAR_EXPRESS_COEFFS[:ns_steps]:\n            xxt = x @ x.mT\n            x = a * x + (b * xxt + c * (xxt @ xxt)) @ x\n    g = x\n    red_dim = -1 if g.shape[-2] >= g.shape[-1] else -2\n    v_mean = g.float().square().mean(dim=red_dim, keepdim=True)\n    red_dim_size = g.size(red_dim)\n    v_norm = (v_mean.sum(dim=(-2, -1), keepdim=True) * red_dim_size).sqrt()\n    second.lerp_(v_mean, 1 - beta2)\n    step_size = second.clamp_min(1e-10).rsqrt()\n    scaled = (v_mean * red_dim_size) * step_size.square()\n    v_norm_new = scaled.sum(dim=(-2, -1), keepdim=True).sqrt()\n    return g * (step_size * (v_norm / v_norm_new.clamp_min(1e-10))).to(g.dtype)\n\ndef _muon_weight_update_impl(g, w, momentum_buffer, second, lr, momentum, wd, beta2, ns_steps):\n    update = _polar_express_impl(g, momentum_buffer, second, momentum, beta2, ns_steps)\n    mask = (update * w) >= 0\n    w.sub_(lr * update + lr * wd * w * mask)\n    return w\n\ndef _muon_fused_impl(grads, params, w, momentum_buffer, second, lr, momentum, wd, beta2, ns_steps):\n    g = torch.stack(grads).float()\n    _muon_weight_update_impl(g, w, momentum_buffer, second, lr, momentum, wd, beta2, ns_steps)\n    for p, wi in zip(params, w.unbind(0)):\n        p.copy_(wi)\n\nclass MuonAdamW(torch.optim.Optimizer):\n    def __init__(self, param_groups):\n        super().__init__(param_groups, defaults={})\n        self._optimizer_rank = dist.get_rank() if dist.is_initialized() else 0\n        world = dist.get_world_size() if dist.is_initialized() else 1\n        loads = [0] * world\n        self._group_owners = [0] * len(self.param_groups)\n        sizes = [sum(p.numel() for p in group[\"params\"]) for group in self.param_groups]\n        # measured-cost owners for 4 ranks microbenchmark, ms):\n        # r0 bigram 8.2 + c_proj x2 ~10.3; r1 qk 3.0 + c_fc x3 14.7;\n        # r2 small AdamW + c_proj x3 ~13.4; r3 v/o 4.7 + c_fc x2 11.4.\n        if world == 4 and len(self.param_groups) == len(OPT_OWNERS_4):\n            for i, owner in enumerate(OPT_OWNERS_4):\n                self._group_owners[i] = owner\n                loads[owner] += sizes[i]\n        else:\n            for i in sorted(range(len(sizes)), key=lambda i: (-sizes[i], i)):\n                owner = min(range(world), key=lambda rank: (loads[rank], rank))\n                self._group_owners[i] = owner\n                loads[owner] += sizes[i]\n        print0(f\"optimizer group owners={self._group_owners} parameter loads={loads}\")\n    @torch.no_grad()\n    def _adamw_step_reference(self, group, do_update: bool):\n        beta1, beta2 = group[\"betas\"]\n        for p in group[\"params\"]:\n            if p.grad is None:\n                continue\n            state = self.state[p]\n            if not state:\n                state[\"step\"] = 0\n                state[\"exp_avg\"] = torch.zeros_like(p)\n                state[\"exp_avg_sq\"] = torch.zeros_like(p)\n                state[\"grad_accum\"] = torch.zeros_like(p)\n            state[\"grad_accum\"].add_(p.grad)\n            if not do_update:\n                continue\n            grad = state[\"grad_accum\"].mul_(1.0 / ADAM_ACCUM_STEPS)\n            state[\"step\"] += 1\n            exp_avg = state[\"exp_avg\"]\n            exp_avg_sq = state[\"exp_avg_sq\"]\n            p.mul_(1 - group[\"lr\"] * group[\"weight_decay\"])\n            exp_avg.lerp_(grad, 1 - beta1)\n            exp_avg_sq.lerp_(grad.square(), 1 - beta2)\n            bias1 = 1 - beta1 ** state[\"step\"]\n            bias2 = 1 - beta2 ** state[\"step\"]\n            update = exp_avg / bias1 / ((exp_avg_sq / bias2).sqrt() + group[\"eps\"])\n            p.add_(update, alpha=-group[\"lr\"])\n            state[\"grad_accum\"].zero_()\n    @torch.no_grad()\n    def _adamw_step(self, group, do_update: bool):\n        # The provided native backend has a fused AdamW kernel whose learning\n        # rate and step counters are tensor inputs, avoiding LR specialization.\n        if group[\"params\"][0].device.type != \"neuron\":\n            return self._adamw_step_reference(group, do_update)\n        # per-parameter eager ops batched into foreach ops (the scalar group paid ~2.8 ms in launches).\n        live = [p for p in group[\"params\"] if p.grad is not None]\n        if not live or ADAM_ACCUM_STEPS > 1 or not do_update:\n            return self._adamw_step_unbatched(group, do_update)\n        params, grads32, avgs, squares, steps = [], [], [], [], []\n        for p in live:\n            state = self.state[p]\n            if not state:\n                state[\"step\"] = torch.zeros((), dtype=torch.float32, device=p.device)\n                state[\"master\"] = p.detach().to(torch.float32).clone()\n                state[\"exp_avg\"] = torch.zeros_like(state[\"master\"])\n                state[\"exp_avg_sq\"] = torch.zeros_like(state[\"master\"])\n                state[\"grad32\"] = torch.zeros_like(state[\"master\"])\n            params.append(state[\"master\"])\n            grads32.append(state[\"grad32\"])\n            avgs.append(state[\"exp_avg\"])\n            squares.append(state[\"exp_avg_sq\"])\n            steps.append(state[\"step\"])\n        torch._foreach_copy_(grads32, [p.grad for p in live])   # bf16 -> fp32, one launch\n        torch._foreach_add_(steps, 1.0)\n        beta1, beta2 = group[\"betas\"]\n        torch._fused_adamw_(\n            params, grads32, avgs, squares, [], steps,\n            lr=group[\"lr\"], beta1=beta1, beta2=beta2,\n            weight_decay=group[\"weight_decay\"], eps=group[\"eps\"],\n            amsgrad=False, maximize=False,\n        )\n        torch._foreach_copy_(live, params)   # fp32 master -> bf16 parameter\n    @torch.no_grad()\n    def _adamw_step_unbatched(self, group, do_update: bool):\n        # The provided native backend has a fused AdamW kernel whose learning\n        # rate and step counters are tensor inputs, avoiding LR specialization.\n        if group[\"params\"][0].device.type != \"neuron\":\n            return self._adamw_step_reference(group, do_update)\n        params, grads, avgs, squares, steps = [], [], [], [], []\n        live = []\n        for p in group[\"params\"]:\n            if p.grad is None:\n                continue\n            state = self.state[p]\n            if not state:\n                state[\"step\"] = torch.zeros((), dtype=torch.float32, device=p.device)\n                state[\"master\"] = p.detach().to(torch.float32).clone()\n                state[\"exp_avg\"] = torch.zeros_like(state[\"master\"])\n                state[\"exp_avg_sq\"] = torch.zeros_like(state[\"master\"])\n                if ADAM_ACCUM_STEPS > 1:\n                    state[\"grad_accum\"] = torch.zeros_like(state[\"master\"])\n            grad = p.grad.to(torch.float32)\n            if ADAM_ACCUM_STEPS > 1:\n                state[\"grad_accum\"].add_(grad)\n                if not do_update:\n                    continue\n                grad = state[\"grad_accum\"] / ADAM_ACCUM_STEPS\n            elif not do_update:\n                continue\n            state[\"step\"].add_(1)\n            live.append(p)\n            params.append(state[\"master\"])\n            grads.append(grad)\n            avgs.append(state[\"exp_avg\"])\n            squares.append(state[\"exp_avg_sq\"])\n            steps.append(state[\"step\"])\n        if params:\n            beta1, beta2 = group[\"betas\"]\n            torch._fused_adamw_(\n                params, grads, avgs, squares, [], steps,\n                lr=group[\"lr\"], beta1=beta1, beta2=beta2,\n                weight_decay=group[\"weight_decay\"], eps=group[\"eps\"],\n                amsgrad=False, maximize=False,\n            )\n            torch._foreach_copy_(live, params)   # fp32 master -> bf16 parameter\n        if ADAM_ACCUM_STEPS > 1 and do_update:\n            for p in live:\n                self.state[p][\"grad_accum\"].zero_()\n    @staticmethod\n    def _polar_express_update(g, momentum_buffer, second, group):\n        if g.device.type == \"neuron\":\n            # The momentum schedule is a device input, avoiding specialization\n            # on hundreds of Python float values during the ramp.\n            momentum = torch.tensor(group[\"momentum\"], dtype=torch.float32, device=g.device)\n            return _compiled_polar_express(g, momentum_buffer, second, momentum, group[\"beta2\"], group[\"ns_steps\"])\n        return _polar_express_impl(g, momentum_buffer, second, group[\"momentum\"], group[\"beta2\"], group[\"ns_steps\"])\n    @torch.no_grad()\n    def _muon_step(self, group):\n        params = group[\"params\"]\n        if not params:\n            return\n        p0 = params[0]\n        state = self.state[p0]\n        shape = p0.shape\n        if \"momentum_buffer\" not in state:\n            state[\"momentum_buffer\"] = torch.zeros(len(params), *shape, dtype=torch.float32, device=p0.device)\n        if \"second_momentum_buffer\" not in state:\n            state_shape = (len(params), shape[-2], 1) if shape[-2] >= shape[-1] else (len(params), 1, shape[-1])\n            state[\"second_momentum_buffer\"] = torch.zeros(state_shape, dtype=torch.float32, device=p0.device)\n        if \"stacked_grads\" not in state:\n            state[\"stacked_grads\"] = torch.empty(len(params), *shape, dtype=torch.float32, device=p0.device)\n        first = \"stacked_params\" not in state\n        if first:\n            # fp32 master weights, kept across steps; the bf16 parameters are written from them.\n            state[\"stacked_params\"] = torch.empty(len(params), *shape, dtype=torch.float32, device=p0.device)\n        g = state[\"stacked_grads\"]\n        w = state[\"stacked_params\"]\n        lr = group[\"lr\"] * max(1.0, shape[-2] / shape[-1]) ** 0.5\n        wd = group[\"weight_decay\"]\n        if USE_FUSED_MUON and not first and g.device.type == \"neuron\" and all(p.grad is not None for p in params):\n            lr_input = torch.tensor(lr, dtype=torch.float32, device=g.device)\n            momentum_input = torch.tensor(group[\"momentum\"], dtype=torch.float32, device=g.device)\n            _compiled_muon_fused([p.grad for p in params], params, w, state[\"momentum_buffer\"], state[\"second_momentum_buffer\"],\n                                 lr_input, momentum_input, wd, group[\"beta2\"], group[\"ns_steps\"])\n            return\n        for i, p in enumerate(params):\n            if p.grad is None:\n                g[i].zero_()\n            else:\n                g[i].copy_(p.grad)\n            if first:\n                w[i].copy_(p)\n        if g.device.type == \"neuron\":\n            lr_input = torch.tensor(lr, dtype=torch.float32, device=g.device)\n            momentum_input = torch.tensor(group[\"momentum\"], dtype=torch.float32, device=g.device)\n            _compiled_muon_weight_update(g, w, state[\"momentum_buffer\"], state[\"second_momentum_buffer\"], lr_input, momentum_input, wd, group[\"beta2\"], group[\"ns_steps\"])\n        else:\n            _muon_weight_update_impl(g, w, state[\"momentum_buffer\"], state[\"second_momentum_buffer\"], lr, group[\"momentum\"], wd, group[\"beta2\"], group[\"ns_steps\"])\n        torch._foreach_copy_(params, list(w.unbind(0)))\n    @torch.no_grad()\n    def _muon_qk_pair_step(self, group):\n        \"\"\"Muon Q/K updates on adjacent head-pairs instead of the full matrix.\"\"\"\n        params = group[\"params\"]\n        if not params:\n            return\n        n_head = group[\"n_head\"]\n        head_dim = group[\"head_dim\"]\n        assert n_head % 2 == 0\n        p0 = params[0]\n        pairs_per_param = n_head // 2\n        pair_shape = (2 * head_dim, p0.shape[-1])\n        npairs = len(params) * pairs_per_param\n        state = self.state[p0]\n        if \"pair_momentum_buffer\" not in state:\n            state[\"pair_momentum_buffer\"] = torch.zeros(npairs, *pair_shape, dtype=torch.float32, device=p0.device)\n        if \"pair_second_momentum_buffer\" not in state:\n            second_shape = (npairs, pair_shape[-2], 1) if pair_shape[-2] >= pair_shape[-1] else (npairs, 1, pair_shape[-1])\n            state[\"pair_second_momentum_buffer\"] = torch.zeros(second_shape, dtype=torch.float32, device=p0.device)\n        if \"pair_stacked_grads\" not in state:\n            state[\"pair_stacked_grads\"] = torch.empty(npairs, *pair_shape, dtype=torch.float32, device=p0.device)\n        first = \"pair_stacked_params\" not in state\n        if first:\n            state[\"pair_stacked_params\"] = torch.empty(npairs, *pair_shape, dtype=torch.float32, device=p0.device)\n        g = state[\"pair_stacked_grads\"]\n        w = state[\"pair_stacked_params\"]\n        if USE_FUSED_MUON and not first and g.device.type == \"neuron\" and all(p.grad is not None for p in params):\n            lr = group[\"lr\"] * max(1.0, pair_shape[-2] / pair_shape[-1]) ** 0.5\n            lr_input = torch.tensor(lr, dtype=torch.float32, device=g.device)\n            momentum_input = torch.tensor(group[\"momentum\"], dtype=torch.float32, device=g.device)\n            _compiled_muon_pair_fused([p.grad for p in params], params, w, state[\"pair_momentum_buffer\"], state[\"pair_second_momentum_buffer\"],\n                                      lr_input, momentum_input, group[\"weight_decay\"], group[\"beta2\"], group[\"ns_steps\"], n_head, head_dim)\n            return\n        cursor = 0\n        for p in params:\n            pv = p.view(n_head, head_dim, p.shape[-1]).view(pairs_per_param, 2 * head_dim, p.shape[-1])\n            if p.grad is None:\n                g[cursor:cursor + pairs_per_param].zero_()\n            else:\n                gv = p.grad.view(n_head, head_dim, p.shape[-1]).view(pairs_per_param, 2 * head_dim, p.shape[-1])\n                g[cursor:cursor + pairs_per_param].copy_(gv)\n            if first:\n                w[cursor:cursor + pairs_per_param].copy_(pv)\n            cursor += pairs_per_param\n        lr = group[\"lr\"] * max(1.0, pair_shape[-2] / pair_shape[-1]) ** 0.5\n        wd = group[\"weight_decay\"]\n        if g.device.type == \"neuron\":\n            lr_input = torch.tensor(lr, dtype=torch.float32, device=g.device)\n            momentum_input = torch.tensor(group[\"momentum\"], dtype=torch.float32, device=g.device)\n            _compiled_muon_weight_update(g, w, state[\"pair_momentum_buffer\"], state[\"pair_second_momentum_buffer\"], lr_input, momentum_input, wd, group[\"beta2\"], group[\"ns_steps\"])\n        else:\n            _muon_weight_update_impl(g, w, state[\"pair_momentum_buffer\"], state[\"pair_second_momentum_buffer\"], lr, group[\"momentum\"], wd, group[\"beta2\"], group[\"ns_steps\"])\n        cursor = 0\n        for p in params:\n            updated = w[cursor:cursor + pairs_per_param].reshape_as(p)\n            p.copy_(updated)\n            cursor += pairs_per_param\n    @torch.no_grad()\n    def step(self, step_idx: int = 0):\n        do_adam_update = ((step_idx + 1) % ADAM_ACCUM_STEPS == 0)\n        for owner, group in zip(self._group_owners, self.param_groups):\n            if owner != self._optimizer_rank:\n                continue\n            if group[\"kind\"] == \"adamw\":\n                self._adamw_step(group, do_adam_update)\n            elif group[\"kind\"] == \"muon\":\n                self._muon_step(group)\n            elif group[\"kind\"] == \"muon_qk_pair\":\n                self._muon_qk_pair_step(group)\n            else:\n                raise ValueError(f\"unknown optimizer kind: {group['kind']}\")\n        if dist.is_initialized():\n            # All replicas retain the complete model. Only optimizer work/state\n            # is assigned to owners; every updated parameter is broadcast before\n            # the step boundary, checkpointing, or another forward pass.\n            # Native broadcast is zero(non-owner) followed by allreduce(SUM).\n            # Submit the same tensors together to avoid one collective per parameter.\n            params = []\n            non_owned = []\n            for owner, group in zip(self._group_owners, self.param_groups):\n                params.extend(group[\"params\"])\n                if owner != self._optimizer_rank:\n                    non_owned.extend(group[\"params\"])\n            if non_owned:\n                torch._foreach_zero_(non_owned)\n            dist.all_reduce_coalesced(params, op=dist.ReduceOp.SUM)"
+   },
+   {
+    "name": "Schedule (and no recompiles)",
+    "what": "Linear warmup over 20 steps; constant; then a warmdown over the last 62.5% of the time budget down to 2.5% of peak. On Trainium, take the warmdown in 20 discrete steps that reuse the warmup's multipliers (k/20): every new learning-rate value otherwise compiles a new graph and steps slow from about 1.2 s to 3.5-5 s.",
+    "effect": -0.0015,
+    "confidence": "high",
+    "code": "def lr_multiplier(step: int, progress: float = 0.0) -> float:\n    if step < WARMUP_STEPS:\n        return (step + 1) / max(1, WARMUP_STEPS)\n\n    warmdown_start = 1.0 - WARMDOWN_RATIO\n    if progress <= warmdown_start:\n        return 1.0\n    wd_progress = (progress - warmdown_start) / WARMDOWN_RATIO\n    wd_progress = min(max(wd_progress, 0.0), 1.0)\n    if wd_progress >= 0.95:\n        return FINAL_LR_FRAC\n    bucket = min(int((wd_progress / 0.95) * WARMUP_STEPS),\n                 WARMUP_STEPS - 1)\n    return (WARMUP_STEPS - bucket) / WARMUP_STEPS\n\ndef muon_momentum(step: int) -> float:\n    frac = min(step / MUON_MOMENTUM_WARMUP, 1.0)\n    return (1 - frac) * MUON_MOMENTUM_START + frac * MUON_MOMENTUM_END"
+   },
+   {
+    "name": "Numerics and speed",
+    "what": "bf16 compute with fp32 master weights; bf16 stochastic rounding in training (NEURON_RT_STOCHASTIC_ROUNDING_EN=1, a different seed per rank); torch.compile with the neuron backend (the reference turns it on by default; in your own script add --compile to the profile's launch arguments, profile.json \"launch\": {\"neuron\": \"--compile\"}); speed matters because about 0.0005 BPB is worth 1% throughput. Later gains came from custom kernels (ReLU-squared MLP, flash attention, cross-entropy, embedding backward).",
+    "effect": -0.0066,
+    "confidence": "medium",
+    "code": "class _FusedSoftcapCrossEntropy(torch.autograd.Function):\n    \"\"\"cross_entropy(cap*tanh((x @ w.T)/cap), targets) without materializing logits.\"\"\"\n\n    @staticmethod\n    def forward(ctx, x, weight, targets, cap, vocab, chunk):\n        rows = x.shape[0]\n        # prepare.py's dataloader pads short sequences with target -1, and the reference\n        # passes ignore_index=-1. Ignored rows must contribute nothing to the sum AND be\n        # excluded from the mean's denominator, exactly as F.cross_entropy does.\n        valid = (targets >= 0)\n        safe = targets.clamp_min(0).to(torch.int32)\n        count = valid.sum().clamp_min(1)\n        total = torch.zeros((rows, 1), dtype=torch.float32, device=x.device)\n        saved = []\n        for start, stop in _chunks(vocab, chunk):\n            u = torch.nn.functional.linear(x, weight[start:stop])\n            # Keep the bf16 pre-activations. Recomputing them in backward costs a full\n            # [rows, width] x [width, vocab] matmul, which measured at +22.5 ms/step --\n            # more than the materialization it was meant to avoid. This is still far\n            # below the reference, which held fp32 logits plus tanh and log_softmax\n            # intermediates; one bf16 tensor is a quarter of that.\n            saved.append(u)\n            if _HAS_LOSS_NKI and x.device.type == \"neuron\" and rows % _LOSS_PARTITION == 0:\n                kernel = _softcap_expsum_lnc2 if _nki_row_grid(rows) == 2 else _softcap_expsum\n                total = total + kernel(u, cap)\n            else:\n                z = torch.tanh(u.float() / cap)\n                total = total + torch.exp(cap * z - cap).sum(dim=-1, keepdim=True)\n        # logsumexp = cap + log(sum exp(z - cap)); exact because softcap bounds z.\n        lse = torch.log(total) + cap\n        # the denominator is built from the bf16 logits in `saved`, but the target\n        # logit was recomputed independently in fp32, so training optimised a slightly\n        # different objective than it scored. Gather the target from the same tensor.\n        assert len(saved) == 1, \"gather form requires LOSS_VOCAB_CHUNK == 0\"\n        u_target = torch.gather(saved[0], 1, safe.long().unsqueeze(1)).float()\n        z_target = torch.tanh(u_target / cap)\n        loss_rows = (lse - cap * z_target) * valid.unsqueeze(-1).float()\n        ctx.save_for_backward(x, weight, safe, lse, z_target, valid, count, *saved)\n        ctx.settings = (cap, vocab, chunk)\n        return loss_rows.sum() / count.float()\n\n    @staticmethod\n    def backward(ctx, grad_out):\n        x, weight, safe, lse, z_target, valid, count, *saved = ctx.saved_tensors\n        cap, vocab, chunk = ctx.settings\n        scale = (grad_out / count.float()).float()\n        keep = valid.unsqueeze(-1).float()\n        # The one-hot term carries the same softcap derivative as the rest of the row,\n        # and is zero for an ignored row.\n        sech_target = (1.0 - z_target * z_target) * keep * scale\n        grad_x = torch.zeros_like(x)\n        grad_w = torch.zeros_like(weight)\n        rows = x.shape[0]\n        for index, (start, stop) in enumerate(_chunks(vocab, chunk)):\n            piece = weight[start:stop]\n            u_all = saved[index]\n            cols = torch.arange(start, stop, device=x.device, dtype=safe.dtype)\n            gw = None\n            # walk the rows in LOSS_ROW_CHUNK blocks. At 32 rows/rank a single\n            # [32768, 8192] elementwise block ran ~2.3% slower per step than the same work\n            # at 16 rows/rank; the head grad is summed across blocks in fp32.\n            for r0 in range(0, rows, LOSS_ROW_CHUNK):\n                rs = slice(r0, min(r0 + LOSS_ROW_CHUNK, rows))\n                u = u_all[rs]\n                n = u.shape[0]\n                if (USE_NKI_CE_GRAD and _HAS_NKI and u.device.type == \"neuron\" and start == 0 and stop == vocab\n                        and cap == _CE_CAP and n % (2 * _NKI_PARTITION) == 0 and vocab % _CE_FB == 0 and u.dtype == x.dtype):\n                    g = _ce_grad_lnc[_nki_row_grid(n)](\n                        u.contiguous(), lse[rs].contiguous(), safe[rs].float().unsqueeze(1),\n                        (keep[rs] * scale).contiguous(), sech_target[rs].contiguous())\n                else:\n                    z = torch.tanh(u.float() / cap)\n                    g = torch.exp(cap * z - lse[rs]) * (1.0 - z * z)\n                    # fold the one-hot target term into g before the matmuls (the old\n                    # grad_w.index_add_ scatter gave a head gradient 13%/284% off at 16/32 rows).\n                    hit = (safe[rs].unsqueeze(1) == cols.unsqueeze(0)).float()\n                    g = (g * keep[rs] * scale - hit * sech_target[rs]).to(x.dtype)   # ignored rows contribute nothing\n                grad_x[rs] = grad_x[rs] + torch.matmul(g, piece)\n                part = torch.matmul(g.transpose(0, 1), x[rs]).float()\n                gw = part if gw is None else gw + part\n            grad_w[start:stop] = gw.to(grad_w.dtype)\n        return grad_x, grad_w, None, None, None, None"
+   },
+   {
+    "name": "Trainium kernels (NKI)",
+    "what": "Custom NKI kernels used on Trainium only, each with an eager fallback elsewhere: fused ReLU-squared, flash attention with rotary and q/k RMSNorm folded in, the softcapped cross-entropy gradient, and the token and bigram embedding backward.",
+    "platform": "neuron",
+    "effect": -0.0069,
+    "confidence": "medium",
+    "code": "    @nki.jit\n    def _relu_sq_fwd(x):\n        \"\"\"Fused y = relu(x)**2 for a 2-D [M, N] tensor, tiled over rows.\"\"\"\n        M, N = x.shape\n        out = nl.ndarray((M, N), dtype=x.dtype, buffer=nl.shared_hbm)\n        tiles_per_program = ((M + _NKI_PARTITION - 1) // _NKI_PARTITION) // nl.num_programs(0)\n        first_tile = nl.program_id(0) * tiles_per_program\n        for t in nl.affine_range(tiles_per_program):\n            rows = nl.ds((first_tile + t) * _NKI_PARTITION, _NKI_PARTITION)\n            xb = nl.ndarray((_NKI_PARTITION, N), dtype=x.dtype, buffer=nl.sbuf)\n            nisa.dma_copy(dst=xb, src=x[rows])\n            rb = nl.ndarray((_NKI_PARTITION, N), dtype=x.dtype, buffer=nl.sbuf)\n            nisa.tensor_scalar(dst=rb, data=xb, op0=nl.maximum, operand0=0.0)  # relu\n            yb = nl.ndarray((_NKI_PARTITION, N), dtype=x.dtype, buffer=nl.sbuf)\n            nisa.tensor_tensor(dst=yb, data1=rb, data2=rb, op=nl.multiply)     # square\n            nisa.dma_copy(dst=out[rows], src=yb)\n        return out\n\n    @nki.jit\n    def _relu_sq_bwd(x, grad_out):\n        \"\"\"Backward of relu(x)**2: grad_in = grad_out * 2 * relu(x).\"\"\"\n        M, N = x.shape\n        tile_n = 2048 if N % 2048 == 0 else N\n        out = nl.ndarray((M, N), dtype=x.dtype, buffer=nl.shared_hbm)\n        tiles_per_program = ((M + _NKI_PARTITION - 1) // _NKI_PARTITION) // nl.num_programs(0)\n        first_tile = nl.program_id(0) * tiles_per_program\n        for t in nl.affine_range(tiles_per_program):\n            rows = nl.ds((first_tile + t) * _NKI_PARTITION, _NKI_PARTITION)\n            for col_tile in nl.affine_range(N // tile_n):\n                cols = nl.ds(col_tile * tile_n, tile_n)\n                xb = nl.ndarray((_NKI_PARTITION, tile_n), dtype=x.dtype, buffer=nl.sbuf)\n                nisa.dma_copy(dst=xb, src=x[rows, cols])\n                gb = nl.ndarray((_NKI_PARTITION, tile_n), dtype=x.dtype, buffer=nl.sbuf)\n                nisa.dma_copy(dst=gb, src=grad_out[rows, cols])\n                rb = nl.ndarray((_NKI_PARTITION, tile_n), dtype=x.dtype, buffer=nl.sbuf)\n                nisa.tensor_scalar(dst=rb, data=xb, op0=nl.maximum, operand0=0.0)   # relu(x)\n                two_r = nl.ndarray((_NKI_PARTITION, tile_n), dtype=x.dtype, buffer=nl.sbuf)\n                nisa.tensor_scalar(dst=two_r, data=rb, op0=nl.multiply, operand0=2.0)\n                yb = nl.ndarray((_NKI_PARTITION, tile_n), dtype=x.dtype, buffer=nl.sbuf)\n                nisa.tensor_tensor(dst=yb, data1=two_r, data2=gb, op=nl.multiply)\n                nisa.dma_copy(dst=out[rows, cols], src=yb)\n        return out\n\n    class _MLPProjectionReluSquaredNKI(torch.autograd.Function):\n        @staticmethod\n        def forward(ctx, x, weight):\n            flat = x.reshape(-1, x.shape[-1])\n            mlp_kernel = _mlp_projection_relu_lnc2 if _NKI_LOGICAL_CORES == 2 else _mlp_projection_relu_lnc1\n            pre, out = mlp_kernel(flat.transpose(0, 1).contiguous(), weight.contiguous())\n            ctx.save_for_backward(flat, weight, pre)\n            ctx.input_shape = x.shape\n            return out.reshape(*x.shape[:-1], weight.shape[0])\n\n        @staticmethod\n        def backward(ctx, grad_out):\n            x, weight, pre = ctx.saved_tensors\n            bwd_kernel = _relu_sq_bwd_lnc2 if _nki_row_grid(pre.shape[0]) == 2 else _relu_sq_bwd\n            grad = bwd_kernel(pre, grad_out.reshape(pre.shape).contiguous())\n            return torch.matmul(grad, weight).reshape(ctx.input_shape), torch.matmul(grad.transpose(0, 1), x)\n\n    class _NormedFlashAttention(torch.autograd.Function):\n        \"\"\"Raw (pre-rope, pre-norm) q, k and v: [B, T, H*D] heads read/written in place by strided DMA,\n        no head-major copies); cos_t, sin_t: [T, D] rope tables.\n        Forward kernel applies rope, RMSNorm (fp32, eps = fp32 eps as F.rms_norm) and the softmax scale to q,\n        then attention; the backward runs the flash backward on the normalised tensors and chains the\n        gradients through norm and rope in _ropenorm_bwd.\"\"\"\n\n        @staticmethod\n        def forward(ctx, q, k, v, cos_t, sin_t, z, sink):\n            # z = gate logits [B, T, H]; the kernels take g = 2*sigmoid(z) as [B*H, 128, T/128] (lse layout)\n            b, t, h = z.shape\n            g = 2.0 * torch.sigmoid(z.float().permute(0, 2, 1).reshape(b * h, t // _NKI_PARTITION, _NKI_PARTITION).transpose(1, 2).contiguous())\n            # sink = per-head logits [H]; the kernel takes exp(sink) per (batch, head) as [B*H, 128, 1]\n            sink_bh = sink.float().repeat(b)\n            sink_e = torch.exp(sink_bh).view(b * h, 1, 1).expand(b * h, _NKI_PARTITION, 1).contiguous()\n            mask_kq, _ = _flash_masks(q.device)\n            o, lse, q_hat, k_hat, r_q, r_k = _flash_fwd_lnc[_NKI_LOGICAL_CORES](q, k, v, cos_t, sin_t, mask_kq, g, sink_e)\n            ctx.save_for_backward(q_hat, k_hat, v, o, lse, r_q, r_k, cos_t, sin_t, g, sink_bh)\n            ctx.z_dtype = z.dtype\n            ctx.sink_dtype = sink.dtype\n            return o\n\n        @staticmethod\n        def backward(ctx, grad_o):\n            q_hat, k_hat, v, o, lse, r_q, r_k, cos_t, sin_t, g, sink_bh = ctx.saved_tensors\n            _, mask_qk = _flash_masks(q_hat.device)\n            dq_hat, dk_hat, dv, rowdot = _flash_bwd_lnc[_NKI_LOGICAL_CORES](q_hat, k_hat, v, o, grad_o.contiguous(), lse, mask_qk, g)\n            D = q_hat.shape[-1]\n            H = v.shape[-1] // D\n            dq = _ropenorm_bwd_lnc[_NKI_LOGICAL_CORES](dq_hat, q_hat, r_q, cos_t, sin_t, 1.0 / math.sqrt(D), H)\n            dk = _ropenorm_bwd_lnc[_NKI_LOGICAL_CORES](dk_hat, k_hat, r_k, cos_t, sin_t, 1.0, H)\n            # dL/dz = sum_d(dY * O) * g * (1 - g/2) = rowsum(dY * Y) * (1 - g/2)\n            bh, p, nt = rowdot.shape\n            dz = (rowdot * (1.0 - 0.5 * g)).transpose(1, 2).reshape(bh // H, H, nt * p).permute(0, 2, 1).to(ctx.z_dtype)\n            # dL/db_h = -sum over queries of p_sink * rowsum(dO * O) (ungated attention; = rowsum(dY * Y)), p_sink = exp(b_h - lse)\n            dsink = -(torch.exp(sink_bh.view(-1, 1, 1) - lse) * rowdot).sum(dim=(1, 2)).view(-1, H).sum(0).to(ctx.sink_dtype)\n            return dq, dk, dv, None, None, dz, dsink\n\n    @nki.jit\n    def _ropenorm_bwd(dxh, xh, r, cos_t, sin_t, gain, n_head):\n        \"\"\"Backward of x_hat = gain * rmsnorm(rope(x)) for token-major [BH, T, D] tensors.\n        dxh: grad of x_hat; xh: x_hat; r: [BH, 128, T//128] rstd of rope(x); returns dx (grad of raw x).\"\"\"\n        BH, T, D = xh.shape\n        H = n_head\n        B = BH // H\n        C = H * D\n        NT = T // _NKI_PARTITION\n        H2 = D // 2\n        dx = nl.ndarray((B, T, C), dtype=xh.dtype, buffer=nl.shared_hbm)\n        hper = H // nl.num_programs(0)   # heads per core (any batch size works)\n        first_h = nl.program_id(0) * hper\n        cos_sb = nl.ndarray((_NKI_PARTITION, NT, D), dtype=cos_t.dtype, buffer=nl.sbuf)\n        nisa.dma_copy(dst=cos_sb, src=cos_t.ap(pattern=[[D, _NKI_PARTITION], [_NKI_PARTITION * D, NT], [1, D]], offset=0))\n        sin_sb = nl.ndarray((_NKI_PARTITION, NT, D), dtype=sin_t.dtype, buffer=nl.sbuf)\n        nisa.dma_copy(dst=sin_sb, src=sin_t.ap(pattern=[[D, _NKI_PARTITION], [_NKI_PARTITION * D, NT], [1, D]], offset=0))\n        for bi in nl.affine_range(B):\n            for hh in nl.affine_range(hper):\n                bh = bi * H + first_h + hh\n                xo = bi * T * C + (first_h + hh) * D\n                g = nl.ndarray((_NKI_PARTITION, NT, D), dtype=xh.dtype, buffer=nl.sbuf)\n                nisa.dma_copy(dst=g, src=dxh.ap(pattern=[[D, _NKI_PARTITION], [_NKI_PARTITION * D, NT], [1, D]], offset=bh * T * D))\n                x = nl.ndarray((_NKI_PARTITION, NT, D), dtype=xh.dtype, buffer=nl.sbuf)\n                nisa.dma_copy(dst=x, src=xh.ap(pattern=[[D, _NKI_PARTITION], [_NKI_PARTITION * D, NT], [1, D]], offset=bh * T * D))\n                rr = nl.ndarray((_NKI_PARTITION, NT), dtype=nl.float32, buffer=nl.sbuf)\n                nisa.dma_copy(dst=rr, src=r[bh])\n                # d(x_hat) . x_hat per token = gain^2 * (dn . xn); dy = r * (dn - xn * mean(dn . xn)) with\n                # dn = gain * g, xn = x / gain -> dy = r * gain * (g - x * dot / (D * gain^2))\n                prod = nl.ndarray((_NKI_PARTITION, NT, D), dtype=nl.float32, buffer=nl.sbuf)\n                nisa.tensor_tensor(dst=prod, data1=g, data2=x, op=nl.multiply)\n                dot = nl.ndarray((_NKI_PARTITION, NT), dtype=nl.float32, buffer=nl.sbuf)\n                for j in range(NT):\n                    junk = nl.ndarray((_NKI_PARTITION, D), dtype=nl.float32, buffer=nl.sbuf)\n                    nisa.tensor_scalar_reduce(dst=junk, data=prod[:, j, :], op0=nl.multiply, operand0=1.0,\n                                              reduce_op=nl.add, reduce_res=dot[:, nl.ds(j, 1)])\n                coef = nl.ndarray((_NKI_PARTITION, NT), dtype=nl.float32, buffer=nl.sbuf)\n                nisa.tensor_scalar(dst=coef, data=dot, op0=nl.multiply, operand0=-1.0 / (D * gain * gain))\n                dy = nl.ndarray((_NKI_PARTITION, NT, D), dtype=nl.float32, buffer=nl.sbuf)\n                for j in range(NT):\n                    # (x * coef_j) + g\n                    nisa.scalar_tensor_tensor(dst=dy[:, j, :], data=x[:, j, :], op0=nl.multiply, operand0=coef[:, nl.ds(j, 1)],\n                                              op1=nl.add, operand1=g[:, j, :])\n                    nisa.tensor_scalar(dst=dy[:, j, :], data=dy[:, j, :], op0=nl.multiply, operand0=rr[:, nl.ds(j, 1)],\n                                       op1=nl.multiply, operand1=gain)\n                # rope adjoint: dx = dy * cos + rot(dy * sin), rot swaps the two halves\n                e = nl.ndarray((_NKI_PARTITION, NT, D), dtype=nl.float32, buffer=nl.sbuf)\n                nisa.tensor_tensor(dst=e, data1=dy, data2=sin_sb, op=nl.multiply)\n                c = nl.ndarray((_NKI_PARTITION, NT, D), dtype=nl.float32, buffer=nl.sbuf)\n                nisa.tensor_tensor(dst=c, data1=dy, data2=cos_sb, op=nl.multiply)\n                o = nl.ndarray((_NKI_PARTITION, NT, D), dtype=xh.dtype, buffer=nl.sbuf)\n                nisa.tensor_tensor(dst=o[:, :, nl.ds(0, H2)], data1=c[:, :, nl.ds(0, H2)], data2=e[:, :, nl.ds(H2, H2)], op=nl.add)\n                nisa.tensor_tensor(dst=o[:, :, nl.ds(H2, H2)], data1=c[:, :, nl.ds(H2, H2)], data2=e[:, :, nl.ds(0, H2)], op=nl.add)\n                nisa.dma_copy(dst=dx.ap(pattern=[[C, _NKI_PARTITION], [_NKI_PARTITION * C, NT], [1, D]], offset=xo), src=o)\n        return dx\n\n    @nki.jit\n    def _ce_grad(u, lse, tgt, rs, rh):\n        \"\"\"u [M, V] bf16; lse, tgt (target index as fp32), rs, rh: [M, 1] fp32. Returns g [M, V] (u.dtype).\"\"\"\n        M, V = u.shape\n        g = nl.ndarray((M, V), dtype=u.dtype, buffer=nl.shared_hbm)\n        tiles = M // _NKI_PARTITION // nl.num_programs(0)\n        first = nl.program_id(0) * tiles\n        col = nl.ndarray((_NKI_PARTITION, _CE_FB), dtype=nl.float32, buffer=nl.sbuf)\n        nisa.iota(dst=col, pattern=[[1, _CE_FB]], offset=0, channel_multiplier=0)\n        for ti in nl.affine_range(tiles):\n            rows = nl.ds((first + ti) * _NKI_PARTITION, _NKI_PARTITION)\n            row = nl.ndarray((_NKI_PARTITION, 4), dtype=nl.float32, buffer=nl.sbuf)\n            nisa.dma_copy(dst=row[:, nl.ds(0, 1)], src=lse[rows, :])\n            nisa.dma_copy(dst=row[:, nl.ds(1, 1)], src=tgt[rows, :])\n            nisa.dma_copy(dst=row[:, nl.ds(2, 1)], src=rs[rows, :])\n            nisa.dma_copy(dst=row[:, nl.ds(3, 1)], src=rh[rows, :])\n            neg = nl.ndarray((_NKI_PARTITION, 4), dtype=nl.float32, buffer=nl.sbuf)\n            nisa.tensor_scalar(dst=neg, data=row, op0=nl.multiply, operand0=-1.0)\n            for c in range(V // _CE_FB):\n                cols = nl.ds(c * _CE_FB, _CE_FB)\n                ub = nl.ndarray((_NKI_PARTITION, _CE_FB), dtype=u.dtype, buffer=nl.sbuf)\n                nisa.dma_copy(dst=ub, src=u[rows, cols])\n                z = nl.ndarray((_NKI_PARTITION, _CE_FB), dtype=nl.float32, buffer=nl.sbuf)\n                nisa.activation(dst=z, op=nl.tanh, data=ub, scale=1.0 / _CE_CAP)\n                p = nl.ndarray((_NKI_PARTITION, _CE_FB), dtype=nl.float32, buffer=nl.sbuf)\n                nisa.activation(dst=p, op=nl.exp, data=z, scale=_CE_CAP, bias=neg[:, nl.ds(0, 1)])\n                zz = nl.ndarray((_NKI_PARTITION, _CE_FB), dtype=nl.float32, buffer=nl.sbuf)\n                nisa.activation(dst=zz, op=nl.square, data=z)\n                w = nl.ndarray((_NKI_PARTITION, _CE_FB), dtype=nl.float32, buffer=nl.sbuf)\n                # rs * (1 - z^2) = copy(-rs * z^2 + rs) on the Scalar Engine no GpSimd)\n                nisa.activation(dst=w, op=nl.copy, data=zz, scale=neg[:, nl.ds(2, 1)], bias=row[:, nl.ds(2, 1)])\n                tc = nl.ndarray((_NKI_PARTITION, 1), dtype=nl.float32, buffer=nl.sbuf)\n                nisa.tensor_scalar(dst=tc, data=row[:, nl.ds(1, 1)], op0=nl.subtract, operand0=float(c * _CE_FB))\n                h = nl.ndarray((_NKI_PARTITION, _CE_FB), dtype=nl.float32, buffer=nl.sbuf)\n                nisa.tensor_scalar(dst=h, data=col, op0=nl.equal, operand0=tc, op1=nl.multiply,\n                                   operand1=row[:, nl.ds(3, 1)])\n                t = nl.ndarray((_NKI_PARTITION, _CE_FB), dtype=nl.float32, buffer=nl.sbuf)\n                nisa.tensor_tensor(dst=t, data1=p, data2=w, op=nl.multiply)\n                gb = nl.ndarray((_NKI_PARTITION, _CE_FB), dtype=u.dtype, buffer=nl.sbuf)\n                nisa.tensor_tensor(dst=gb, data1=t, data2=h, op=nl.subtract)\n                nisa.dma_copy(dst=g[rows, cols], src=gb)\n        return g\n\n    @nki.jit\n    def _softcap_expsum(u, cap):\n        \"\"\"Row sums of exp(cap*tanh(u/cap) - cap), fp32, over the whole vocabulary.\n\n        `u` is the [M, N] pre-activation logit tensor. Only the [M, 1] result reaches\n        HBM; the fp32 softcapped logits exist solely inside SBUF, one tile at a time.\n        \"\"\"\n        M, N = u.shape\n        blocks = (N + _LOSS_FREE - 1) // _LOSS_FREE\n        out = nl.ndarray((M, 1), dtype=nl.float32, buffer=nl.shared_hbm)\n        tiles_per_program = ((M + _LOSS_PARTITION - 1) // _LOSS_PARTITION) // nl.num_programs(0)\n        first_tile = nl.program_id(0) * tiles_per_program\n        for tile in nl.affine_range(tiles_per_program):\n            rows = nl.ds((first_tile + tile) * _LOSS_PARTITION, _LOSS_PARTITION)\n            # One partial per free-dimension block, reduced once at the end. Writing\n            # separate partials avoids an in-place accumulate, which would make dst and\n            # data alias inside a single ISA instruction.\n            parts = nl.ndarray((_LOSS_PARTITION, blocks), dtype=nl.float32, buffer=nl.sbuf)\n            for block in nl.affine_range(blocks):\n                cols = nl.ds(block * _LOSS_FREE, _LOSS_FREE)\n                ub = nl.ndarray((_LOSS_PARTITION, _LOSS_FREE), dtype=u.dtype, buffer=nl.sbuf)\n                nisa.dma_copy(dst=ub, src=u[rows, cols])\n                zb = nl.ndarray((_LOSS_PARTITION, _LOSS_FREE), dtype=nl.float32, buffer=nl.sbuf)\n                nisa.activation(zb, nl.tanh, ub, scale=1.0 / cap)\n                eb = nl.ndarray((_LOSS_PARTITION, _LOSS_FREE), dtype=nl.float32, buffer=nl.sbuf)\n                # exp(cap*z - cap) and the free-axis reduction in one Scalar Engine op.\n                nisa.activation(eb, nl.exp, zb, scale=cap, bias=-cap,\n                                reduce_op=nl.add, reduce_res=parts[:, nl.ds(block, 1)])\n            acc = nl.ndarray((_LOSS_PARTITION, 1), dtype=nl.float32, buffer=nl.sbuf)\n            summed = nl.ndarray((_LOSS_PARTITION, blocks), dtype=nl.float32, buffer=nl.sbuf)\n            nisa.activation(summed, nl.copy, parts, reduce_op=nl.add, reduce_res=acc)\n            nisa.dma_copy(dst=out[rows], src=acc)\n        return out\n\n    @nki.jit\n    def _softcap_grad(u, lse, cap):\n        \"\"\"d(loss)/d(u) over the whole vocabulary, excluding the one-hot target term.\n\n        Returns p * (1 - z^2) where z = tanh(u/cap) and p = exp(cap*z - lse), i.e. the\n        softmax probability times the softcap derivative. z is recomputed from u rather\n        than read back from a stored [rows, V] tensor.\n        \"\"\"\n        M, N = u.shape\n        out = nl.ndarray((M, N), dtype=u.dtype, buffer=nl.shared_hbm)\n        tiles_per_program = ((M + _LOSS_PARTITION - 1) // _LOSS_PARTITION) // nl.num_programs(0)\n        first_tile = nl.program_id(0) * tiles_per_program\n        for tile in nl.affine_range(tiles_per_program):\n            rows = nl.ds((first_tile + tile) * _LOSS_PARTITION, _LOSS_PARTITION)\n            lb = nl.ndarray((_LOSS_PARTITION, 1), dtype=nl.float32, buffer=nl.sbuf)\n            nisa.dma_copy(dst=lb, src=lse[rows])\n            neg = nl.ndarray((_LOSS_PARTITION, 1), dtype=nl.float32, buffer=nl.sbuf)\n            nisa.tensor_scalar(dst=neg, data=lb, op0=nl.multiply, operand0=-1.0)\n            for block in nl.affine_range((N + _LOSS_FREE - 1) // _LOSS_FREE):\n                cols = nl.ds(block * _LOSS_FREE, _LOSS_FREE)\n                ub = nl.ndarray((_LOSS_PARTITION, _LOSS_FREE), dtype=u.dtype, buffer=nl.sbuf)\n                nisa.dma_copy(dst=ub, src=u[rows, cols])\n                zb = nl.ndarray((_LOSS_PARTITION, _LOSS_FREE), dtype=nl.float32, buffer=nl.sbuf)\n                nisa.activation(zb, nl.tanh, ub, scale=1.0 / cap)\n                # p = exp(cap*z - lse); the per-row lse rides in as the activation bias.\n                pb = nl.ndarray((_LOSS_PARTITION, _LOSS_FREE), dtype=nl.float32, buffer=nl.sbuf)\n                nisa.activation(pb, nl.exp, zb, scale=cap, bias=neg)\n                # sech^2 = 1 - z^2, then g = p * sech^2, all inside SBUF.\n                sq = nl.ndarray((_LOSS_PARTITION, _LOSS_FREE), dtype=nl.float32, buffer=nl.sbuf)\n                nisa.tensor_tensor(dst=sq, data1=zb, data2=zb, op=nl.multiply)\n                dz = nl.ndarray((_LOSS_PARTITION, _LOSS_FREE), dtype=nl.float32, buffer=nl.sbuf)\n                nisa.tensor_scalar(dst=dz, data=sq, op0=nl.multiply, operand0=-1.0,\n                                   op1=nl.add, operand1=1.0)\n                gb = nl.ndarray((_LOSS_PARTITION, _LOSS_FREE), dtype=u.dtype, buffer=nl.sbuf)\n                nisa.tensor_tensor(dst=gb, data1=pb, data2=dz, op=nl.multiply)\n                nisa.dma_copy(dst=out[rows, cols], src=gb)\n        return out\n\n    @nki.jit\n    def embed_scatter_bwd_inplace(g_tok, idx, g_bg, hidx, lohi_tab, dw_tok, dw_bg):\n        \"\"\"g_tok [N, C] bf16, idx [N, 1] int32 (< _EMB_V_TOK), g_bg [N, Db] bf16, hidx [N, 1] int32 (< _EMB_V_BG),\n        lohi_tab [programs, 2] fp32 bigram row range owned by each program; dw_tok [_EMB_V_TOK, C], dw_bg [_EMB_V_BG, Db] zero-filled\n        by the caller (the graph orders that memset before this kernel) and accumulated in place, then returned (aliased).\"\"\"\n        N, C = g_tok.shape\n        _, Db = g_bg.shape\n        progs = nl.num_programs(0)\n        core = nl.program_id(0)\n        cc = C // progs                  # token-table columns owned by this core\n        c0 = core * cc\n        lohi = nl.ndarray((_NKI_PARTITION, 2), dtype=nl.float32, buffer=nl.sbuf)\n        nisa.dma_copy(dst=lohi, src=lohi_tab.ap(pattern=[[0, _NKI_PARTITION], [1, 2]], offset=core * 2))\n        tri = nl.ndarray((_NKI_PARTITION, _NKI_PARTITION), dtype=nl.int32, buffer=nl.sbuf)\n        nisa.iota(dst=tri, pattern=[[1, _NKI_PARTITION]], offset=0, channel_multiplier=-1)     # j - i\n        trl = nl.ndarray((_NKI_PARTITION, _NKI_PARTITION), dtype=nl.float32, buffer=nl.sbuf)\n        nisa.tensor_scalar(dst=trl, data=tri, op0=nl.less, operand0=0.0)          # 1 where j < i\n        for t in nl.sequential_range(N // _NKI_PARTITION):\n            # token table\n            ku, e = _emb_tile_rows(idx, t, trl, None)\n            gt = nl.ndarray((_NKI_PARTITION, cc), dtype=g_tok.dtype, buffer=nl.sbuf)\n            nisa.dma_copy(dst=gt, src=g_tok.ap(pattern=[[C, _NKI_PARTITION], [1, cc]], offset=t * _NKI_PARTITION * C + c0))\n            ex = nl.ndarray((_NKI_PARTITION, cc), dtype=dw_tok.dtype, buffer=nl.sbuf)\n            nisa.dma_copy(dst=ex, src=dw_tok.ap(pattern=[[C, _NKI_PARTITION], [1, cc]], offset=c0, vector_offset=ku, indirect_dim=0),\n                          oob_mode=nisa.oob_mode.skip)\n            res = nl.ndarray((_NKI_PARTITION, cc), dtype=dw_tok.dtype, buffer=nl.sbuf)\n            for j in nl.affine_range(cc // 512):\n                ps = nl.ndarray((_NKI_PARTITION, 512), dtype=nl.float32, buffer=nl.psum)\n                nisa.nc_matmul(dst=ps, stationary=e, moving=gt[:, nl.ds(j * 512, 512)])\n                nisa.tensor_tensor(dst=res[:, nl.ds(j * 512, 512)], data1=ps, data2=ex[:, nl.ds(j * 512, 512)], op=nl.add)\n            nisa.dma_copy(dst=dw_tok.ap(pattern=[[C, _NKI_PARTITION], [1, cc]], offset=c0, vector_offset=ku, indirect_dim=0), src=res,\n                          oob_mode=nisa.oob_mode.skip)\n            # bigram table\n            kb, eb = _emb_tile_rows(hidx, t, trl, lohi)\n            gb = nl.ndarray((_NKI_PARTITION, Db), dtype=g_bg.dtype, buffer=nl.sbuf)\n            nisa.dma_copy(dst=gb, src=g_bg[nl.ds(t * _NKI_PARTITION, _NKI_PARTITION), :])\n            exb = nl.ndarray((_NKI_PARTITION, Db), dtype=g_bg.dtype, buffer=nl.sbuf)\n            nisa.dma_copy(dst=exb, src=dw_bg.ap(pattern=[[Db, _NKI_PARTITION], [1, Db]], offset=0, vector_offset=kb, indirect_dim=0),\n                          oob_mode=nisa.oob_mode.skip)\n            psb = nl.ndarray((_NKI_PARTITION, Db), dtype=nl.float32, buffer=nl.psum)\n            nisa.nc_matmul(dst=psb, stationary=eb, moving=gb)\n            resb = nl.ndarray((_NKI_PARTITION, Db), dtype=g_bg.dtype, buffer=nl.sbuf)\n            nisa.tensor_tensor(dst=resb, data1=psb, data2=exb, op=nl.add)\n            nisa.dma_copy(dst=dw_bg.ap(pattern=[[Db, _NKI_PARTITION], [1, Db]], offset=0, vector_offset=kb, indirect_dim=0), src=resb,\n                          oob_mode=nisa.oob_mode.skip)\n        return dw_tok, dw_bg\n\n    class _EmbedPairNKI(torch.autograd.Function):\n        \"\"\"Token rows wte[idx] and bigram rows bigram[h] (plain gathers); backward is embed_scatter_bwd.\"\"\"\n\n        @staticmethod\n        def forward(ctx, w_tok, w_bg, idx, h):\n            ctx.save_for_backward(idx, h)\n            return F.embedding(idx, w_tok), F.embedding(h, w_bg)\n\n        @staticmethod\n        def backward(ctx, g_tok, g_bg):\n            idx, h = ctx.saved_tensors\n            n = idx.numel()\n            # zero-filled by the graph (ordered before the kernel), accumulated in place by the kernel.\n            # the token table accumulates in fp32 (frequent tokens repeat across up to 256 tiles)\n            dw_tok = torch.zeros(_EMB_V_TOK, g_tok.shape[-1], dtype=torch.float32, device=g_tok.device)\n            dw_bg = torch.zeros(_EMB_V_BG, g_bg.shape[-1], dtype=g_bg.dtype, device=g_bg.device)\n            dw_tok, dw_bg = _embed_bwd_lnc[_NKI_LOGICAL_CORES](\n                g_tok.reshape(n, -1).contiguous(), idx.reshape(n, 1).to(torch.int32),\n                g_bg.reshape(n, -1).contiguous(), h.reshape(n, 1).to(torch.int32), _embed_lohi(g_tok.device), dw_tok, dw_bg)\n            return dw_tok.to(g_tok.dtype), dw_bg, None, None"
+   }
+  ],
+  "settings": {
+   "SEED": 42,
+   "EMBEDDING_BETAS": [
+    0.8,
+    0.99
+   ],
+   "HEAD_BETAS": [
+    0.8,
+    0.96
+   ],
+   "ATTN_SINK_LR": 0.01,
+   "ATTN_GATE_LR": 0.001,
+   "SCALAR_BETAS": [
+    0.9,
+    0.95
+   ],
+   "BIGRAM_BETAS": [
+    0.85,
+    0.95
+   ],
+   "EMBEDDING_WEIGHT_DECAY": 0.001,
+   "HEAD_WEIGHT_DECAY": 0.01,
+   "SCALAR_WEIGHT_DECAY": 0.0,
+   "BIGRAM_WEIGHT_DECAY": 0.0035,
+   "ADAM_EPS": 1e-10,
+   "MUON_BETA2": 0.89,
+   "MUON_NS_STEPS": 5,
+   "MUON_MOMENTUM_START": 0.8,
+   "MUON_MOMENTUM_END": 0.89,
+   "MUON_MOMENTUM_WARMUP": 350,
+   "TOKENIZER_THREADS": 4,
+   "TOKENIZER_BATCH_SIZE": 128,
+   "COMPUTE_PRECISION": "bf16",
+   "SEQ_LEN": 1024,
+   "DEPTH": 5,
+   "ASPECT_RATIO": 180,
+   "HEAD_DIM": 128,
+   "DEVICE_BATCH_SIZE": 32,
+   "TOTAL_BATCH_SIZE": 131072,
+   "NUM_STEPS": 1000000,
+   "CHECKPOINT_RESERVE_SECONDS": 3.0,
+   "STARTUP_LAUNCH_MARGIN_SECONDS": 30.0,
+   "LOGIT_SOFTCAP": 15.0,
+   "EMBEDDING_LR": 0.2,
+   "UNEMBEDDING_LR": 0.002,
+   "MATRIX_LR": 0.05,
+   "SCALAR_LR": 0.3,
+   "WEIGHT_DECAY": 0.0125,
+   "ATTN_WEIGHT_DECAY": 0.01,
+   "WARMUP_STEPS": 20,
+   "GRAD_CLIP": 0.0,
+   "WARMDOWN_RATIO": 0.625,
+   "FINAL_LR_FRAC": 0.025,
+   "MLP_DIM": 10240,
+   "USE_BIGRAM_HASH": true,
+   "BIGRAM_VOCAB_SIZE": 524288,
+   "BIGRAM_DIM": 256,
+   "BIGRAM_LR": 0.5,
+   "BIGRAM_INIT_LAMBDA": 0.05,
+   "USE_SMEAR": false,
+   "SMEAR_INIT_LAMBDA": 0.05,
+   "USE_NONZERO_VO_INIT": true,
+   "VO_INIT_STD_MULT": 0.51718,
+   "QK_INIT_MULT": 0.55148,
+   "USE_QK_PAIR_MUON": true,
+   "USE_VALUE_RESIDUAL": false,
+   "ADAM_ACCUM_STEPS": 1,
+   "EARLY_TOTAL_BATCH_SIZE": 131072,
+   "FULL_TOTAL_BATCH_SIZE": 131072,
+   "BATCH_GROW_PROGRESS": 0.0,
+   "USE_SEQ_CURRICULUM": false,
+   "SHORT_SEQ_LEN": 1024,
+   "SHORT_DEVICE_BATCH_SIZE": 32,
+   "LONG_SEQ_LEN": 1024,
+   "LONG_DEVICE_BATCH_SIZE": 32,
+   "LONG_CONTEXT_PROGRESS": 0.0,
+   "WARM_BOTH_CONTEXTS_DURING_STARTUP": false,
+   "EVAL_SEQ_LEN": 1024,
+   "EVAL_DEVICE_BATCH_SIZE": 1,
+   "USE_NKI_CE_GRAD": true,
+   "LOSS_VOCAB_CHUNK": 0,
+   "LOSS_ROW_CHUNK": 16384,
+   "USE_NKI_RELU2": false,
+   "USE_NKI_EMBED_BWD": true,
+   "POLAR_EXPRESS_COEFFS": [
+    [
+     8.156554524902461,
+     -22.48329292557795,
+     15.878769915207462
+    ],
+    [
+     4.042929935166739,
+     -2.808917465908714,
+     0.5000178451051316
+    ],
+    [
+     3.8916678022926607,
+     -2.772484153217685,
+     0.5060648178503393
+    ],
+    [
+     3.285753657755655,
+     -2.3681294933425376,
+     0.46449024233003106
+    ],
+    [
+     2.3465413258596377,
+     -1.7097828382687081,
+     0.42323551169305323
+    ]
+   ],
+   "USE_FUSED_MUON": true
+  },
+  "setting_notes": {
+   "ADAM_EPS": "Epsilon in the AdamW denominator. Guards against division by a near-zero second moment; smaller means the update tracks the raw gradient ratio more closely.",
+   "ASPECT_RATIO": "Sets model width relative to depth \u2014 larger means a wider residual stream for the same number of blocks. A shape axis: changing it changes the parameter count.",
+   "BATCH_GROW_PROGRESS": "Fraction of training at which the batch grows from EARLY_TOTAL_BATCH_SIZE to FULL_TOTAL_BATCH_SIZE. 0.0 disables growth, so the batch is constant.",
+   "BIGRAM_DIM": "Width of the hashed-bigram feature embedding added to the token representation.",
+   "BIGRAM_INIT_LAMBDA": "Initial mixing weight of the bigram feature into the residual stream. Controls how much the model leans on bigrams before it learns to.",
+   "BIGRAM_LR": "AdamW learning rate for the bigram hash table. Separate from the matrix LR because the table is sparse and huge.",
+   "BIGRAM_VOCAB_SIZE": "Number of buckets in the bigram hash table. Larger means fewer collisions but more parameters and memory traffic.",
+   "BIGRAM_WEIGHT_DECAY": "Weight decay applied to the bigram table.",
+   "DEPTH": "Number of transformer blocks. A shape axis \u2014 closed in earlier sessions.",
+   "DEVICE_BATCH_SIZE": "Micro-batch per NeuronCore. Together with sequence length and world size it sets how many tokens each forward pass processes.",
+   "EARLY_TOTAL_BATCH_SIZE": "Tokens per optimizer step before batch growth. Equal to FULL when growth is disabled.",
+   "EMBEDDING_LR": "AdamW learning rate for the token embedding table.",
+   "EMBEDDING_WEIGHT_DECAY": "Weight decay on the token embeddings.",
+   "FINAL_LR_FRAC": "Learning-rate multiplier floor at the end of warmdown, as a fraction of peak. The LR decays to this and holds.",
+   "FULL_TOTAL_BATCH_SIZE": "Tokens per optimizer step after batch growth.",
+   "HEAD_WEIGHT_DECAY": "Weight decay on the lm_head (output projection).",
+   "LOGIT_SOFTCAP": "Tanh softcap applied to output logits: logit = cap * tanh(logit/cap). Bounds logit magnitude and stabilises the loss.",
+   "LONG_DEVICE_BATCH_SIZE": "Per-device micro-batch in the long-sequence stage.",
+   "MATRIX_LR": "Muon learning rate for 2D weight matrices \u2014 the main learning rate of the model.",
+   "MLP_DIM": "Hidden width of the MLP. A shape axis and a large share of both parameters and matmul time.",
+   "MUON_BETA2": "Second-moment decay in Muon's per-row scaling. Analogous to Adam's beta2.",
+   "MUON_MOMENTUM_START": "Muon momentum at step 0, ramped linearly toward MUON_MOMENTUM_END.",
+   "MUON_MOMENTUM_WARMUP": "Steps over which Muon momentum ramps from START to END. Has no effect when START equals END.",
+   "MUON_NS_STEPS": "Polar-Express / Newton-Schulz iterations used to orthogonalize the Muon update. Capped by the coefficient table \u2014 values above its length are silently ignored.",
+   "SCALAR_LR": "AdamW learning rate for scalar parameters \u2014 residual lambdas, gates and similar.",
+   "SEQ_LEN": "Training sequence length. The trusted scorer evaluates at 1024, so training at a different length is a train/eval mismatch as well as a throughput change.",
+   "SHORT_DEVICE_BATCH_SIZE": "Per-device micro-batch in the short-sequence stage.",
+   "TOKENIZER_THREADS": "Host threads used for tokenization. Affects input-pipeline throughput only, not the model.",
+   "TOTAL_BATCH_SIZE": "Tokens per optimizer step. Trades gradient noise against steps completed inside the fixed budget.",
+   "UNEMBEDDING_LR": "AdamW learning rate for the lm_head. Distinct from INIT_HEAD_STD: lowering the init helped, lowering this hurt.",
+   "VO_INIT_STD_MULT": "Multiplier on the initial scale of the attention value/output projections.",
+   "WARMDOWN_RATIO": "Fraction of training spent decaying the learning rate. The remainder is held at peak.",
+   "WARMUP_STEPS": "Steps of linear learning-rate warmup from zero. Sharp optimum at 20.",
+   "WEIGHT_DECAY": "Muon weight decay on 2D matrices. The model sees ~1.5 passes over the data, so it is underfitting-limited rather than overfitting-limited."
+  }
+ },
+ "path": [
+  {
+   "step": "1",
+   "change": "Redesign of the AWS baseline into the first strong model: 5 layers of width 1,024 instead of 10 narrow ones, 16 sequences per device with no gradient accumulation, a 131k-token batch, a hashed-bigram embedding, Muon with paired Q/K updates, separately tuned AdamW groups, a warmdown schedule, torch.compile",
+   "effect": -0.2313
+  },
+  {
+   "step": "2",
+   "change": "MLP width 4,096 to 10,240 in four steps",
+   "effect": -0.0122
+  },
+  {
+   "step": "3",
+   "change": "Train on every token: stream all documents like the evaluation does, instead of packing whole documents and discarding about 39% of the tokens",
+   "effect": -0.031
+  },
+  {
+   "step": "4",
+   "change": "Refine the streaming loader (order and reshuffling)",
+   "effect": -0.006
+  },
+  {
+   "step": "5",
+   "change": "Output-layer (unembedding) learning rate 0.001 to 0.002",
+   "effect": -0.0045
+  },
+  {
+   "step": "6",
+   "change": "Bigram table 131,072 to 262,144 rows",
+   "effect": -0.0026
+  },
+  {
+   "step": "7",
+   "change": "Final learning rate 2% of peak instead of 0",
+   "effect": -0.001
+  },
+  {
+   "step": "8",
+   "change": "Initialization of Q/K and V/O weights tuned (nonzero V/O, QK multiplier about 0.55)",
+   "effect": -0.0019
+  },
+  {
+   "step": "9",
+   "change": "ReLU-squared MLP kernel and a shorter end-of-run reserve (more training time)",
+   "effect": -0.0024
+  },
+  {
+   "step": "10",
+   "change": "32 sequences per device instead of 16 (fewer, larger steps)",
+   "effect": -0.0008
+  },
+  {
+   "step": "11",
+   "change": "Fused, chunked softcapped cross-entropy (faster loss head)",
+   "effect": -0.0013
+  },
+  {
+   "step": "12",
+   "change": "Matrix weight decay 0.003 to 0.01",
+   "effect": -0.0021
+  },
+  {
+   "step": "13",
+   "change": "Optimizer work split across ranks by measured cost (same maths, faster steps)",
+   "effect": -0.0003
+  },
+  {
+   "step": "14",
+   "change": "bf16 stochastic rounding in training",
+   "effect": -0.0001
+  },
+  {
+   "step": "15",
+   "change": "Custom flash-attention kernels with rope and Q/K normalization folded in (faster steps)",
+   "effect": -0.0024
+  },
+  {
+   "step": "16",
+   "change": "Kernels for the cross-entropy gradient and the embedding backward (faster steps)",
+   "effect": -0.0021
+  },
+  {
+   "step": "17",
+   "change": "Per-token, per-head attention output gate 2*sigmoid(Wx), W initialized to 0",
+   "effect": -0.0012
+  },
+  {
+   "step": "18",
+   "change": "Learned attention sink per head",
+   "effect": -0.0001
+  },
+  {
+   "step": "19",
+   "change": "Attention weight decay 0.01 and gate learning rate 0.001",
+   "effect": -0.0007
+  }
+ ],
+ "title": "Table of Knowledge: GPT pre-training on one Trainium2 chip"
+}

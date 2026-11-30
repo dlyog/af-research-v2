@@ -1,0 +1,310 @@
+<!-- Copyright 2026 DLYog Lab Research Services LLC. SPDX-License-Identifier: Apache-2.0 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started with AutonomousFrontier</title>
+<style>
+  :root { --bg: #fff; --fg: #000; --line: #c8c8c8; --soft: #f4f4f4; }
+  html[data-theme="dark"] { --bg: #121212; --fg: #e8e8e8; --line: #444; --soft: #222; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--bg); color: var(--fg); font: 1rem/1.6 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; display: flex; }
+  nav { width: 270px; flex: none; height: 100vh; overflow-y: auto; border-right: 1px solid var(--line); padding: 18px 14px 40px; }
+  nav .brand { font-weight: 700; font-size: 1.13rem; }
+  nav .sub { font-size: 0.833rem; margin-bottom: 16px; }
+  nav a { display: block; color: var(--fg); text-decoration: none; padding: 3px 8px; border-radius: 3px; font-size: 0.933rem; }
+  nav a:hover { background: var(--soft); }
+  nav a.active { background: var(--fg); color: var(--bg); }
+  main { flex: 1; height: 100vh; overflow-y: auto; }
+  article { max-width: 980px; padding: 28px 36px 120px; }
+  h1 { font-size: 1.73rem; margin: 0 0 6px; }
+  h2 { font-size: 1.33rem; margin: 40px 0 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+  h3 { font-size: 1.07rem; margin: 20px 0 6px; }
+  p, li { margin: 6px 0; }
+  code { font: 0.92em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--soft); padding: 1px 4px; border-radius: 3px; }
+  pre { background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; overflow-x: auto;
+        font: 0.9rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; position: relative; }
+  pre code { background: none; padding: 0; }
+  pre .copy { position: absolute; top: 6px; right: 6px; font: 600 0.75rem -apple-system, sans-serif; background: var(--bg);
+              color: var(--fg); border: 1px solid var(--fg); border-radius: 4px; padding: 2px 8px; cursor: pointer; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 0.95rem; }
+  th, td { border: 1px solid var(--line); padding: 6px 9px; text-align: left; vertical-align: top; }
+  th { background: var(--soft); }
+  .steps { counter-reset: s; list-style: none; padding: 0; }
+  .steps > li { counter-increment: s; padding-left: 34px; position: relative; margin: 10px 0; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%;
+                        border: 1.5px solid var(--fg); font-weight: 700; font-size: 0.85rem; text-align: center; line-height: 21px; }
+  .note { border-left: 3px solid var(--fg); padding: 4px 12px; margin: 12px 0; background: var(--soft); }
+  .toolbar { position: fixed; top: 10px; right: 14px; display: flex; gap: 6px; }
+  .toolbar button { font: 600 0.87rem/1 -apple-system, sans-serif; min-width: 34px; height: 30px; background: var(--bg); color: var(--fg);
+                    border: 1px solid var(--fg); border-radius: 4px; cursor: pointer; }
+  @media (max-width: 820px) { nav { display: none; } article { padding: 20px 16px 80px; } }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button type="button" id="font-down" title="Smaller text">A&minus;</button>
+  <button type="button" id="font-up" title="Larger text">A+</button>
+  <button type="button" id="theme" title="Dark mode">&#9790;</button>
+</div>
+<nav>
+  <div class="brand">Getting started</div>
+  <div class="sub">From clone to an agent training on your data</div>
+  <a href="#what">What you get</a>
+  <a href="#install">1 · Install</a>
+  <a href="#workspace">2 · Create a workspace</a>
+  <a href="#nodes">3 · Add your machines</a>
+  <a href="#script">4 · Bring your training script</a>
+  <a href="#data">5 · Bring your data</a>
+  <a href="#steer">6 · Guidance and knowledge</a>
+  <a href="#agent">7 · Start Claude Code or Codex</a>
+  <a href="#prompts">8 · Goal prompts</a>
+  <a href="#watch">9 · Watch it train</a>
+  <a href="#mcp">10 · Claude Desktop and the Codex app</a>
+  <a href="#parallel">11 · Several machines at once</a>
+  <a href="#knowledge">12 · How knowledge is organized</a>
+  <a href="#record">13 · What is recorded</a>
+  <a href="#trouble">14 · When something is off</a>
+</nav>
+<main><article>
+
+<h1>Getting started</h1>
+<p>AutonomousFrontier (<code>af</code>) lets Claude Code or Codex run your training experiments with a memory of every run,
+your guidance in force, and knowledge from earlier work. This page goes from a fresh clone to an agent training a model on
+your data, while you watch it in the Control Center.</p>
+
+<h2 id="what">What you get</h2>
+<ul>
+  <li><b>One command for every run:</b> <code>af run</code> records the settings, the code changes against the parent run,
+    the log, the score and the model in one SQLite file, <code>af.db</code>. Nothing is lost between sessions or agents.</li>
+  <li><b>Memory the agent can ask:</b> <code>af q tried MATRIX_LR</code> returns a short table instead of pages of logs.</li>
+  <li><b>Human feedback:</b> guidance every agent must follow until you switch it off.</li>
+  <li><b>Knowledge:</b> Tables of Knowledge distilled from earlier experiments, local or from a knowledge server.</li>
+  <li><b>Any agent:</b> Claude Code and Codex from the terminal; Claude Desktop and the Codex app through MCP. Because every
+    run goes through <code>af</code>, results stay comparable as the agents improve.</li>
+  <li><b>Observability:</b> the Control Center shows every machine live while it trains.</li>
+  <li><b>No wasted tokens while training:</b> runs live on the machine; <code>af</code> waits for them, not the model.</li>
+</ul>
+
+<h2 id="install">1 · Install</h2>
+<p>You need a Mac as the controller with Python 3.9+, and Claude Code or Codex installed. Each training machine needs SSH
+access from the Mac and a Python environment with PyTorch (CUDA, <code>torch-neuronx</code> on Trainium, or Apple MPS).</p>
+<pre><code>git clone https://github.com/dlyog/af-research-v2
+pipx install ./af-research          # or: python3 -m venv ~/af-env &amp;&amp; ~/af-env/bin/pip install ./af-research
+af --help</code></pre>
+<p class="note">Desktop apps (Claude Desktop, Codex app) need the full path of <code>af</code>: <code>which af</code> shows it.</p>
+
+<h2 id="workspace">2 · Create a workspace</h2>
+<pre><code>af init ~/af-work &amp;&amp; cd ~/af-work</code></pre>
+<p>A workspace holds <code>af.json</code> (your machines), <code>profiles/</code> (training scripts), <code>dataprep/</code>
+(your data), <code>AGENTS.md</code> and <code>CLAUDE.md</code> (the loop agents follow) and <code>af.db</code>. Start
+Claude Code or Codex in this folder.</p>
+
+<h2 id="nodes">3 · Add your machines</h2>
+<p>Edit <code>af.json</code>. Examples for each kind of machine are in <code>configs/</code>.</p>
+<pre><code>"default_node": "aws-trn2",
+"execution_nodes": {
+  "dgx-gb10": {"type": "cuda", "subtype": "gb10", "ssh": "you@dgx",
+               "path": "/home/you/af-work", "activate": "source /home/you/venv/bin/activate",
+               "command": "torchrun --standalone --nproc_per_node=1 {script}"},
+  "aws-trn2": {"type": "neuron", "subtype": "trn2", "ssh": "ubuntu@your-trn2-host",
+               "path": "/home/ubuntu/af-work", "activate": "source /home/ubuntu/workspace/native_venv/bin/activate",
+               "command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=4 {script}"}
+},
+"settings": {"TIME_BUDGET": 1800}</code></pre>
+<pre><code>af check                  # SSH, environment, PyTorch, accelerator, data, free space: per machine</code></pre>
+<p>Refer to a machine by any part of its name, type or subtype: <code>af trn2 ...</code>, <code>af dgx ...</code>.</p>
+
+<h2 id="script">4 · Bring your training script</h2>
+<p>A <b>training profile</b> is one thing you train and score: <code>profiles/&lt;name&gt;/</code> with its
+<code>train.py</code> (the agent edits it), its <code>prepare.py</code> (data, tokenizer, evaluation) and
+<code>profile.json</code> (data, metric, platforms, launch arguments). Start from AWS's baseline or from your own folder:</p>
+<pre><code>af profile new mine --from aws-baseline                       # AWS Neuron starter-kit train.py (CUDA, Trainium, Apple)
+af profile new mine --from-dir ~/my-training --platforms cuda,neuron --launch neuron="--compile"
+af profile use mine</code></pre>
+<p>What <code>af</code> needs from <code>train.py</code>:</p>
+<table>
+  <tr><th>Need</th><th>Why</th></tr>
+  <tr><td>Settings as top-level constants with plain values: <code>MATRIX_LR = 0.025</code></td>
+      <td><code>af run --set MATRIX_LR=0.04</code> changes them per run, and memory compares them across runs.</td></tr>
+  <tr><td>A <code>TIME_BUDGET</code> constant (seconds) that the training loop honors</td>
+      <td><code>af trn2 train 30min</code> and <code>af run 5min</code> set it.</td></tr>
+  <tr><td>Results printed as <code>key: number</code> lines, e.g. <code>public_val_bpb: 0.9529</code></td>
+      <td>Every such line is recorded; <code>profile.json</code> <code>"metric"</code> names the score and <code>"goal"</code> min or max.</td></tr>
+  <tr><td>Optional: a checkpoint (<code>checkpoint_path: ...</code>)</td><td><code>af get model best</code> copies it to your Mac.</td></tr>
+</table>
+<p>Written for CUDA only? <code>af migrate scan</code> lists what blocks Trainium and the Neuron way for each line;
+<code>af migrate start claude --node trn2</code> lets an agent port a copy.</p>
+
+<h2 id="data">5 · Bring your data</h2>
+<h3>Your documents</h3>
+<pre><code>mkdir -p dataprep/mydata/raw          # put .txt .md .html .pdf .docx .jsonl files here
+af dataset build mydata               # cleans, chunks, holds out whole documents for validation,
+                                      # writes parquet shards and a profile docs-mydata
+af --profile docs-mydata trn2 prepare # copies the data and checks the tokenizer on the machine</code></pre>
+<h3>A Hugging Face dataset</h3>
+<p>Point <code>profile.json</code> <code>"data"</code> at a repository of parquet shards with a text column (the AWS baseline
+uses <code>karpathy/climbmix-400b-shuffle</code>), then <code>af trn2 prepare</code>. Data is downloaded on the machine and
+never stored in <code>af.db</code>.</p>
+
+<h2 id="steer">6 · Guidance and knowledge</h2>
+<pre><code>af feedback add "Keep the model size fixed; tune the schedule first"   # every agent must follow it
+af feedback off 1                                                     # keep it as history only
+af knowledge import neuron-trn2      # the Table of Knowledge from 431 Trainium runs
+af knowledge pull NAME --url http://knowledge-host:8787     # or from a knowledge server
+af knowledge table neuron            # what an agent will read</code></pre>
+<p class="note">Feedback is powerful: agents follow it faithfully. Tell them what matters and what to avoid, but do not
+rule out directions you have not tested; in our own study, a "no shape changes" rule cost the agents their biggest wins.</p>
+
+<h2 id="agent">7 · Start Claude Code or Codex</h2>
+<ol class="steps">
+  <li>Run a baseline so the agent has something to beat:
+    <pre><code>af trn2 train 30min -m "baseline"     # starts and returns; af wait collects it</code></pre></li>
+  <li>Start the agent on a goal, from the <code>af</code> shell or directly:
+    <pre><code>af                                    # the af shell; then:  claude trn2   (or: codex trn2) and paste the goal
+af claude --node trn2 --goal-file goal.md
+af codex  --node trn2 --goal-file goal.md</code></pre></li>
+  <li>The agent starts in your workspace with a briefing (goal, metric, machine, active feedback, memory state) and follows
+    <code>AGENTS.md</code>: read feedback, read knowledge, ask memory, change one thing, <code>af run</code>, note the lesson.</li>
+  <li>Every run and memory query is tagged with the session: <code>af sessions</code> shows the agent, its version, the goal,
+    its runs and its best score.</li>
+</ol>
+<p class="note"><b>No polling.</b> A run trains on the machine under <code>nohup</code> and survives your Mac sleeping.
+The agent starts <code>af run</code> as a background command; <code>af</code> waits over SSH and Claude Code is woken by a
+notification when the run ends. The model spends tokens on thinking, not waiting, so long runs do not eat your usage limit.</p>
+
+<h2 id="prompts">8 · Goal prompts</h2>
+<h3>One shot from knowledge</h3>
+<pre><code>You are doing machine-learning research with af, the AutonomousFrontier CLI. af records every run
+(settings, code changes, log, score) in af.db; ask that database instead of reading old logs.
+  af feedback active                 af knowledge table neuron --all
+  af q best | af q recent | af sql "SELECT ..."
+  af run 3min --node aws-trn2 -m "why"     af run --node aws-trn2 -m "why"
+  af log RUN                         af note RUN "what it taught"
+Goal: lower public_val_bpb of the current profile on aws-trn2 with ONE full 30-minute run; r001 is the baseline.
+1. Read the feedback and the whole Table of Knowledge, and decide which lessons transfer to this script.
+2. Write your best train.py in one go. Do not change prepare.py, the data or the evaluation.
+3. Optionally make one 3-minute check run; it does not count.
+4. Make exactly one 30-minute run as a background command and wait for its notification.
+5. Report the score against r001 and note what you changed and why.</code></pre>
+<h3>Research for a budget of runs</h3>
+<pre><code>Lower public_val_bpb of the current profile on the DGX (node dgx-gb10) in 10 runs of 5 minutes.
+Follow AGENTS.md: read the feedback and the knowledge first, change one thing per run, start each af run
+in the background and wait for its notification, and note what each run taught. Stop after 10 runs and
+summarize what worked, what did not, and what you would try next.</code></pre>
+
+<h2 id="watch">9 · Watch it train</h2>
+<pre><code>af trn2 agent install # the small metrics agent, once per machine (also: af dgx agent install)
+af ui start           # the Control Center at http://127.0.0.1:8770
+af metrics --watch    # the same live numbers in the terminal</code></pre>
+<table>
+  <tr><th>Page</th><th>Shows</th></tr>
+  <tr><td>Dashboard</td><td>Every machine: training or idle, step, loss, tokens/s, accelerator use, memory, power.</td></tr>
+  <tr><td>Experiments</td><td>Every run: score, change against its parent, the code diff, the hypothesis, the log.</td></tr>
+  <tr><td>Memory</td><td>Read-only SQL on <code>af.db</code>.</td></tr>
+  <tr><td>Knowledge</td><td>What each setting and code change did, per platform, and how memory is being used.</td></tr>
+</table>
+<p>The Control Center only observes. Runs start from <code>af</code>, usually through an agent.</p>
+
+<h2 id="mcp">10 · Claude Desktop and the Codex app</h2>
+<p><code>af mcp</code> serves your workspace as an MCP server: feedback, knowledge, memory questions, read-only SQL,
+reading and editing <code>train.py</code>, starting runs, waiting for them, notes and comparisons.</p>
+<pre><code>// Claude Desktop: ~/Library/Application Support/Claude/claude_desktop_config.json
+{"mcpServers": {"autonomousfrontier": {"command": "/Users/you/.local/bin/af",
+                                       "args": ["mcp", "--workspace", "/Users/you/af-work"]}}}
+
+# Codex: ~/.codex/config.toml
+[mcp_servers.autonomousfrontier]
+command = "/Users/you/.local/bin/af"
+args = ["mcp", "--workspace", "/Users/you/af-work"]</code></pre>
+<p>Desktop apps cannot be woken later, so <code>start_run</code> returns at once and <code>wait_run</code> waits a few minutes
+per call. Every connection is a recorded session named after the app.</p>
+
+<h2 id="parallel">11 · Several machines at once</h2>
+<p>Each machine runs one training at a time; different machines run at the same time from the same workspace. A common
+pattern is fast exploration on one machine and full-length confirmation on another:</p>
+<pre><code># terminal 1: explore on the GPU with 5-minute runs
+af claude --node dgx --goal "Explore in 10 runs of 5 minutes ..."
+# terminal 2: confirm on Trainium with 30-minute runs
+af claude --node trn2 --goal "Take the best ideas from memory and confirm them in 30-minute runs ..."</code></pre>
+<ul>
+  <li>Set the time per run with <code>af run 5min</code> / <code>af trn2 train 30min</code> (it sets <code>TIME_BUDGET</code>).</li>
+  <li>Work on several profiles: <code>--profile NAME</code> on any command, or <code>AF_PROFILE=NAME</code> for a whole agent session.</li>
+  <li><code>af</code> refuses to start a run on a machine that is already training, from any workspace.</li>
+</ul>
+
+<h2 id="knowledge">12 · How knowledge is organized</h2>
+<table>
+  <tr><th>Every run records</th><th>Meaning</th><th>Used for</th></tr>
+  <tr><td>profile</td><td>the script, its dataset and its metric</td><td>runs are only compared within one profile and metric</td></tr>
+  <tr><td>platform (node type)</td><td>cuda, neuron, mps or cpu</td><td>knowledge per platform; the default parent is the best run on the same platform</td></tr>
+  <tr><td>hardware (subtype)</td><td>gb10, trn2, m2, ...</td><td>shown with every result; another trn2 shares the same knowledge</td></tr>
+</table>
+<p>So knowledge is mapped to <b>profile (script + dataset) × platform/hardware</b>, not to one machine's name. A Table of
+Knowledge states the workload it was learned on; on a different model, dataset or budget its lessons are hypotheses to test.</p>
+<pre><code>af knowledge settings neuron         # which settings mattered on Trainium, and how
+af knowledge distill mine            # turn this workspace's runs into a shareable Table of Knowledge
+af knowledge share mine --to http://knowledge-host:8787     # offer it to a knowledge server (reviewed)</code></pre>
+
+<h2 id="record">13 · What is recorded</h2>
+<table>
+  <tr><th>Where</th><th>What</th></tr>
+  <tr><td><code>af.db</code> on your Mac</td><td>runs, settings, metrics, code changes, exact sources, notes, feedback,
+      sessions, every memory read, Tables of Knowledge</td></tr>
+  <tr><td><code>&lt;path&gt;/runs/&lt;run&gt;/</code> on the machine</td><td>the exact script that ran, its log, its checkpoint</td></tr>
+  <tr><td><code>af get model best</code></td><td>copies the best checkpoint to your Mac</td></tr>
+</table>
+
+<h2 id="trouble">14 · When something is off</h2>
+<table>
+  <tr><th>You see</th><th>Do</th></tr>
+  <tr><td><code>is already training (not a run of this workspace)</code></td><td>Another workspace or program is using that machine; wait or use another node.</td></tr>
+  <tr><td><code>port 8770 is used by the Control Center of ...</code></td><td>Another workspace's Control Center: <code>AF_UI_PORT=8780 af ui start</code>.</td></tr>
+  <tr><td>A run failed</td><td><code>af log RUN</code>; failed runs keep their cause in <code>af q failed</code>.</td></tr>
+  <tr><td>The agent waits forever</td><td>It must start <code>af run</code> in the background (Claude Code) or call <code>wait_run</code> again (MCP).</td></tr>
+  <tr><td>A machine is not ready</td><td><code>af check</code> says which item and how to fix it.</td></tr>
+</table>
+
+</article></main>
+<script>
+  // copy buttons on code blocks
+  document.querySelectorAll("pre").forEach(function (pre) {
+    var b = document.createElement("button"); b.className = "copy"; b.textContent = "copy";
+    b.onclick = function () { navigator.clipboard && navigator.clipboard.writeText(pre.querySelector("code").innerText);
+                              b.textContent = "copied"; setTimeout(function () { b.textContent = "copy"; }, 1200); };
+    pre.appendChild(b);
+  });
+  // highlight the section being read
+  var links = Array.prototype.slice.call(document.querySelectorAll("nav a"));
+  document.querySelector("main").addEventListener("scroll", function () {
+    var cur = links[0];
+    links.forEach(function (a) { var h = document.querySelector(a.getAttribute("href"));
+      if (h && h.getBoundingClientRect().top < 120) cur = a; });
+    links.forEach(function (a) { a.classList.toggle("active", a === cur); });
+  });
+  // text size and theme: shared with the other help pages and the Control Center's top bar
+  (function () {
+    var root = document.documentElement, KEY = "af-help-display", prefs = { size: 15, theme: "light" };
+    try { Object.assign(prefs, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+    function apply() {
+      root.style.fontSize = prefs.size + "px";
+      root.setAttribute("data-theme", prefs.theme);
+      document.getElementById("theme").innerHTML = prefs.theme === "dark" ? "&#9728;" : "&#9790;";
+      try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch (e) {}
+    }
+    document.getElementById("font-down").onclick = function () { prefs.size = Math.max(12, prefs.size - 1); apply(); };
+    document.getElementById("font-up").onclick = function () { prefs.size = Math.min(22, prefs.size + 1); apply(); };
+    document.getElementById("theme").onclick = function () { prefs.theme = prefs.theme === "dark" ? "light" : "dark"; apply(); };
+    apply();
+    if (window.top !== window) {
+      document.querySelector(".toolbar").style.display = "none";
+      window.addEventListener("message", function (e) {
+        if (e.origin === location.origin && e.data && e.data.afDisplay) { Object.assign(prefs, e.data.afDisplay); apply(); }
+      });
+    }
+  })();
+</script>
+</body>
+</html>

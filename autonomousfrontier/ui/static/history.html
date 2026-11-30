@@ -1,0 +1,81 @@
+<!-- Copyright 2026 DLYog Lab Research Services LLC. SPDX-License-Identifier: Apache-2.0 -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Chip history · AutonomousFrontier</title>
+  <link rel="stylesheet" href="/static/app.css"><link rel="stylesheet" href="/static/history.css">
+</head>
+<body>
+<header class="topbar"><a class="wordmark" href="/">AF · Chip history</a>
+  <nav aria-label="Explorer"><button class="tab active" data-tab="browse">Experiments</button>
+    <button class="tab" data-tab="sql">SQL explorer</button><button class="tab" data-tab="code">Code archive</button>
+    <button class="tab" data-tab="about">Provenance</button></nav>
+  <div class="actions"><a class="pill light small" href="/download/database">Download SQLite</a>
+    <button class="pill light small" id="theme" aria-label="Toggle dark theme">Dark mode</button></div>
+</header>
+<main>
+  <section class="hero compact"><div class="eyebrow">PRESERVED EVIDENCE · CHIP TRANSFER HYPOTHESES</div>
+    <h1>Explore the full experiment history</h1>
+    <p class="lede">Original Neuron measurements and code, with linked DGX and MLX proposals for every experiment.</p>
+    <div class="notice">DGX and MLX rows are <strong>inferred, unvalidated proposals</strong>. Their scores and timing are NULL.
+      Source settings are starting hypotheses; no target-chip training has been performed.</div>
+  </section>
+  <div id="summary" class="tiles" aria-live="polite"></div>
+  <p id="error" role="alert"></p>
+  <section id="browse" class="tab-content">
+    <div class="filters"><label>Chip <select class="field" id="chip"><option value="">All chips</option>
+      <option value="neuron">Neuron / TRN2</option><option value="dgx">DGX / CUDA</option><option value="mlx">MLX / Apple silicon</option></select></label>
+      <label>Evidence <select class="field" id="kind"><option value="">All records</option><option value="observed">Observed</option><option value="inferred">Inferred</option></select></label>
+      <label class="grow">Search <input class="field" id="search" placeholder="Run, family, architecture or optimizer" type="search"></label>
+      <button class="pill dark" id="filter">Apply filters</button></div>
+    <div class="pager"><span id="browse-count" class="count"></span><button class="pill light small" id="previous">Previous</button>
+      <button class="pill light small" id="next">Next</button></div>
+    <div class="card flush"><div class="table-wrap"><table class="data" id="experiments"></table></div></div>
+    <section id="detail" class="card" hidden aria-live="polite"></section>
+  </section>
+  <section id="sql" class="tab-content" hidden>
+    <p class="muted">Queries are read-only. Up to 2,000 rows per query; long-running queries stop after approximately three seconds.
+      Press Cmd/Ctrl + Enter to run. The original master table is <code>neuron_source_experiments</code>;
+      the enriched master is <code>experiments</code>.</p>
+    <div class="sql-layout"><aside class="card schema" id="schema"></aside><div>
+      <div class="chips" id="examples"></div>
+      <label for="query" class="sr-only">SQL query</label>
+      <textarea id="query" class="editor" spellcheck="false">SELECT chip, record_kind, COUNT(*) AS rows, COUNT(val_bpb) AS measured_scores
+FROM experiments GROUP BY chip, record_kind;</textarea>
+      <div class="card-actions"><button class="pill dark" id="run">Run query</button>
+        <button class="pill light" id="csv">Download results CSV</button><span class="count" id="status" aria-live="polite"></span></div>
+      <div class="card flush result"><div class="table-wrap"><table class="data" id="result"></table></div></div>
+    </div></div>
+  </section>
+  <section id="code" class="tab-content" hidden>
+    <p>Archived Python files from the original experiments and submissions, preserved as bytes and deduplicated by SHA-256.
+      These are Neuron sources; DGX and MLX implementations still require porting.</p>
+    <div class="filters"><label class="grow">Source path <input type="search" class="field" id="file-search" placeholder="e.g. oa454, submissions/66, kernels"></label>
+      <button class="pill dark" id="file-filter">Search files</button><span id="file-count" class="count"></span></div>
+    <div class="card flush"><div class="table-wrap"><table class="data" id="files"></table></div></div>
+    <section id="source-panel" class="card" hidden><h2 id="source-title"></h2>
+      <a id="source-download" class="pill light small" download>Download source</a><pre id="source-text" tabindex="0"></pre></section>
+  </section>
+  <section id="about" class="tab-content" hidden>
+    <div class="card"><h2>Original evidence is retained</h2>
+      <p>The untouched source SQLite file is kept beside the curated database. The original experiments table,
+        all 16 short runs, lineage, code-block annotations and diagnostics remain available to query.</p>
+      <a class="pill light" href="/download/original">Download original SQLite</a>
+      <h2>How DGX and MLX rows were created</h2>
+      <p>Each original experiment has one DGX proposal and one MLX proposal. A deterministic builder combines its recorded
+        architecture, optimizer settings, inferred parent comparison and code changes with backend porting requirements.
+        No Claude or other agent session was launched. No training was run.</p>
+      <p><code>candidate_settings_json</code> contains inherited mathematical settings as starting hypotheses.
+        <code>retune_settings_json</code> lists source batch sizes, kernel chunks and hardware ownership settings that
+        require target-specific choices. Original numeric columns on inferred rows are inherited source configuration values.</p>
+      <p>Target results are unknown. This expansion provides a queryable research plan; it does not establish that any
+        proposed setting improves DGX or MLX performance.</p>
+      <h2>Source provenance</h2><p>Source-file status distinguishes missing code, local snapshots, recorded checksum matches,
+        and checksum mismatches. A local snapshot can differ from the script used for its historical measurement.</p>
+      <div id="provenance"></div><h2>Backend documentation</h2><div id="docs"></div>
+    </div>
+  </section>
+</main>
+<script src="/static/history.js"></script>
+</body></html>

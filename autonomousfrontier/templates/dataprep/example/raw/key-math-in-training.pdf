@@ -1,0 +1,54 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Length 2221 >>
+stream
+BT /F1 10 Tf 14 TL 50 790 Td (Key math in training) Tj T* () Tj T* (A handful of functions appear in every model and training loop. Each one is short, and) Tj T* (knowing what it does explains most of what you see in train.py and in the loss curve.) Tj T* () Tj T* (Softmax: scores into probabilities) Tj T* () Tj T* (A model outputs raw scores \(logits\), one per possible next token. Softmax turns them into) Tj T* (probabilities that are all positive and add up to 1:) Tj T* () Tj T* (softmax\(z\)i = ezi / ?j ezj) Tj T* () Tj T* (Larger scores get exponentially more probability. Softmax is used twice in a transformer:) Tj T* (in attention, to turn query?key scores into mixing weights, and at the output, to turn) Tj T* (logits into next-token probabilities.) Tj T* () Tj T* (import torch scores = torch.tensor\([2.0, 1.0, 0.1]\) print\(torch.softmax\(scores, dim=0\)\)) Tj T* () Tj T* (tensor\([0.6590, 0.2420, 0.0990]\)) Tj T* () Tj T* (The safety trick: subtract the maximum) Tj T* () Tj T* (e1000 does not fit in a floating-point number. Because softmax gives the same result if) Tj T* (you subtract the same number from every score, implementations subtract the largest score) Tj T* (first, so the biggest exponent is e0 = 1:) Tj T* () Tj T* (big = torch.tensor\([1000.0, 999.0, 998.0]\) naive = torch.exp\(big\) / torch.exp\(big\).sum\(\)) Tj T* (stable = torch.exp\(big - big.max\(\)\) / torch.exp\(big - big.max\(\)\).sum\(\) print\(naive,) Tj T* (stable\)) Tj T* () Tj T* (tensor\([nan, nan, nan]\) tensor\([0.6650, 0.2450, 0.0900]\)) Tj T* () Tj T* (torch.softmax does this for you. This running maximum is also the key idea behind flash) Tj T* (attention.) Tj T* () Tj T* (Temperature) Tj T* () Tj T* (Dividing the scores by a temperature T before softmax sharpens \(T < 1\) or flattens \(T > 1\)) Tj T* (the distribution. ./af.sh dgx generate --temperature 0.8 uses this when sampling text.) Tj T* () Tj T* (TemperatureProbabilities for scores 2.0, 1.0, 0.1) Tj T* () Tj T* (0.50.864, 0.117, 0.019 ? confident, repetitive text) Tj T* () Tj T* (1.00.659, 0.242, 0.099) Tj T* () Tj T* (2.00.502, 0.304, 0.194 ? varied, less coherent text) Tj T* () Tj T* (Cross-entropy and bits per byte) Tj T* () Tj T* ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 2369 >>
+stream
+BT /F1 10 Tf 14 TL 50 790 Td (The loss is the negative log of the probability the model gave to the token that actually) Tj T* (came next:) Tj T* () Tj T* (loss = ? log p\(correct token\)) Tj T* () Tj T* (If the right byte got probability 0.659, the loss is 0.417; if it got 0.01, the loss is) Tj T* (4.6. Averaged over many positions, this is what F.cross_entropy computes \(it applies) Tj T* (softmax internally, with the safety trick\). Dividing by log 2 turns the natural-log units) Tj T* (into bits: 0.417 becomes 0.602 bits.) Tj T* () Tj T* (The score is bits per byte \(public_val_bpb\): the total loss over the validation text, in) Tj T* (bits, divided by its length in bytes. Because it is measured per byte rather than per) Tj T* (token, models with different tokenizers can be compared. A model that guessed uniformly) Tj T* (among 256 byte values would score 8 bits; the baseline gets under 1 after a full training) Tj T* (run. Lower means the model is less surprised by real text.) Tj T* () Tj T* (Activation functions) Tj T* () Tj T* (Between linear layers sits a non-linear function; without it, stacked linear layers would) Tj T* (collapse into one.) Tj T* () Tj T* (FunctionFormulaAt ?2, ?1, 0, 1, 2) Tj T* () Tj T* (ReLUmax\(0, x\)0, 0, 0, 1, 2) Tj T* () Tj T* (ReLU² \(in the baseline's MLP\)max\(0, x\)²0, 0, 0, 1, 4) Tj T* () Tj T* (GELUx · ?\(x\), a smooth ReLU?0.046, ?0.159, 0, 0.841, 1.954) Tj T* () Tj T* (Layer normalization) Tj T* () Tj T* (Rescales each position's vector so its numbers have mean 0 and variance 1, then applies a) Tj T* (learned scale and shift:) Tj T* () Tj T* (LayerNorm\(x\) = ? · \(x ? mean\(x\)\) / ?\(var\(x\) + ?\) + ?) Tj T* () Tj T* (It keeps values in a stable range as they pass through many layers. RMSNorm, common in) Tj T* (newer models, skips the mean: x / rms\(x\) · ?. The baseline uses RMSNorm without a learned) Tj T* (scale \(norm\(\) in train.py\), before attention, before the MLP, and on the queries and keys.) Tj T* () Tj T* (Dot product and the 1/?d scale) Tj T* () Tj T* (Attention compares a query and a key with a dot product: multiply matching entries and add) Tj T* (them up. The sum of d products grows with d, which would push softmax into extreme 0-or-1) Tj T* (weights, so scores are divided by ?d:) Tj T* () Tj T* (score = q · k / ?d) Tj T* () Tj T* (Logit soft-capping) Tj T* () Tj T* ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 2039 >>
+stream
+BT /F1 10 Tf 14 TL 50 790 Td (Some models squash the output logits into a fixed range before the loss, which keeps) Tj T* (training stable:) Tj T* () Tj T* (capped = c · tanh\(z / c\)) Tj T* () Tj T* (Small logits pass almost unchanged; large ones flatten out near ±c. The baseline uses it) Tj T* (with LOGIT_SOFTCAP = 15.0.) Tj T* () Tj T* (Gradient clipping) Tj T* () Tj T* (If the gradient's overall length \(norm\) exceeds a limit c, it is shrunk to length c,) Tj T* (keeping its direction. This stops one unusual batch from throwing the weights off:) Tj T* () Tj T* (if ?g? > c:   g ? g · c / ?g?) Tj T* () Tj T* (In train.py: GRAD_CLIP \(0.0, off, in the baseline\) and clip_grad_norm_.) Tj T* () Tj T* (The AdamW update) Tj T* () Tj T* (For every weight w with gradient g, at step t:) Tj T* () Tj T* (m ? ?1 m + \(1 ? ?1\) g     \(average gradient: momentum\) v ? ?2 v + \(1 ? ?2\) g²     \(average) Tj T* (squared gradient: typical size\) w ? w ? lr · \( m? / \(?v? + ?\) + ? w \)) Tj T* () Tj T* (m? and v? are m and v corrected for starting at zero. ? is the weight decay. In train.py:) Tj T* (in setup_optimizer, AdamW updates the embeddings \(betas 0.8, 0.995\), the output layer) Tj T* (\(0.8, 0.96\) and the scalars \(0.9, 0.95\); the weight matrices use Muon with WEIGHT_DECAY =) Tj T* (0.10.) Tj T* () Tj T* (The learning-rate schedule) Tj T* () Tj T* (Every learning rate rises linearly over the first WARMUP_STEPS \(20\) steps and then stays) Tj T* (at its full value \(lr_multiplier in train.py\). Muon's momentum ramps from 0.85 to 0.95) Tj T* (over 300 steps \(muon_momentum\). A common next experiment is a decay at the end, often) Tj T* (written as a cosine:) Tj T* () Tj T* (lr = LR · \( f + \(1 ? f\) · ½ \(1 + cos\(? · progress\)\) \),    f = MIN_LR_FRAC) Tj T* () Tj T* (Large steps early make fast progress; small steps at the end settle the weights. Tying the) Tj T* (schedule to the share of the time budget used, rather than to a step count, keeps it right) Tj T* (whatever the step speed.) Tj T* () Tj T* ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 8 0 R >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000197 00000 n 
+0000002470 00000 n 
+0000002596 00000 n 
+0000005017 00000 n 
+0000005143 00000 n 
+0000007234 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+7360
+%%EOF

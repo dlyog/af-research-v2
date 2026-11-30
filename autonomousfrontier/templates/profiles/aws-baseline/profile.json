@@ -1,0 +1,46 @@
+{
+  "description": "The AWS Neuron starter kit's GPT-style model on ClimbMix web text with an 8,192-entry BPE tokenizer, Muon and AdamW, and a fixed time budget; scored by public_val_bpb (lower is better).",
+  "platforms": [
+    "neuron",
+    "cuda",
+    "mps",
+    "cpu"
+  ],
+  "data": {
+    "source": "huggingface",
+    "repo": "karpathy/climbmix-400b-shuffle",
+    "file_pattern": "shard_{index:05d}.parquet",
+    "text_column": "text",
+    "train_shards": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "val_shard": 6542,
+    "cache_dir": "~/.cache/autonomous-frontier/climbmix"
+  },
+  "tokenizer": {
+    "file": "tokenizers/tokenizer_8192.zip",
+    "vocab_size": 8192,
+    "sha256": {
+      "file": "12fa2c4a56d9f26d46e8ea0a57f69d78145930eecb0a765c9bfc085176af8a54",
+      "tokenizer.pkl": "aacd6c6a838eaec2c662a7d0cba0b5412f930a6ddee95b9ecb2c8fac53f3dafc",
+      "token_bytes.pt": "3de03cf6f8e16a9397fecd0cebd04f435f11994b215a5c785787fcc15adb0e15"
+    }
+  },
+  "evaluation": {
+    "tokens": 2097152
+  },
+  "metric": "public_val_bpb",
+  "goal": "min",
+  "checkpoint": "final.pt",
+  "files": [
+    "tokenizers/tokenizer_8192.zip"
+  ],
+  "baseline": {
+    "from": "AWS Neuron trainium-frontier starter kit (see third_party/aws-trainium-frontier)",
+    "train.py": "ced59aa6194f89c9"
+  }
+}

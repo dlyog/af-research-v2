@@ -1,0 +1,9 @@
+{
+  "platform": "neuron",
+  "hardware": "trn2",
+  "description": "A month of continuous language-model training on AWS Trainium2 at DLYog (September 2026): GPT-style model on ClimbMix, scored by val_bpb on held-out text, lower is better. Settings, outcomes, parents, code changes and kernel checks of 431 runs.",
+  "metric": "public_val_bpb",
+  "goal": "min",
+  "profile": "climbmix-nki",
+  "table": "table.json: the Table of Knowledge distilled from these runs (shareable; no code or run names)"
+}

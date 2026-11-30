@@ -1,0 +1,14 @@
+# Copyright 2026 DLYog Lab Research Services LLC. SPDX-License-Identifier: Apache-2.0
+workspace,machine,condition,relative_improvement,target_bpb,outcome,attempts_to_target,remote_search_wall_known_seconds,supplemental_eval_wall_seconds,full_budget_verification
+af-memory-dgx-control-v1,dgx,control,0.05,1.2479694092332037,not reached,,2065.0,40.646387625005445,within reported charge
+af-memory-dgx-control-v1,dgx,control,0.1,1.1822868087472456,not reached,,2065.0,40.646387625005445,within reported charge
+af-memory-dgx-control-v1,dgx,control,0.15,1.1166042082612875,not reached,,2065.0,40.646387625005445,within reported charge
+af-memory-dgx-v1,dgx,memory,0.05,1.2479694092332037,not reached,,2314.0,40.8370346249867,within reported charge
+af-memory-dgx-v1,dgx,memory,0.1,1.1822868087472456,not reached,,2314.0,40.8370346249867,within reported charge
+af-memory-dgx-v1,dgx,memory,0.15,1.1166042082612875,not reached,,2314.0,40.8370346249867,within reported charge
+af-memory-trn2-control-v1,trn2,control,0.05,1.2000272179275535,reached,3,2286.0,34.03149366599973,within reported charge
+af-memory-trn2-control-v1,trn2,control,0.1,1.1368678906682086,not reached,,2286.0,34.03149366599973,within reported charge
+af-memory-trn2-control-v1,trn2,control,0.15,1.0737085634088637,not reached,,2286.0,34.03149366599973,within reported charge
+af-memory-trn2-v1,trn2,memory,0.05,1.2000272179275535,reached,3,2297.0,40.55946270900313,within reported charge
+af-memory-trn2-v1,trn2,memory,0.1,1.1368678906682086,reached,3,2297.0,40.55946270900313,within reported charge
+af-memory-trn2-v1,trn2,memory,0.15,1.0737085634088637,not reached,,2297.0,40.55946270900313,within reported charge

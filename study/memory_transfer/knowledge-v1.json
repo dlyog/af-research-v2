@@ -1,0 +1,1138 @@
+{
+  "copyright": "Copyright 2026 DLYog Lab Research Services LLC",
+  "spdx_license_identifier": "Apache-2.0",
+  "format": "autonomousfrontier-table-of-knowledge/1",
+  "title": "Generalized experimental memory, development pilot v1",
+  "context": "Historical ClimbMix training on Trainium only. No code, winning recipe, exact setting values or target-task outcomes are supplied. Negative BPB delta means better. Observational associations are hypotheses, not causal findings.",
+  "source": {
+    "platform": "neuron",
+    "hardware": [
+      "Trainium2"
+    ],
+    "metric": "public_val_bpb",
+    "runs": 415,
+    "period": [
+      "2026-09-15 06:12:50",
+      "2026-10-01 06:01:34"
+    ],
+    "sha256": "799c2746e84cfabac81f9868258f2b63f1defa6de4767619babbb3995efa03f0"
+  },
+  "method": {
+    "version": 1,
+    "parent_links": "historical/inferred, not randomized",
+    "filter": "one differing numeric setting and no recorded structural change; same family; both training durations >=1500s and differ <=18s; at least three comparisons per setting/family",
+    "curation": "Additional sampler and width observations checked against the read-only success archive; source run IDs and outcomes retained.",
+    "limitations": "Compiler/evaluation budgets unmatched; labels imperfect; selected history; no causal effects, uncertainty estimate or proof of transfer."
+  },
+  "lessons": [
+    {
+      "text": "BIGRAM_BETAS_0 within family early lineage (champ 5-19): increase: n=2, median child-minus-parent BPB +0.000795, 1 lower / 1 higher; decrease: n=1, median child-minus-parent BPB +0.001370, 0 lower / 1 higher. These are observational comparisons in an already tuned ClimbMix/Trainium campaign; inferred parent links, correlated settings, budget variation and noise prevent causal attribution. Test relevance to the current baseline and hardware. Evidence: oa32_bigbeta1_085 vs oa29_bigram050, oa33_bigbeta1_095 vs oa32_bigbeta1_085, oa34_bigbeta1_081 vs oa32_bigbeta1_085.",
+      "confidence": "low",
+      "status": "observed",
+      "platform": "neuron",
+      "evidence": [
+        {
+          "child": "oa32_bigbeta1_085",
+          "parent": "oa29_bigram050",
+          "delta_bpb": -0.00014599999999997948,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa33_bigbeta1_095",
+          "parent": "oa32_bigbeta1_085",
+          "delta_bpb": 0.0017359999999999598,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa34_bigbeta1_081",
+          "parent": "oa32_bigbeta1_085",
+          "delta_bpb": 0.0013699999999999823,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        }
+      ]
+    },
+    {
+      "text": "BIGRAM_LR within family early lineage (champ 5-19): increase: n=4, median child-minus-parent BPB +0.000911, 1 lower / 3 higher; decrease: n=5, median child-minus-parent BPB +0.000104, 2 lower / 3 higher. These are observational comparisons in an already tuned ClimbMix/Trainium campaign; inferred parent links, correlated settings, budget variation and noise prevent causal attribution. Test relevance to the current baseline and hardware. Evidence: c13_bigram075 vs c12_stream_noshuffle, c15_bigram035 vs c14_emb020, c17_bigram025 vs c15_bigram035, c17_softcap13 vs c15_softcap13, c18_bigram040 vs c17_softcap13, c19_bigram050 vs c18_bigvocab262k, oa29_bigram050 vs oa25_bigwd0025, oa30_bigram040 vs oa29_bigram050, oa204_bigramlr040 vs oa199_bigwd0035.",
+      "confidence": "low",
+      "status": "observed",
+      "platform": "neuron",
+      "evidence": [
+        {
+          "child": "c13_bigram075",
+          "parent": "c12_stream_noshuffle",
+          "delta_bpb": 0.0010059999999999514,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "c15_bigram035",
+          "parent": "c14_emb020",
+          "delta_bpb": -0.0005579999999999474,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "c17_bigram025",
+          "parent": "c15_bigram035",
+          "delta_bpb": 0.002222999999999975,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "c17_softcap13",
+          "parent": "c15_softcap13",
+          "delta_bpb": -0.0006460000000000354,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "c18_bigram040",
+          "parent": "c17_softcap13",
+          "delta_bpb": 0.0009580000000000144,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "c19_bigram050",
+          "parent": "c18_bigvocab262k",
+          "delta_bpb": 0.0008630000000000582,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa29_bigram050",
+          "parent": "oa25_bigwd0025",
+          "delta_bpb": -0.0002369999999999317,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa30_bigram040",
+          "parent": "oa29_bigram050",
+          "delta_bpb": 0.00010399999999999299,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa204_bigramlr040",
+          "parent": "oa199_bigwd0035",
+          "delta_bpb": 0.0003030000000000532,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        }
+      ]
+    },
+    {
+      "text": "BIGRAM_VOCAB_SIZE within family early lineage (champ 5-19): increase: n=5, median child-minus-parent BPB +0.000389, 2 lower / 3 higher; decrease: n=1, median child-minus-parent BPB +0.001654, 0 lower / 1 higher. These are observational comparisons in an already tuned ClimbMix/Trainium campaign; inferred parent links, correlated settings, budget variation and noise prevent causal attribution. Test relevance to the current baseline and hardware. Evidence: c18_bigvocab262k vs c17_softcap13, c19_bigvocab524k vs c18_bigvocab262k, oa154_bigram524k vs oa151_gridfix_reserve3, oa158_bigram1m vs oa154_bigram524k, oa207_bigram1m_regularised vs oa199_bigwd0035, oa208_bigram262k_regularised vs oa199_bigwd0035.",
+      "confidence": "low",
+      "status": "observed",
+      "platform": "neuron",
+      "evidence": [
+        {
+          "child": "c18_bigvocab262k",
+          "parent": "c17_softcap13",
+          "delta_bpb": -0.002605999999999997,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "c19_bigvocab524k",
+          "parent": "c18_bigvocab262k",
+          "delta_bpb": 0.0020919999999999828,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa154_bigram524k",
+          "parent": "oa151_gridfix_reserve3",
+          "delta_bpb": -0.00012299999999998423,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa158_bigram1m",
+          "parent": "oa154_bigram524k",
+          "delta_bpb": 0.0003889999999999727,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa207_bigram1m_regularised",
+          "parent": "oa199_bigwd0035",
+          "delta_bpb": 0.00145099999999998,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa208_bigram262k_regularised",
+          "parent": "oa199_bigwd0035",
+          "delta_bpb": 0.0016540000000000443,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        }
+      ]
+    },
+    {
+      "text": "BIGRAM_WEIGHT_DECAY within family early lineage (champ 5-19): increase: n=5, median child-minus-parent BPB +0.000429, 1 lower / 4 higher; decrease: n=3, median child-minus-parent BPB +0.000172, 1 lower / 2 higher. These are observational comparisons in an already tuned ClimbMix/Trainium campaign; inferred parent links, correlated settings, budget variation and noise prevent causal attribution. Test relevance to the current baseline and hardware. Evidence: c18_bigwd0025 vs c17_softcap13, c19_bigwd001 vs c18_bigvocab262k, oa24_bigwd0006 vs oa18_momentum_end090, oa25_bigwd0025 vs oa18_momentum_end090, oa199_bigwd0035 vs oa196_muonwd010, oa200_bigwd005 vs oa199_bigwd0035, oa226_bigwd004 vs oa224_muonwd0125_on45, oa294_bigwd003 vs oa292_finallr0025.",
+      "confidence": "low",
+      "status": "observed",
+      "platform": "neuron",
+      "evidence": [
+        {
+          "child": "c18_bigwd0025",
+          "parent": "c17_softcap13",
+          "delta_bpb": 0.0008059999999999734,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "c19_bigwd001",
+          "parent": "c18_bigvocab262k",
+          "delta_bpb": 0.0012020000000000364,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa24_bigwd0006",
+          "parent": "oa18_momentum_end090",
+          "delta_bpb": 0.00010999999999994348,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa25_bigwd0025",
+          "parent": "oa18_momentum_end090",
+          "delta_bpb": -3.000000000086267e-06,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa199_bigwd0035",
+          "parent": "oa196_muonwd010",
+          "delta_bpb": -0.00018300000000004424,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa200_bigwd005",
+          "parent": "oa199_bigwd0035",
+          "delta_bpb": 0.0007530000000000037,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa226_bigwd004",
+          "parent": "oa224_muonwd0125_on45",
+          "delta_bpb": 0.0004290000000000127,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa294_bigwd003",
+          "parent": "oa292_finallr0025",
+          "delta_bpb": 0.000172000000000061,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        }
+      ]
+    },
+    {
+      "text": "EMBEDDING_BETAS_0 within family early lineage (champ 5-19): increase: n=1, median child-minus-parent BPB +0.003632, 0 lower / 1 higher; decrease: n=2, median child-minus-parent BPB +0.001244, 0 lower / 2 higher. These are observational comparisons in an already tuned ClimbMix/Trainium campaign; inferred parent links, correlated settings, budget variation and noise prevent causal attribution. Test relevance to the current baseline and hardware. Evidence: oa38_embbeta1_090 vs oa35_embbeta099, oa39_embbeta1_070 vs oa35_embbeta099, oa40_embbeta1_076 vs oa35_embbeta099.",
+      "confidence": "low",
+      "status": "observed",
+      "platform": "neuron",
+      "evidence": [
+        {
+          "child": "oa38_embbeta1_090",
+          "parent": "oa35_embbeta099",
+          "delta_bpb": 0.0036320000000000796,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa39_embbeta1_070",
+          "parent": "oa35_embbeta099",
+          "delta_bpb": 0.0005359999999999809,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa40_embbeta1_076",
+          "parent": "oa35_embbeta099",
+          "delta_bpb": 0.0019520000000000648,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        }
+      ]
+    },
+    {
+      "text": "EMBEDDING_BETAS_1 within family early lineage (champ 5-19): increase: n=1, median child-minus-parent BPB +0.001276, 0 lower / 1 higher; decrease: n=4, median child-minus-parent BPB +0.001534, 1 lower / 3 higher. These are observational comparisons in an already tuned ClimbMix/Trainium campaign; inferred parent links, correlated settings, budget variation and noise prevent causal attribution. Test relevance to the current baseline and hardware. Evidence: c19_embbeta099 vs c18_bigvocab262k, oa35_embbeta099 vs oa32_bigbeta1_085, oa36_embbeta098 vs oa35_embbeta099, oa148_embbeta1_0992 vs oa35_embbeta099, oa149_embbeta1_0989 vs oa35_embbeta099.",
+      "confidence": "low",
+      "status": "observed",
+      "platform": "neuron",
+      "evidence": [
+        {
+          "child": "c19_embbeta099",
+          "parent": "c18_bigvocab262k",
+          "delta_bpb": 0.0011959999999999749,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa35_embbeta099",
+          "parent": "oa32_bigbeta1_085",
+          "delta_bpb": -0.0006440000000000889,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa36_embbeta098",
+          "parent": "oa35_embbeta099",
+          "delta_bpb": 0.001871000000000067,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa148_embbeta1_0992",
+          "parent": "oa35_embbeta099",
+          "delta_bpb": 0.0012760000000000549,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa149_embbeta1_0989",
+          "parent": "oa35_embbeta099",
+          "delta_bpb": 0.0020520000000000538,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        }
+      ]
+    },
+    {
+      "text": "EMBEDDING_LR within family early lineage (champ 5-19): increase: n=1, median child-minus-parent BPB +0.000937, 0 lower / 1 higher; decrease: n=3, median child-minus-parent BPB +0.000697, 1 lower / 2 higher. These are observational comparisons in an already tuned ClimbMix/Trainium campaign; inferred parent links, correlated settings, budget variation and noise prevent causal attribution. Test relevance to the current baseline and hardware. Evidence: c13_emb030 vs c12_stream_noshuffle, c14_emb020 vs c13_unemb002, c15_emb015 vs c14_emb020, oa23_emb015 vs oa18_momentum_end090.",
+      "confidence": "low",
+      "status": "observed",
+      "platform": "neuron",
+      "evidence": [
+        {
+          "child": "c13_emb030",
+          "parent": "c12_stream_noshuffle",
+          "delta_bpb": 0.0009369999999999656,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "c14_emb020",
+          "parent": "c13_unemb002",
+          "delta_bpb": -0.0005089999999999817,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "c15_emb015",
+          "parent": "c14_emb020",
+          "delta_bpb": 0.0006970000000000587,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa23_emb015",
+          "parent": "oa18_momentum_end090",
+          "delta_bpb": 0.0020000000000000018,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        }
+      ]
+    },
+    {
+      "text": "EMBEDDING_WEIGHT_DECAY within family early lineage (champ 5-19): increase: n=2, median child-minus-parent BPB +0.000426, 0 lower / 2 higher; decrease: n=2, median child-minus-parent BPB +0.001019, 0 lower / 2 higher. These are observational comparisons in an already tuned ClimbMix/Trainium campaign; inferred parent links, correlated settings, budget variation and noise prevent causal attribution. Test relevance to the current baseline and hardware. Evidence: c14_embwd0005 vs c13_unemb002, c17_embwd002 vs c15_bigram035, oa52_embwd0005 vs oa35_embbeta099, oa198_embwd002 vs oa196_muonwd010.",
+      "confidence": "low",
+      "status": "observed",
+      "platform": "neuron",
+      "evidence": [
+        {
+          "child": "c14_embwd0005",
+          "parent": "c13_unemb002",
+          "delta_bpb": 0.0013490000000000446,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "c17_embwd002",
+          "parent": "c15_bigram035",
+          "delta_bpb": 0.0006819999999999604,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa52_embwd0005",
+          "parent": "oa35_embbeta099",
+          "delta_bpb": 0.0006890000000000507,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa198_embwd002",
+          "parent": "oa196_muonwd010",
+          "delta_bpb": 0.00017099999999992122,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        }
+      ]
+    },
+    {
+      "text": "FINAL_LR_FRAC within family early lineage (champ 5-19): increase: n=3, median child-minus-parent BPB -0.000051, 2 lower / 1 higher; decrease: n=2, median child-minus-parent BPB +0.000174, 0 lower / 2 higher. These are observational comparisons in an already tuned ClimbMix/Trainium campaign; inferred parent links, correlated settings, budget variation and noise prevent causal attribution. Test relevance to the current baseline and hardware. Evidence: c19_finallr002 vs c18_bigvocab262k, H05 vs H04, oa227_finallr001 vs oa224_muonwd0125_on45, oa292_finallr0025 vs oa289_warmdown060, oa312_finallr003 vs oa309_sr_rank_seeds.",
+      "confidence": "low",
+      "status": "observed",
+      "platform": "neuron",
+      "evidence": [
+        {
+          "child": "c19_finallr002",
+          "parent": "c18_bigvocab262k",
+          "delta_bpb": -0.0009529999999999816,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "H05",
+          "parent": "H04",
+          "delta_bpb": 2.399999999991298e-05,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa227_finallr001",
+          "parent": "oa224_muonwd0125_on45",
+          "delta_bpb": 0.0003250000000000197,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa292_finallr0025",
+          "parent": "oa289_warmdown060",
+          "delta_bpb": -5.100000000002325e-05,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa312_finallr003",
+          "parent": "oa309_sr_rank_seeds",
+          "delta_bpb": 2.399999999991298e-05,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        }
+      ]
+    },
+    {
+      "text": "HEAD_BETAS_0 within family early lineage (champ 5-19): increase: n=1, median child-minus-parent BPB +0.004258, 0 lower / 1 higher; decrease: n=2, median child-minus-parent BPB +0.001577, 0 lower / 2 higher. These are observational comparisons in an already tuned ClimbMix/Trainium campaign; inferred parent links, correlated settings, budget variation and noise prevent causal attribution. Test relevance to the current baseline and hardware. Evidence: oa43_headbeta1_070 vs oa35_embbeta099, oa44_headbeta1_090 vs oa35_embbeta099, oa45_headbeta1_078 vs oa35_embbeta099.",
+      "confidence": "low",
+      "status": "observed",
+      "platform": "neuron",
+      "evidence": [
+        {
+          "child": "oa43_headbeta1_070",
+          "parent": "oa35_embbeta099",
+          "delta_bpb": 0.0015620000000000633,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa44_headbeta1_090",
+          "parent": "oa35_embbeta099",
+          "delta_bpb": 0.004257999999999984,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa45_headbeta1_078",
+          "parent": "oa35_embbeta099",
+          "delta_bpb": 0.001591000000000009,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        }
+      ]
+    },
+    {
+      "text": "HEAD_BETAS_1 within family early lineage (champ 5-19): increase: n=2, median child-minus-parent BPB +0.001246, 0 lower / 2 higher; decrease: n=1, median child-minus-parent BPB +0.001581, 0 lower / 1 higher. These are observational comparisons in an already tuned ClimbMix/Trainium campaign; inferred parent links, correlated settings, budget variation and noise prevent causal attribution. Test relevance to the current baseline and hardware. Evidence: c15_headbeta2 vs c14_emb020, oa41_headbeta094 vs oa35_embbeta099, oa42_headbeta098 vs oa35_embbeta099.",
+      "confidence": "low",
+      "status": "observed",
+      "platform": "neuron",
+      "evidence": [
+        {
+          "child": "c15_headbeta2",
+          "parent": "c14_emb020",
+          "delta_bpb": 0.0013150000000000661,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa41_headbeta094",
+          "parent": "oa35_embbeta099",
+          "delta_bpb": 0.0015810000000000546,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa42_headbeta098",
+          "parent": "oa35_embbeta099",
+          "delta_bpb": 0.0011769999999999836,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        }
+      ]
+    },
+    {
+      "text": "HEAD_WEIGHT_DECAY within family early lineage (champ 5-19): increase: n=1, median child-minus-parent BPB +0.000003, 0 lower / 1 higher; decrease: n=2, median child-minus-parent BPB +0.000101, 0 lower / 2 higher. These are observational comparisons in an already tuned ClimbMix/Trainium campaign; inferred parent links, correlated settings, budget variation and noise prevent causal attribution. Test relevance to the current baseline and hardware. Evidence: c15_headwd0005 vs c14_emb020, oa20_headwd0005 vs oa18_momentum_end090, oa201_headwd015 vs oa199_bigwd0035.",
+      "confidence": "low",
+      "status": "observed",
+      "platform": "neuron",
+      "evidence": [
+        {
+          "child": "c15_headwd0005",
+          "parent": "c14_emb020",
+          "delta_bpb": 1.8999999999991246e-05,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa20_headwd0005",
+          "parent": "oa18_momentum_end090",
+          "delta_bpb": 0.00018399999999996197,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa201_headwd015",
+          "parent": "oa199_bigwd0035",
+          "delta_bpb": 2.9999999999752447e-06,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        }
+      ]
+    },
+    {
+      "text": "LOGIT_SOFTCAP within family early lineage (champ 5-19): increase: n=5, median child-minus-parent BPB +0.000095, 2 lower / 3 higher; decrease: n=1, median child-minus-parent BPB +0.000460, 0 lower / 1 higher. These are observational comparisons in an already tuned ClimbMix/Trainium campaign; inferred parent links, correlated settings, budget variation and noise prevent causal attribution. Test relevance to the current baseline and hardware. Evidence: c15_softcap13 vs c14_emb020, c18_softcap15 vs c17_softcap13, oa26_softcap15 vs oa25_bigwd0025, oa190_softcap15 vs oa181_db32_loss_rowchunk, oa228_softcap17 vs oa224_muonwd0125_on45, oa253_softcap14 vs oa230_bos_target_mask.",
+      "confidence": "low",
+      "status": "observed",
+      "platform": "neuron",
+      "evidence": [
+        {
+          "child": "c15_softcap13",
+          "parent": "c14_emb020",
+          "delta_bpb": -0.00018399999999996197,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "c18_softcap15",
+          "parent": "c17_softcap13",
+          "delta_bpb": 0.0008179999999999854,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa26_softcap15",
+          "parent": "oa25_bigwd0025",
+          "delta_bpb": 9.500000000006725e-05,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa190_softcap15",
+          "parent": "oa181_db32_loss_rowchunk",
+          "delta_bpb": -8.099999999999774e-05,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa228_softcap17",
+          "parent": "oa224_muonwd0125_on45",
+          "delta_bpb": 0.0007289999999999797,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa253_softcap14",
+          "parent": "oa230_bos_target_mask",
+          "delta_bpb": 0.00046000000000001595,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        }
+      ]
+    },
+    {
+      "text": "MATRIX_LR within family early lineage (champ 5-19): increase: n=3, median child-minus-parent BPB +0.001311, 0 lower / 3 higher; decrease: n=3, median child-minus-parent BPB +0.000713, 0 lower / 3 higher. These are observational comparisons in an already tuned ClimbMix/Trainium campaign; inferred parent links, correlated settings, budget variation and noise prevent causal attribution. Test relevance to the current baseline and hardware. Evidence: c12_lr006 vs c10_stream, oa50_matrixlr006 vs oa35_embbeta099, oa51_matrixlr0045 vs oa35_embbeta099, oa202_matrixlr055 vs oa199_bigwd0035, oa203_matrixlr045 vs oa199_bigwd0035, oa295_matrixlr049 vs oa292_finallr0025.",
+      "confidence": "low",
+      "status": "observed",
+      "platform": "neuron",
+      "evidence": [
+        {
+          "child": "c12_lr006",
+          "parent": "c10_stream",
+          "delta_bpb": 0.001310999999999951,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa50_matrixlr006",
+          "parent": "oa35_embbeta099",
+          "delta_bpb": 0.0025330000000000075,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa51_matrixlr0045",
+          "parent": "oa35_embbeta099",
+          "delta_bpb": 0.0015680000000000138,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa202_matrixlr055",
+          "parent": "oa199_bigwd0035",
+          "delta_bpb": 0.0012240000000000029,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa203_matrixlr045",
+          "parent": "oa199_bigwd0035",
+          "delta_bpb": 0.0005660000000000664,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa295_matrixlr049",
+          "parent": "oa292_finallr0025",
+          "delta_bpb": 0.0007129999999999637,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        }
+      ]
+    },
+    {
+      "text": "MLP_DIM within family early lineage (champ 5-19): increase: n=6, median child-minus-parent BPB +0.000988, 3 lower / 3 higher; decrease: n=3, median child-minus-parent BPB +0.005955, 0 lower / 3 higher. These are observational comparisons in an already tuned ClimbMix/Trainium campaign; inferred parent links, correlated settings, budget variation and noise prevent causal attribution. Test relevance to the current baseline and hardware. Evidence: c12_mlp12288 vs c10_stream, c12_mlp8192 vs c10_stream, c6_mlp6144 vs bf16_mlp5120, c6_mlp8192 vs c6_mlp6144, c7_mlp10240 vs c6_mlp8192, s5_bf16_params vs c7_mlp10240, oa153_mlp12288 vs oa151_gridfix_reserve3, oa269_mlp9216 vs oa230_bos_target_mask, oa315_mlp11264_sr vs oa309_sr_rank_seeds.",
+      "confidence": "low",
+      "status": "observed",
+      "platform": "neuron",
+      "evidence": [
+        {
+          "child": "c12_mlp12288",
+          "parent": "c10_stream",
+          "delta_bpb": 0.006460000000000021,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "c12_mlp8192",
+          "parent": "c10_stream",
+          "delta_bpb": 0.0002369999999999317,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "c6_mlp6144",
+          "parent": "bf16_mlp5120",
+          "delta_bpb": -0.006059999999999954,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "c6_mlp8192",
+          "parent": "c6_mlp6144",
+          "delta_bpb": -0.0018260000000001053,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "c7_mlp10240",
+          "parent": "c6_mlp8192",
+          "delta_bpb": -0.0025679999999999037,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "s5_bf16_params",
+          "parent": "c7_mlp10240",
+          "delta_bpb": 0.013592999999999966,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa153_mlp12288",
+          "parent": "oa151_gridfix_reserve3",
+          "delta_bpb": 0.008548,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa269_mlp9216",
+          "parent": "oa230_bos_target_mask",
+          "delta_bpb": 0.005954999999999933,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa315_mlp11264_sr",
+          "parent": "oa309_sr_rank_seeds",
+          "delta_bpb": 0.003803000000000001,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        }
+      ]
+    },
+    {
+      "text": "MUON_BETA2 within family early lineage (champ 5-19): increase: n=1, median child-minus-parent BPB +0.000314, 0 lower / 1 higher; decrease: n=2, median child-minus-parent BPB +0.000068, 1 lower / 1 higher. These are observational comparisons in an already tuned ClimbMix/Trainium campaign; inferred parent links, correlated settings, budget variation and noise prevent causal attribution. Test relevance to the current baseline and hardware. Evidence: H09 vs H04, oa384_muonbeta2_089_on58 vs oa373_stack_embed_strided_ce, oa388_muonbeta2_088_on59 vs oa384_muonbeta2_089_on58.",
+      "confidence": "low",
+      "status": "observed",
+      "platform": "neuron",
+      "evidence": [
+        {
+          "child": "H09",
+          "parent": "H04",
+          "delta_bpb": 0.00031399999999992545,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa384_muonbeta2_089_on58",
+          "parent": "oa373_stack_embed_strided_ce",
+          "delta_bpb": -8.400000000008401e-05,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa388_muonbeta2_088_on59",
+          "parent": "oa384_muonbeta2_089_on58",
+          "delta_bpb": 0.00021999999999999797,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        }
+      ]
+    },
+    {
+      "text": "MUON_MOMENTUM_END within family early lineage (champ 5-19): decrease: n=6, median child-minus-parent BPB +0.000119, 2 lower / 4 higher. These are observational comparisons in an already tuned ClimbMix/Trainium campaign; inferred parent links, correlated settings, budget variation and noise prevent causal attribution. Test relevance to the current baseline and hardware. Evidence: c18_muonmom090 vs c17_softcap13, oa18_momentum_end090 vs H04, oa19_momentum_end085 vs oa18_momentum_end090, oa249_muonmom088 vs oa230_bos_target_mask, oa288_muonmom089 vs oa273_split_owners_llmtrain, oa293_muonmom0885 vs oa292_finallr0025.",
+      "confidence": "low",
+      "status": "observed",
+      "platform": "neuron",
+      "evidence": [
+        {
+          "child": "c18_muonmom090",
+          "parent": "c17_softcap13",
+          "delta_bpb": 0.00019700000000000273,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa18_momentum_end090",
+          "parent": "H04",
+          "delta_bpb": -0.0005020000000000024,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa19_momentum_end085",
+          "parent": "oa18_momentum_end090",
+          "delta_bpb": 0.0014099999999999113,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa249_muonmom088",
+          "parent": "oa230_bos_target_mask",
+          "delta_bpb": 4.099999999995774e-05,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa288_muonmom089",
+          "parent": "oa273_split_owners_llmtrain",
+          "delta_bpb": -7.199999999996098e-05,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa293_muonmom0885",
+          "parent": "oa292_finallr0025",
+          "delta_bpb": 0.00145099999999998,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        }
+      ]
+    },
+    {
+      "text": "MUON_MOMENTUM_START within family early lineage (champ 5-19): decrease: n=3, median child-minus-parent BPB +0.000566, 1 lower / 2 higher. These are observational comparisons in an already tuned ClimbMix/Trainium campaign; inferred parent links, correlated settings, budget variation and noise prevent causal attribution. Test relevance to the current baseline and hardware. Evidence: oa28_mstart084_retry vs oa25_bigwd0025, oa401_momstart080_on61 vs oa399_optimizer_fused, oa412_momstart075_on62 vs oa401_momstart080_on61.",
+      "confidence": "low",
+      "status": "observed",
+      "platform": "neuron",
+      "evidence": [
+        {
+          "child": "oa28_mstart084_retry",
+          "parent": "oa25_bigwd0025",
+          "delta_bpb": 0.0005660000000000664,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa401_momstart080_on61",
+          "parent": "oa399_optimizer_fused",
+          "delta_bpb": -0.00023399999999995647,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa412_momstart075_on62",
+          "parent": "oa401_momstart080_on61",
+          "delta_bpb": 0.0013329999999999176,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        }
+      ]
+    },
+    {
+      "text": "UNEMBEDDING_LR within family early lineage (champ 5-19): increase: n=3, median child-minus-parent BPB +0.001008, 1 lower / 2 higher; decrease: n=2, median child-minus-parent BPB +0.002355, 0 lower / 2 higher. These are observational comparisons in an already tuned ClimbMix/Trainium campaign; inferred parent links, correlated settings, budget variation and noise prevent causal attribution. Test relevance to the current baseline and hardware. Evidence: c13_unemb002 vs c12_stream_noshuffle, c14_unemb004 vs c13_unemb002, H06 vs H04, oa186_headlr0025 vs oa181_db32_loss_rowchunk, oa266_unemblr0017 vs oa230_bos_target_mask.",
+      "confidence": "low",
+      "status": "observed",
+      "platform": "neuron",
+      "evidence": [
+        {
+          "child": "c13_unemb002",
+          "parent": "c12_stream_noshuffle",
+          "delta_bpb": -0.004501000000000088,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "c14_unemb004",
+          "parent": "c13_unemb002",
+          "delta_bpb": 0.006009000000000042,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "H06",
+          "parent": "H04",
+          "delta_bpb": 0.0024329999999999075,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa186_headlr0025",
+          "parent": "oa181_db32_loss_rowchunk",
+          "delta_bpb": 0.0010080000000000089,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa266_unemblr0017",
+          "parent": "oa230_bos_target_mask",
+          "delta_bpb": 0.0022780000000000022,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        }
+      ]
+    },
+    {
+      "text": "WARMDOWN_RATIO within family early lineage (champ 5-19): increase: n=7, median child-minus-parent BPB +0.000099, 2 lower / 5 higher; decrease: n=2, median child-minus-parent BPB +0.000436, 0 lower / 2 higher. These are observational comparisons in an already tuned ClimbMix/Trainium campaign; inferred parent links, correlated settings, budget variation and noise prevent causal attribution. Test relevance to the current baseline and hardware. Evidence: c15_warmdown065 vs c14_emb020, c17_warmdown045 vs c15_bigram035, oa21_warmdown065 vs oa18_momentum_end090, oa22_warmdown045 vs oa18_momentum_end090, oa205_warmdown065 vs oa199_bigwd0035, oa289_warmdown060 vs oa288_muonmom089, oa313_warmdown0625 vs oa309_sr_rank_seeds, oa343_warmdown065_on56 vs oa331_flash_fwd_custom, oa377_warmdown065_on58 vs oa373_stack_embed_strided_ce.",
+      "confidence": "low",
+      "status": "observed",
+      "platform": "neuron",
+      "evidence": [
+        {
+          "child": "c15_warmdown065",
+          "parent": "c14_emb020",
+          "delta_bpb": 0.00027399999999999647,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "c17_warmdown045",
+          "parent": "c15_bigram035",
+          "delta_bpb": 0.0003489999999999327,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa21_warmdown065",
+          "parent": "oa18_momentum_end090",
+          "delta_bpb": 0.00017499999999992522,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa22_warmdown045",
+          "parent": "oa18_momentum_end090",
+          "delta_bpb": 0.0005229999999999402,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa205_warmdown065",
+          "parent": "oa199_bigwd0035",
+          "delta_bpb": 2.199999999996649e-05,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa289_warmdown060",
+          "parent": "oa288_muonmom089",
+          "delta_bpb": -0.00020600000000003948,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa313_warmdown0625",
+          "parent": "oa309_sr_rank_seeds",
+          "delta_bpb": -9.500000000006725e-05,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa343_warmdown065_on56",
+          "parent": "oa331_flash_fwd_custom",
+          "delta_bpb": 9.900000000007125e-05,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa377_warmdown065_on58",
+          "parent": "oa373_stack_embed_strided_ce",
+          "delta_bpb": 0.00020599999999992846,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        }
+      ]
+    },
+    {
+      "text": "WEIGHT_DECAY within family early lineage (champ 5-19): increase: n=7, median child-minus-parent BPB -0.000129, 4 lower / 3 higher; decrease: n=3, median child-minus-parent BPB +0.000403, 1 lower / 2 higher. These are observational comparisons in an already tuned ClimbMix/Trainium campaign; inferred parent links, correlated settings, budget variation and noise prevent causal attribution. Test relevance to the current baseline and hardware. Evidence: c12_wd00156 vs c10_stream, c8_wd0125 vs c6_mlp8192, c9_wd003125 vs c7_mlp10240, H07 vs H04, oa194_muonwd005 vs oa190_softcap15, oa195_muonwd0075 vs oa194_muonwd005, oa196_muonwd010 vs oa195_muonwd0075, oa197_muonwd0125 vs oa196_muonwd010, oa224_muonwd0125_on45 vs oa220_pipelined_loop, oa225_muonwd015 vs oa224_muonwd0125_on45.",
+      "confidence": "low",
+      "status": "observed",
+      "platform": "neuron",
+      "evidence": [
+        {
+          "child": "c12_wd00156",
+          "parent": "c10_stream",
+          "delta_bpb": 0.001630999999999938,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "c8_wd0125",
+          "parent": "c6_mlp8192",
+          "delta_bpb": 0.0068430000000001545,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "c9_wd003125",
+          "parent": "c7_mlp10240",
+          "delta_bpb": -0.0003869999999999152,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "H07",
+          "parent": "H04",
+          "delta_bpb": 0.0004029999999999312,
+          "direction": "decrease",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa194_muonwd005",
+          "parent": "oa190_softcap15",
+          "delta_bpb": -0.0011299999999999644,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa195_muonwd0075",
+          "parent": "oa194_muonwd005",
+          "delta_bpb": -0.00012900000000004574,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa196_muonwd010",
+          "parent": "oa195_muonwd0075",
+          "delta_bpb": -0.0008639999999999759,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa197_muonwd0125",
+          "parent": "oa196_muonwd010",
+          "delta_bpb": 7.499999999993623e-05,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa224_muonwd0125_on45",
+          "parent": "oa220_pipelined_loop",
+          "delta_bpb": -0.00024000000000001798,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        },
+        {
+          "child": "oa225_muonwd015",
+          "parent": "oa224_muonwd0125_on45",
+          "delta_bpb": 0.00032199999999993345,
+          "direction": "increase",
+          "parent_method": "closest prior champion"
+        }
+      ]
+    },
+    {
+      "text": "Audit how many training tokens actually contribute to loss. The successful candidate changed the sampler to reduce discarded document tokens and repeated rows. Similar reported token counts need not imply similar useful training data. This candidate comparison does not isolate sampler changes from all other differences. Evidence: [{\"run\": \"c9_wd003125\", \"total_tokens_M\": 476.7, \"training_secs\": 1793.6, \"val_bpb\": 1.019292}, {\"run\": \"c10_nowaste\", \"total_tokens_M\": 476.3, \"training_secs\": 1793.8, \"val_bpb\": 0.988315}]. Curated historical comparison; observational, not a randomized causal test.",
+      "confidence": "low for transfer",
+      "status": "observed",
+      "platform": "neuron",
+      "evidence": [
+        {
+          "run": "c9_wd003125",
+          "val_bpb": 1.019292,
+          "training_secs": 1793.6,
+          "total_tokens_M": 476.7
+        },
+        {
+          "run": "c10_nowaste",
+          "val_bpb": 0.988315,
+          "training_secs": 1793.8,
+          "total_tokens_M": 476.3
+        }
+      ]
+    },
+    {
+      "text": "Data ordering and document mixing can affect quality. A historical streaming-loader variant changed shuffling and improved its measured score. Do not generalize that shuffling should always be disabled: its usefulness depends on dataset layout, packing, boundaries and repeated passes. Evidence: [{\"run\": \"c10_stream\", \"total_tokens_M\": 476.2, \"training_secs\": 1793.8, \"val_bpb\": 0.986152}, {\"run\": \"c12_stream_noshuffle\", \"total_tokens_M\": 476.4, \"training_secs\": 1793.8, \"val_bpb\": 0.982319}]. Curated historical comparison; observational, not a randomized causal test.",
+      "confidence": "low for transfer",
+      "status": "observed",
+      "platform": "neuron",
+      "evidence": [
+        {
+          "run": "c10_stream",
+          "val_bpb": 0.986152,
+          "training_secs": 1793.8,
+          "total_tokens_M": 476.2
+        },
+        {
+          "run": "c12_stream_noshuffle",
+          "val_bpb": 0.982319,
+          "training_secs": 1793.8,
+          "total_tokens_M": 476.4
+        }
+      ]
+    },
+    {
+      "text": "Larger feed-forward layers trade capacity against fewer training tokens under a fixed time budget. A historical widening candidate had worse BPB, while another earlier widening candidate improved. Model size alone is not a transferable winning rule; tune the capacity-throughput balance for the actual hardware. Evidence: [{\"run\": \"c10_stream\", \"total_tokens_M\": 476.2, \"training_secs\": 1793.8, \"val_bpb\": 0.986152}, {\"run\": \"c12_mlp12288\", \"total_tokens_M\": 418.1, \"training_secs\": 1793.6, \"val_bpb\": 0.992612}]. Curated historical comparison; observational, not a randomized causal test.",
+      "confidence": "low for transfer",
+      "status": "observed",
+      "platform": "neuron",
+      "evidence": [
+        {
+          "run": "c10_stream",
+          "val_bpb": 0.986152,
+          "training_secs": 1793.8,
+          "total_tokens_M": 476.2
+        },
+        {
+          "run": "c12_mlp12288",
+          "val_bpb": 0.992612,
+          "training_secs": 1793.6,
+          "total_tokens_M": 418.1
+        }
+      ]
+    },
+    {
+      "text": "Check masking, edge cases and numerical equivalence before accepting a kernel optimization. The historical loss-gradient check matched its reference and produced zero ignored rows; this establishes that check, not training-quality improvement. Evidence: {\"baseline_value\": 0.0, \"kind\": \"numerical_check\", \"metric\": \"maximum_relative_rms_error\", \"run\": \"oa01_loss_bwd_numerical_v2\", \"run_date\": \"2026-09-20T05:15:47Z\", \"units\": \"ratio\", \"value\": 0.0}.",
+      "confidence": "moderate for the isolated observation; low for transfer",
+      "status": "observed",
+      "platform": "neuron",
+      "evidence": {
+        "run": "oa01_loss_bwd_numerical_v2",
+        "run_date": "2026-09-20T05:15:47Z",
+        "kind": "numerical_check",
+        "metric": "maximum_relative_rms_error",
+        "units": "ratio",
+        "value": 0.0,
+        "baseline_value": 0.0
+      }
+    },
+    {
+      "text": "A faster isolated kernel may save too little end-to-end time to justify implementation and compilation cost. The historical loss-gradient candidate was rejected despite a lower kernel latency; no full-training improvement was measured. Evidence: {\"baseline_value\": 3.5515467054210603, \"kind\": \"kernel_timing\", \"metric\": \"median_positive_loss_gradient_latency\", \"run\": \"oa01_loss_bwd_kernel_timing_v2\", \"run_date\": \"2026-09-20T05:15:47Z\", \"units\": \"ms\", \"value\": 2.393716003280133}.",
+      "confidence": "moderate for the isolated observation; low for transfer",
+      "status": "observed",
+      "platform": "neuron",
+      "evidence": {
+        "run": "oa01_loss_bwd_kernel_timing_v2",
+        "run_date": "2026-09-20T05:15:47Z",
+        "kind": "kernel_timing",
+        "metric": "median_positive_loss_gradient_latency",
+        "units": "ms",
+        "value": 2.393716003280133,
+        "baseline_value": 3.5515467054210603
+      }
+    },
+    {
+      "text": "Fusion can increase layout conversion and memory movement. A historical BF16 projection fusion passed numerical checks but was slower in isolated timing. Measure actual shapes; do not assume this transfers to CUDA. Evidence: {\"baseline_value\": 2.8704, \"kind\": \"kernel_timing\", \"metric\": \"mlp_fwd_bwd_latency_ms\", \"run\": \"oa117_mlp_cproj_fusion_probe\", \"run_date\": \"2026-09-22T15:28:08.320649+00:00\", \"units\": \"ms\", \"value\": 3.8254}.",
+      "confidence": "moderate for the isolated observation; low for transfer",
+      "status": "observed",
+      "platform": "neuron",
+      "evidence": {
+        "run": "oa117_mlp_cproj_fusion_probe",
+        "run_date": "2026-09-22T15:28:08.320649+00:00",
+        "kind": "kernel_timing",
+        "metric": "mlp_fwd_bwd_latency_ms",
+        "units": "ms",
+        "value": 3.8254,
+        "baseline_value": 2.8704
+      }
+    },
+    {
+      "text": "Higher optimizer arithmetic precision can trade throughput for possible quality. One Trainium polynomial probe was rejected on speed; it did not measure full-training quality and does not establish that higher precision is universally harmful. Evidence: {\"baseline_value\": 15.2923, \"kind\": \"kernel_timing\", \"metric\": \"muon_tall_polynomial_latency_ms\", \"run\": \"oa120_muon_fp32_probe\", \"run_date\": \"2026-09-22T16:36:19.391520+00:00\", \"units\": \"ms\", \"value\": 35.892}.",
+      "confidence": "moderate for the isolated observation; low for transfer",
+      "status": "observed",
+      "platform": "neuron",
+      "evidence": {
+        "run": "oa120_muon_fp32_probe",
+        "run_date": "2026-09-22T16:36:19.391520+00:00",
+        "kind": "kernel_timing",
+        "metric": "muon_tall_polynomial_latency_ms",
+        "units": "ms",
+        "value": 35.892,
+        "baseline_value": 15.2923
+      }
+    },
+    {
+      "text": "Profile the fraction of step time before optimizing communication. In this historical four-rank workload collectives were a small step-time fraction; this does not establish the bottleneck for another model or hardware. Evidence: {\"baseline_value\": null, \"kind\": \"other\", \"metric\": \"allreduce_277M_bf16_latency\", \"run\": \"oa268_sync_microbench\", \"run_date\": \"2026-09-29T02:43:25.608607+00:00\", \"units\": \"ms\", \"value\": 7.86}.",
+      "confidence": "moderate for the isolated observation; low for transfer",
+      "status": "observed",
+      "platform": "neuron",
+      "evidence": {
+        "run": "oa268_sync_microbench",
+        "run_date": "2026-09-29T02:43:25.608607+00:00",
+        "kind": "other",
+        "metric": "allreduce_277M_bf16_latency",
+        "units": "ms",
+        "value": 7.86,
+        "baseline_value": null
+      }
+    },
+    {
+      "text": "Changing collective algorithms can add overhead rather than save time. Historical reduce-scatter plus all-gather was slower than all-reduce at the tested four-rank shapes. Re-evaluate on the actual hardware and workload. Evidence: {\"baseline_value\": null, \"kind\": \"other\", \"metric\": \"reduce_scatter_277M_bf16_latency\", \"run\": \"oa281_rs_ag_microbench\", \"run_date\": \"2026-09-29T07:37:45.343804+00:00\", \"units\": \"ms\", \"value\": 11.19}.",
+      "confidence": "moderate for the isolated observation; low for transfer",
+      "status": "observed",
+      "platform": "neuron",
+      "evidence": {
+        "run": "oa281_rs_ag_microbench",
+        "run_date": "2026-09-29T07:37:45.343804+00:00",
+        "kind": "other",
+        "metric": "reduce_scatter_277M_bf16_latency",
+        "units": "ms",
+        "value": 11.19,
+        "baseline_value": null
+      }
+    }
+  ]
+}

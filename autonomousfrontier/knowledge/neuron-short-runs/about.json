@@ -1,0 +1,6 @@
+{
+  "platform": "neuron",
+  "hardware": "trn2",
+  "description": "Lessons from 12 agent sessions training the aws-baseline model for 180 s per run on TinyStories, WikiText-103 and Python code on Trainium2.",
+  "table": "table.json: statistics and lessons only (no code, run names or notes)"
+}

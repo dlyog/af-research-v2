@@ -1,0 +1,17 @@
+# Copyright 2026 DLYog Lab Research Services LLC. SPDX-License-Identifier: Apache-2.0
+workspace,run,status,source_sha256,role,profile
+af-memory-dgx-control-v1,r001,done,ced59aa6194f89c97bd29ee8cca252269fc4f0caf60d49b80c2f82ad8c3e9d35,imported original baseline,aws-baseline
+af-memory-dgx-control-v1,r002,done,41139fb52597bd337ad9abf14c622e379eb48133a42ffeeb06d0ae03c22f2329,recorded experiment,aws-baseline
+af-memory-dgx-control-v1,r003,done,7a159440327f2cce0cee62500d558fcc786b616b034f39654758fa883a8128ac,recorded experiment,aws-baseline
+af-memory-dgx-v1,r001,done,ced59aa6194f89c97bd29ee8cca252269fc4f0caf60d49b80c2f82ad8c3e9d35,imported original baseline,aws-baseline
+af-memory-dgx-v1,r002,done,6e45b07fb64236ba64b793e9271fec20bc05e265a27400eca9aee5c419a02f20,recorded experiment,aws-baseline
+af-memory-dgx-v1,r003,done,11fc4d6694651bd8e185f96ed3c29df80eb0cbf0053fe44d850817b94fe3e502,recorded experiment,aws-baseline
+af-memory-dgx-v1,r004,done,81277dea056a9ec0faf9a525108cbbb46f13f38c7629fa73bad34e0144d6765b,recorded experiment,aws-baseline
+af-memory-trn2-control-v1,r001,done,ced59aa6194f89c97bd29ee8cca252269fc4f0caf60d49b80c2f82ad8c3e9d35,imported original baseline,aws-baseline
+af-memory-trn2-control-v1,r002,done,b620dc4a83c01b1243a492e1247ef651f6437a6339a2d5d0d66f9c5762fc5979,recorded experiment,aws-baseline
+af-memory-trn2-control-v1,r003,done,460fab1fdf5c6d248ce408d862ed82aecff2e6a1815cb2613b7548e974fc0b9c,recorded experiment,aws-baseline
+af-memory-trn2-control-v1,r004,done,ca2af88e9022f43dec4a113fb9f13f0ce0c1c4daa75ac4552db55bf89443b731,recorded experiment,aws-baseline
+af-memory-trn2-v1,r001,done,ced59aa6194f89c97bd29ee8cca252269fc4f0caf60d49b80c2f82ad8c3e9d35,imported original baseline,aws-baseline
+af-memory-trn2-v1,r002,done,85247fbfa7d80862507de0985fa4875fd0456b75054ce3a4643cfe15ed9638fb,recorded experiment,aws-baseline
+af-memory-trn2-v1,r003,done,2a1f0a29098fa30217c7f1f2598bf12844bb56354ec50d218f9d37ff9d9ceb57,recorded experiment,aws-baseline
+af-memory-trn2-v1,r004,done,962b697a324280e383206882f00a155eff42afa3806edf54894e38fe89f61ccd,recorded experiment,aws-baseline

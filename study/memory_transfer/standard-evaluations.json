@@ -1,0 +1,276 @@
+{
+  "copyright": "Copyright 2026 DLYog Lab Research Services LLC",
+  "spdx_license_identifier": "Apache-2.0",
+  "evaluation_spec": {
+    "version": 1,
+    "batch_size": 1,
+    "sequence_length": 1024,
+    "evaluation_tokens": 2097152,
+    "timeout_seconds": 1200,
+    "world_size": {
+      "neuron": 4,
+      "cuda": 1
+    },
+    "split": "public_val"
+  },
+  "evaluations": {
+    "af-full-dgx/r001": {
+      "workspace": "af-full-dgx",
+      "run": "r001",
+      "node": "dgx-gb10",
+      "profile": "aws-baseline",
+      "original_reported_bpb": 1.313652,
+      "source_sha": "ced59aa6194f89c9",
+      "expected_hashes": {
+        "train_sha256": "ced59aa6194f89c97bd29ee8cca252269fc4f0caf60d49b80c2f82ad8c3e9d35",
+        "prepare_sha256": "25bb16230b18f4d80bef89965d3607ddf510361df31da101a9e330ca73987269"
+      },
+      "evaluation_spec": {
+        "version": 1,
+        "batch_size": 1,
+        "sequence_length": 1024,
+        "evaluation_tokens": 2097152,
+        "timeout_seconds": 1200,
+        "world_size": {
+          "neuron": 4,
+          "cuda": 1
+        },
+        "split": "public_val"
+      },
+      "checkpoint_sha256": "48a58066ad6177ba41e3da96e6d7097290edca41532cb5f169b9e0ef616b4ff2",
+      "exit_code": 0,
+      "controller_wall_seconds": 40.99882375000743,
+      "finished_utc": "2026-10-05 01:27:01 UTC",
+      "score": {
+        "eval_over_timeout": false,
+        "eval_seconds": 36.90673887915909,
+        "eval_timeout": 1200,
+        "num_bytes": 8418678,
+        "num_tokens": 2097152,
+        "total_nats": 7665662.5,
+        "val_bpb": 1.3136520097191617
+      },
+      "controller_sha256": "31a69095454bf77f43beaf3f020d048205caaedb2caca00346c6748970c7136d",
+      "verification": {
+        "train_sha256": "ced59aa6194f89c97bd29ee8cca252269fc4f0caf60d49b80c2f82ad8c3e9d35",
+        "prepare_sha256": "25bb16230b18f4d80bef89965d3607ddf510361df31da101a9e330ca73987269",
+        "checkpoint_sha256": "48a58066ad6177ba41e3da96e6d7097290edca41532cb5f169b9e0ef616b4ff2"
+      }
+    },
+    "af-memory-dgx-control-v1/r003": {
+      "workspace": "af-memory-dgx-control-v1",
+      "run": "r003",
+      "node": "dgx-gb10",
+      "profile": "aws-baseline",
+      "original_reported_bpb": 1.319247,
+      "source_sha": "7a159440327f2cce",
+      "expected_hashes": {
+        "train_sha256": "7a159440327f2cce0cee62500d558fcc786b616b034f39654758fa883a8128ac",
+        "prepare_sha256": "25bb16230b18f4d80bef89965d3607ddf510361df31da101a9e330ca73987269"
+      },
+      "evaluation_spec": {
+        "version": 1,
+        "batch_size": 1,
+        "sequence_length": 1024,
+        "evaluation_tokens": 2097152,
+        "timeout_seconds": 1200,
+        "world_size": {
+          "neuron": 4,
+          "cuda": 1
+        },
+        "split": "public_val"
+      },
+      "checkpoint_sha256": "2dec3c830eedda0527216a777ceb2d82550551fda188a9ad30e123b2921200f5",
+      "exit_code": 0,
+      "controller_wall_seconds": 40.646387625005445,
+      "finished_utc": "2026-10-05 01:28:23 UTC",
+      "score": {
+        "eval_over_timeout": false,
+        "eval_seconds": 36.75291843526065,
+        "eval_timeout": 1200,
+        "num_bytes": 8418678,
+        "num_tokens": 2097152,
+        "total_nats": 7698304.0,
+        "val_bpb": 1.3192457300369096
+      },
+      "controller_sha256": "31a69095454bf77f43beaf3f020d048205caaedb2caca00346c6748970c7136d",
+      "verification": {
+        "train_sha256": "7a159440327f2cce0cee62500d558fcc786b616b034f39654758fa883a8128ac",
+        "prepare_sha256": "25bb16230b18f4d80bef89965d3607ddf510361df31da101a9e330ca73987269",
+        "checkpoint_sha256": "2dec3c830eedda0527216a777ceb2d82550551fda188a9ad30e123b2921200f5"
+      }
+    },
+    "af-memory-dgx-v1/r004": {
+      "workspace": "af-memory-dgx-v1",
+      "run": "r004",
+      "node": "dgx-gb10",
+      "profile": "aws-baseline",
+      "original_reported_bpb": 1.250435,
+      "source_sha": "81277dea056a9ec0",
+      "expected_hashes": {
+        "train_sha256": "81277dea056a9ec0faf9a525108cbbb46f13f38c7629fa73bad34e0144d6765b",
+        "prepare_sha256": "25bb16230b18f4d80bef89965d3607ddf510361df31da101a9e330ca73987269"
+      },
+      "evaluation_spec": {
+        "version": 1,
+        "batch_size": 1,
+        "sequence_length": 1024,
+        "evaluation_tokens": 2097152,
+        "timeout_seconds": 1200,
+        "world_size": {
+          "neuron": 4,
+          "cuda": 1
+        },
+        "split": "public_val"
+      },
+      "checkpoint_sha256": "afbbfb3fd408d9bb2c296ce9d1fd26950a9f20fbd002c4d68be9ae6b0cded164",
+      "exit_code": 0,
+      "controller_wall_seconds": 40.8370346249867,
+      "finished_utc": "2026-10-05 01:29:17 UTC",
+      "score": {
+        "eval_over_timeout": false,
+        "eval_seconds": 36.94555891677737,
+        "eval_timeout": 1200,
+        "num_bytes": 8418678,
+        "num_tokens": 2097152,
+        "total_nats": 7296760.5,
+        "val_bpb": 1.2504338790371212
+      },
+      "controller_sha256": "31a69095454bf77f43beaf3f020d048205caaedb2caca00346c6748970c7136d",
+      "verification": {
+        "train_sha256": "81277dea056a9ec0faf9a525108cbbb46f13f38c7629fa73bad34e0144d6765b",
+        "prepare_sha256": "25bb16230b18f4d80bef89965d3607ddf510361df31da101a9e330ca73987269",
+        "checkpoint_sha256": "afbbfb3fd408d9bb2c296ce9d1fd26950a9f20fbd002c4d68be9ae6b0cded164"
+      }
+    },
+    "af-full/r001": {
+      "workspace": "af-full",
+      "run": "r001",
+      "node": "aws-trn2",
+      "profile": "aws-baseline",
+      "original_reported_bpb": 1.263187,
+      "source_sha": "ced59aa6194f89c9",
+      "expected_hashes": {
+        "train_sha256": "ced59aa6194f89c97bd29ee8cca252269fc4f0caf60d49b80c2f82ad8c3e9d35",
+        "prepare_sha256": "25bb16230b18f4d80bef89965d3607ddf510361df31da101a9e330ca73987269"
+      },
+      "evaluation_spec": {
+        "version": 1,
+        "batch_size": 1,
+        "sequence_length": 1024,
+        "evaluation_tokens": 2097152,
+        "timeout_seconds": 1200,
+        "world_size": {
+          "neuron": 4,
+          "cuda": 1
+        },
+        "split": "public_val"
+      },
+      "checkpoint_sha256": "12ac3b56b9709116df22d2032c6a2b0a153ca138874c36fdb97372a286bb4e4e",
+      "exit_code": 0,
+      "controller_wall_seconds": 43.24889608300873,
+      "finished_utc": "2026-10-05 01:36:08 UTC",
+      "score": {
+        "eval_over_timeout": false,
+        "eval_seconds": 18.663379835983505,
+        "eval_timeout": 1200,
+        "num_bytes": 8418129,
+        "num_tokens": 2097152,
+        "total_nats": 7370696.5,
+        "val_bpb": 1.2631865451868984
+      },
+      "controller_sha256": "31a69095454bf77f43beaf3f020d048205caaedb2caca00346c6748970c7136d",
+      "verification": {
+        "train_sha256": "ced59aa6194f89c97bd29ee8cca252269fc4f0caf60d49b80c2f82ad8c3e9d35",
+        "prepare_sha256": "25bb16230b18f4d80bef89965d3607ddf510361df31da101a9e330ca73987269",
+        "checkpoint_sha256": "12ac3b56b9709116df22d2032c6a2b0a153ca138874c36fdb97372a286bb4e4e"
+      }
+    },
+    "af-memory-trn2-v1/r004": {
+      "workspace": "af-memory-trn2-v1",
+      "run": "r004",
+      "node": "aws-trn2",
+      "profile": "aws-baseline",
+      "original_reported_bpb": 1.082623,
+      "source_sha": "962b697a324280e3",
+      "expected_hashes": {
+        "train_sha256": "962b697a324280e383206882f00a155eff42afa3806edf54894e38fe89f61ccd",
+        "prepare_sha256": "25bb16230b18f4d80bef89965d3607ddf510361df31da101a9e330ca73987269"
+      },
+      "evaluation_spec": {
+        "version": 1,
+        "batch_size": 1,
+        "sequence_length": 1024,
+        "evaluation_tokens": 2097152,
+        "timeout_seconds": 1200,
+        "world_size": {
+          "neuron": 4,
+          "cuda": 1
+        },
+        "split": "public_val"
+      },
+      "checkpoint_sha256": "5422f0821353f9ef0558a5fdde9acf01bff1e59a4a2552582d848325b3223127",
+      "exit_code": 0,
+      "controller_wall_seconds": 40.55946270900313,
+      "finished_utc": "2026-10-05 01:38:06 UTC",
+      "score": {
+        "eval_over_timeout": false,
+        "eval_seconds": 18.613998460990842,
+        "eval_timeout": 1200,
+        "num_bytes": 8418129,
+        "num_tokens": 2097152,
+        "total_nats": 6317110.0,
+        "val_bpb": 1.0826233798211076
+      },
+      "controller_sha256": "31a69095454bf77f43beaf3f020d048205caaedb2caca00346c6748970c7136d",
+      "verification": {
+        "train_sha256": "962b697a324280e383206882f00a155eff42afa3806edf54894e38fe89f61ccd",
+        "prepare_sha256": "25bb16230b18f4d80bef89965d3607ddf510361df31da101a9e330ca73987269",
+        "checkpoint_sha256": "5422f0821353f9ef0558a5fdde9acf01bff1e59a4a2552582d848325b3223127"
+      }
+    },
+    "af-memory-trn2-control-v1/r004": {
+      "workspace": "af-memory-trn2-control-v1",
+      "run": "r004",
+      "node": "aws-trn2",
+      "profile": "aws-baseline",
+      "original_reported_bpb": 1.190748,
+      "source_sha": "ca2af88e9022f43d",
+      "expected_hashes": {
+        "train_sha256": "ca2af88e9022f43dec4a113fb9f13f0ce0c1c4daa75ac4552db55bf89443b731",
+        "prepare_sha256": "25bb16230b18f4d80bef89965d3607ddf510361df31da101a9e330ca73987269"
+      },
+      "evaluation_spec": {
+        "version": 1,
+        "batch_size": 1,
+        "sequence_length": 1024,
+        "evaluation_tokens": 2097152,
+        "timeout_seconds": 1200,
+        "world_size": {
+          "neuron": 4,
+          "cuda": 1
+        },
+        "split": "public_val"
+      },
+      "checkpoint_sha256": "e63f31c7ce7e7811fc414c5844004930722457457fc42229eb32950666172327",
+      "exit_code": 0,
+      "controller_wall_seconds": 34.03149366599973,
+      "finished_utc": "2026-10-05 01:39:10 UTC",
+      "score": {
+        "eval_over_timeout": false,
+        "eval_seconds": 18.70424737999565,
+        "eval_timeout": 1200,
+        "num_bytes": 8418129,
+        "num_tokens": 2097152,
+        "total_nats": 6948019.0,
+        "val_bpb": 1.190748271415453
+      },
+      "controller_sha256": "31a69095454bf77f43beaf3f020d048205caaedb2caca00346c6748970c7136d",
+      "verification": {
+        "train_sha256": "ca2af88e9022f43dec4a113fb9f13f0ce0c1c4daa75ac4552db55bf89443b731",
+        "prepare_sha256": "25bb16230b18f4d80bef89965d3607ddf510361df31da101a9e330ca73987269",
+        "checkpoint_sha256": "e63f31c7ce7e7811fc414c5844004930722457457fc42229eb32950666172327"
+      }
+    }
+  }
+}

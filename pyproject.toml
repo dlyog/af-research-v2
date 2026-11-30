@@ -1,0 +1,40 @@
+# Copyright 2026 DLYog Lab Research Services LLC
+# SPDX-License-Identifier: Apache-2.0
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autonomousfrontier"
+version = "0.4.0"
+description = "Experiment memory, human feedback and observability for Claude Code and Codex doing ML research"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "third_party/**/*"]
+authors = [{ name = "Tarun Kumar Chawdhury" }]
+maintainers = [{ name = "DLYog Lab Research Services LLC" }]
+requires-python = ">=3.9"
+# The af command itself uses only the standard library; these serve the Control Center (af ui).
+dependencies = ["flask>=3.0", "waitress>=3.0"]
+keywords = ["autonomous research", "research agents", "experiment tracking", "claude code", "codex",
+            "trainium", "neuron", "cuda"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: MacOS",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Homepage = "https://github.com/dlyog/af-research-v2"
+Issues = "https://github.com/dlyog/af-research-v2/issues"
+
+[project.scripts]
+af = "autonomousfrontier.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["autonomousfrontier*"]
+
+[tool.setuptools.package-data]
+autonomousfrontier = ["templates/**/*", "templates/**/.keep", "knowledge/**/*", "ui/static/**/*"]

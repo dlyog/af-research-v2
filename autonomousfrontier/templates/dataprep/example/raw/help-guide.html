@@ -1,0 +1,1579 @@
+<!-- Copyright 2026 DLYog Lab Research Services LLC. SPDX-License-Identifier: Apache-2.0 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutonomousFrontier help</title>
+<style>
+  :root { --bg: #fff; --fg: #000; --chip: #e6e6e6; }
+  html[data-theme="dark"] { --bg: #121212; --fg: #e8e8e8; --line: #444; --soft: #222; --chip: #2c2c2c; color-scheme: dark; }
+  .toolbar { position: fixed; top: 10px; right: 14px; z-index: 10; display: flex; gap: 6px; }
+  .toolbar button { font: 600 0.87rem/1 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; min-width: 34px; height: 30px;
+                    background: var(--bg); color: var(--fg); border: 1px solid var(--fg); border-radius: 4px; cursor: pointer; }
+  .toolbar button:hover { background: var(--fg); color: var(--bg); }
+
+  :root { --line: #c8c8c8; --soft: #f4f4f4; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--bg); color: var(--fg); font: 1rem/1.6 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+         display: flex; }
+  nav { width: 290px; flex: none; height: 100vh; overflow-y: auto; border-right: 1px solid var(--line);
+        padding: 18px 14px 40px; background: var(--bg); }
+  nav .brand { font-weight: 700; font-size: 1.13rem; margin-bottom: 2px; }
+  nav .sub { font-size: 0.833rem; margin-bottom: 16px; }
+  nav details { margin: 4px 0 8px; }
+  nav summary { cursor: pointer; font-weight: 600; padding: 3px 0; list-style: none; }
+  nav summary::before { content: "\25B8"; display: inline-block; width: 16px; }
+  nav details[open] > summary::before { content: "\25BE"; }
+  nav a { display: block; color: var(--fg); text-decoration: none; padding: 3px 8px 3px 16px; border-radius: 3px; font-size: 0.933rem; }
+  nav a:hover { background: var(--soft); }
+  nav a.active { background: var(--fg); color: var(--bg); }
+  nav .soon { font-size: 0.733rem; border: 1px solid var(--fg); border-radius: 3px; padding: 0 4px; margin-left: 4px; }
+  main { flex: 1; height: 100vh; overflow-y: auto; }
+  article { max-width: 1240px; padding: 28px 36px 80px; }
+  section { display: none; }
+  section.shown { display: block; }
+  h1 { font-size: 1.73rem; margin: 0 0 6px; }
+  h2 { font-size: 1.27rem; margin: 26px 0 8px; }
+  h3 { font-size: 1.07rem; margin: 20px 0 6px; }
+  p { margin: 8px 0 12px; }
+  ul, ol { margin: 6px 0 14px; padding-left: 22px; }
+  li { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: 0.967rem; }
+  th, td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: var(--soft); font-weight: 600; }
+  code { font: 0.9rem/1.45 Menlo, Consolas, "Liberation Mono", monospace; }
+  td code, p code, li code { background: var(--soft); padding: 0 3px; border-radius: 2px; white-space: nowrap; }
+  pre { position: relative; border: 1px solid var(--line); background: var(--bg); padding: 12px 14px; overflow-x: auto; margin: 10px 0 16px; }
+  pre.out { background: var(--soft); }
+  .formula { font: 1.05rem/1.7 "Cambria Math", "STIX Two Math", Georgia, serif; border-left: 3px solid var(--fg);
+             padding: 6px 14px; margin: 10px 0 14px; background: var(--soft); }
+  pre.out::before { content: "output"; display: block; font-size: 0.73rem; margin-bottom: 4px; }
+  pre button { position: absolute; top: 6px; right: 6px; font: 0.8rem sans-serif; background: var(--bg); color: var(--fg);
+               border: 1px solid var(--fg); border-radius: 3px; padding: 1px 8px; cursor: pointer; }
+  pre button:hover, pre button.done { background: var(--fg); color: var(--bg); }
+  .box { border: 1px solid var(--fg); padding: 10px 14px; margin: 12px 0 16px; }
+  .diagram { font: 0.867rem/1.4 Menlo, Consolas, monospace; white-space: pre; border: 1px solid var(--line); padding: 12px 14px; overflow-x: auto; }
+  .muted { font-size: 0.9rem; }
+  .pager { margin-top: 36px; display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 12px; }
+  .pager a { color: var(--fg); }
+  /* diagrams */
+  .node { border: 1px solid var(--fg); border-radius: 6px; padding: 8px 10px; background: var(--bg); text-align: center; font-size: 0.933rem; }
+  .node b { display: block; }
+  .node span { display: block; font-size: 0.833rem; }
+  .node.head { background: var(--bg); border-width: 2px; }
+  .node.chip { background: var(--chip); }
+  .node.py { background: var(--bg); }
+  .tree { margin: 14px 0 18px; }
+  .tree .root { max-width: 300px; margin: 0 auto 14px; border-width: 2px; }
+  .cols4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .col { display: flex; flex-direction: column; gap: 8px; }
+  .legend { margin-top: 10px; font-size: 0.867rem; }
+  .sw { display: inline-block; width: 14px; height: 14px; border: 1px solid var(--fg); vertical-align: -2px; }
+  .sw.chip { background: var(--chip); } .sw.py { background: var(--bg); }
+  .stack { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; margin: 14px 0 18px; }
+  .stack .sh { font-weight: 700; text-align: center; padding-bottom: 8px; }
+  .arrow { height: 18px; position: relative; }
+  .arrow::after { content: "\2193"; position: absolute; left: 50%; transform: translateX(-50%); top: -2px; }
+  .flow { display: flex; flex-direction: column; gap: 6px; margin: 14px 0 18px; }
+  .flow .node { display: flex; justify-content: space-between; gap: 12px; text-align: left; }
+  .flow .node b { display: inline; }
+  .flow .node code { background: none; font-size: 0.833rem; }
+  .flow .node .r { display: inline; font-size: 0.867rem; text-align: right; }
+  .loop { border: 1px dashed var(--fg); border-radius: 8px; padding: 26px 10px 10px; position: relative; display: flex; flex-direction: column; gap: 6px; }
+  .looplabel { position: absolute; top: 5px; left: 10px; font-size: 0.833rem; }
+  @media (max-width: 760px) {
+    .cols4 { grid-template-columns: 1fr 1fr; }
+    body { display: block; }
+    nav { width: auto; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+    main { height: auto; }
+    article { padding: 20px 16px 60px; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar" role="toolbar" aria-label="Display">
+  <button type="button" id="font-down" title="Smaller text" aria-label="Smaller text">A&minus;</button>
+  <button type="button" id="font-up" title="Larger text" aria-label="Larger text">A+</button>
+  <button type="button" id="theme" title="Dark mode" aria-label="Toggle dark mode">&#9790;</button>
+</div>
+
+<nav>
+  <div class="brand">AutonomousFrontier</div>
+  <div class="sub">Help and guides</div>
+
+  <details open><summary>Getting started</summary>
+    <a href="#overview">What it is</a>
+    <a href="#nodes">Controller and execution nodes</a>
+    <a href="#install">Install</a>
+    <a href="#first-run">Your first run</a>
+  </details>
+
+  <details open><summary>Concepts</summary>
+    <a href="#database">The experiment database</a>
+    <a href="#runs">Runs, settings and code changes</a>
+    <a href="#data">Your data</a>
+    <a href="#time">Training time and settings</a>
+    <a href="#models">Models and inference</a>
+    <a href="#agents">Working with Claude Code and Codex</a>
+  </details>
+
+  <details open><summary>Training concepts</summary>
+    <a href="#tc-pytorch">PyTorch 101</a>
+    <a href="#tc-nn">Building a network (nn.Module)</a>
+    <a href="#tc-mathfn">Key math in training</a>
+    <a href="#tc-transformer">Transformer 101</a>
+    <a href="#tc-flash">Flash attention</a>
+    <a href="#tc-anatomy">Anatomy of a training script</a>
+    <a href="#tc-stack">From Python to the chip</a>
+    <a href="#tc-step">One training step</a>
+    <a href="#tc-math">Forward pass, loss, backward</a>
+    <a href="#tc-dtypes">Number formats: FP32, BF16, FP8</a>
+    <a href="#tc-optim">Optimizers: AdamW and Muon</a>
+    <a href="#tc-memory">Data movement and memory</a>
+    <a href="#tc-matmul">Fast matrix math</a>
+    <a href="#tc-fusion">Kernel fusion</a>
+    <a href="#tc-data">Data sampling</a>
+    <a href="#tc-profile">Profiling</a>
+    <a href="#tc-kernels">Kernel engineering</a>
+    <a href="#tc-ladder">How a model gets better</a>
+    <a href="#tc-lessons">Lessons from a month on Trainium2</a>
+  </details>
+
+  <details open><summary>Hardware guides</summary>
+    <a href="#cuda">NVIDIA CUDA (DGX Spark)</a>
+    <a href="#neuron">AWS Trainium (Neuron)</a>
+    <a href="#apple">Apple silicon</a>
+    <a href="#rocm">AMD ROCm <span class="soon">coming soon</span></a>
+  </details>
+
+  <details open><summary>Reference</summary>
+    <a href="#commands">Commands</a>
+    <a href="#config">af.json</a>
+    <a href="#trouble">Troubleshooting</a>
+    <a href="#about">License and credits</a>
+  </details>
+</nav>
+
+<main><article>
+
+<!-- ================================================================ getting started -->
+<section id="overview">
+<h1>What AutonomousFrontier is</h1>
+<p>AutonomousFrontier gives a coding agent (Claude Code, Codex, or you) a memory of every
+training experiment it has run. Each run's settings, code changes, log, score and saved model
+are recorded in one SQLite database. Before choosing the next experiment, the agent asks the
+database a question, such as "which learning rates have we tried, and how did each do?", and
+gets a short table back instead of rereading old logs and notes.</p>
+
+<p>It came out of a month of continuous language-model training on AWS Trainium2, where the
+number of experiments grew past what any agent could keep in its context. Querying a database turned
+out to be faster and cheaper than searching files.</p>
+
+<h2>What you get</h2>
+<ul>
+  <li><b>One command, <code>./af.sh</code>,</b> that trains, watches, and manages models on any of your machines over SSH.</li>
+  <li><b>A database</b> (<code>af.db</code>) of every run that anyone can read with plain SQL.</li>
+  <li><b>A baseline that trains a real model</b>: a GPT-style model on ClimbMix web text with an 8,192-entry tokenizer, from the AWS Neuron starter kit, ready to change for your own model and data.</li>
+  <li><b>Instructions for coding agents</b> (<code>AGENTS.md</code>, <code>CLAUDE.md</code>) so Claude Code or Codex can run the research loop.</li>
+</ul>
+
+<h2>Supported hardware</h2>
+<table>
+  <tr><th>Platform</th><th>Node <code>type</code></th><th>Status</th></tr>
+  <tr><td>NVIDIA GPUs, e.g. DGX Spark (GB10)</td><td><code>cuda</code></td><td>Supported</td></tr>
+  <tr><td>AWS Trainium2 (trn2)</td><td><code>neuron</code></td><td>Supported</td></tr>
+  <tr><td>Apple silicon (M-series Macs)</td><td><code>mps</code></td><td>Supported through PyTorch</td></tr>
+  <tr><td>AMD GPUs (ROCm)</td><td>&ndash;</td><td>Coming soon</td></tr>
+</table>
+<h2>The baseline on each machine</h2>
+<p>The same baseline (59.6M parameters, ClimbMix, 8,192-entry tokenizer), run with <code>af</code>:</p>
+<table>
+  <tr><th>Machine</th><th>Training time</th><th>Processes</th><th>Steps</th><th>Tokens</th><th>Compile (not counted)</th><th><code>public_val_bpb</code></th></tr>
+  <tr><td>AWS Trainium2 (trn2.3xlarge)</td><td>5 min</td><td>4</td><td>187</td><td>12.3 M</td><td>104 s</td><td>1.574</td></tr>
+  <tr><td>DGX Spark (GB10)</td><td>5 min</td><td>1</td><td>91</td><td>6.0 M</td><td>20 s</td><td>1.842</td></tr>
+  <tr><td>MacBook Air (M2)</td><td>2 min</td><td>1</td><td>10</td><td>0.7 M</td><td>106 s</td><td>2.430</td></tr>
+</table>
+<p class="muted">Short runs to show the pipeline end to end; a full 30-minute run goes much further. Scores are only
+comparable between runs on the same hardware and time budget.</p>
+</section>
+
+<section id="nodes">
+<h1>Controller and execution nodes</h1>
+<p>AutonomousFrontier separates the machine you work on from the machines that train.</p>
+<div class="diagram">  your laptop (controller)                     execution nodes
+  ------------------------                     ---------------
+  ./af.sh  af.json  af.db   --- SSH --->   DGX Spark    /home/you/autonomous-frontier/
+  train.py prepare.py                      Trainium VM  /home/ubuntu/autonomous-frontier/
+  coding agent                             (any machine with Python, PyTorch and SSH)</div>
+<ul>
+  <li><b>Controller.</b> Holds the database and runs the agent. Needs only Python 3.9 or newer; no ML libraries.</li>
+  <li><b>Execution node.</b> Does the training. Needs bash, SSH access, and an existing Python environment with PyTorch.
+      <code>af</code> never installs anything on it.</li>
+  <li>Each node has an <b>execution path</b>, a folder where <code>af</code> keeps the data, one folder per run, logs and models.</li>
+</ul>
+<p>Runs are started with <code>nohup</code>, so training continues if the laptop sleeps or the agent session ends.
+Execution nodes can be temporary cloud VMs: if a node is offline, <code>af</code> says so in one line and carries on.</p>
+</section>
+
+<section id="install">
+<h1>Install</h1>
+<p>There is nothing to install on the controller. <code>af</code> uses only Python's standard library, so there is
+no <code>requirements.txt</code>. Clone the repository and run <code>./af.sh</code> from its folder.</p>
+<pre><code>git clone https://github.com/&lt;owner&gt;/AutonomousFrontier
+cd AutonomousFrontier/v2/public
+./af.sh --help</code></pre>
+<h2>Set up your machines</h2>
+<p>Copy the template and replace every <code>&lt;...&gt;</code> with your own values. The <code>configs/af.json.example.*</code>
+files show complete examples for each kind of node.</p>
+<pre><code>cp configs/af.json.original af.json</code></pre>
+<p>Passwordless SSH from the controller to each node must already work (for example with <code>ssh-copy-id</code>).
+Then check every node:</p>
+<pre><code>./af.sh check</code></pre>
+<p>The check logs in, activates the environment, confirms PyTorch sees the accelerator you declared, and tests the
+execution path, free disk and data. It ends with <b>ready</b> or <b>NOT ready</b> for each node.</p>
+</section>
+
+<section id="first-run">
+<h1>Your first run</h1>
+<p>The commands follow one pattern: the node first, then the action.</p>
+<pre><code>./af.sh &lt;node&gt; &lt;action&gt; [what]</code></pre>
+<p>A node can be named by any part of its name, its type or its subtype: <code>dgx</code>, <code>gb10</code>,
+<code>trn2</code>, <code>neuron</code>.</p>
+<ol>
+  <li>Prepare the data on the node (once):
+<pre><code>./af.sh dgx prepare</code></pre></li>
+  <li>Train for five minutes:
+<pre><code>./af.sh dgx train 5min -m "first run"</code></pre></li>
+  <li>Watch the log live (stops by itself when training ends):
+<pre><code>./af.sh dgx tail</code></pre></li>
+  <li>Record the result and see where the model was saved:
+<pre><code>./af.sh status</code></pre></li>
+  <li>Try the model:
+<pre><code>./af.sh dgx generate "The history of"</code></pre></li>
+  <li>Copy it to your laptop:
+<pre><code>./af.sh dgx get model best</code></pre></li>
+</ol>
+</section>
+
+<!-- ================================================================ concepts -->
+<section id="database">
+<h1>The experiment database</h1>
+<p>Everything <code>af</code> learns is stored in <code>af.db</code>, an ordinary SQLite file on the controller.
+There is no server and no UI to learn: you can open it with <code>sqlite3</code> or any SQLite browser.</p>
+<table>
+  <tr><th>Table</th><th>Holds</th></tr>
+  <tr><td><code>runs</code></td><td>One row per run: node and hardware, status, score, timing, message, end of the log</td></tr>
+  <tr><td><code>params</code></td><td>Every setting of every run</td></tr>
+  <tr><td><code>metrics</code></td><td>Every number the run printed (<code>num_steps</code>, <code>total_tokens_M</code>, <code>public_val_bpb</code>, ...)</td></tr>
+  <tr><td><code>code_changes</code></td><td>Which functions changed against the parent run, with a diff</td></tr>
+  <tr><td><code>sources</code></td><td>The exact script of every run, stored once per version</td></tr>
+  <tr><td><code>notes</code></td><td>Conclusions attached to runs</td></tr>
+</table>
+<h2>Why a database</h2>
+<p>During a month of Trainium2 training, answering "which MLP widths have we tried, and which was best?"
+by searching source files and logs returned over 100,000 bytes. The same question as a SQL query returned 258 bytes.
+Agents that ask the database spend less time and fewer tokens rebuilding the history, and can spend them on the next
+experiment.</p>
+<h2>Common questions</h2>
+<pre><code>./af.sh q tried LR          # every learning rate tried, with best and mean score</code></pre>
+<pre><code>./af.sh q untried           # settings of the best run, least explored first</code></pre>
+<pre><code>./af.sh q recent            # latest runs and their change against the parent</code></pre>
+<pre><code>./af.sh q block Block.forward   # every run that changed this method, and whether it helped</code></pre>
+<pre><code>./af.sh sql "SELECT node_subtype, MIN(metric) FROM runs WHERE status='done' GROUP BY node_subtype"</code></pre>
+<p>Nothing is ever deleted from the database. Failed runs and runs lost on a replaced VM stay, with the reason.</p>
+</section>
+
+<section id="runs">
+<h1>Runs, settings and code changes</h1>
+<p>A <b>run</b> is one training job. Each run has a <b>parent</b>, by default the best run so far, and the database
+records exactly how the run differs from it, in two separate ways:</p>
+<ul>
+  <li><b>Settings</b> are the UPPER_CASE values at the top of <code>train.py</code>, such as <code>LR = 1e-3</code>.
+      Change one for a single run with <code>--set LR=2e-3</code>; your file is not touched.</li>
+  <li><b>Code changes</b> are edits to functions and classes. <code>af</code> compares the run's script with its
+      parent's and records each changed block (<code>Block.forward</code>, <code>GPT</code>, ...) with a diff.</li>
+</ul>
+<p>Keeping the two apart is what makes hyperparameter questions easy (<code>q tried</code>) and lets an agent ask
+"did changes to attention help?" (<code>q block</code>).</p>
+<h2>Run states</h2>
+<table>
+  <tr><th>State</th><th>Meaning</th></tr>
+  <tr><td><code>running</code></td><td>Training, or waiting for an offline node to come back</td></tr>
+  <tr><td><code>done</code></td><td>Finished and printed its score</td></tr>
+  <tr><td><code>failed</code></td><td>Crashed, or stopped by you; the end of its log is kept</td></tr>
+  <tr><td><code>lost</code></td><td>The node lost it, for example the VM was replaced</td></tr>
+</table>
+</section>
+
+<section id="data">
+<h1>Your data</h1>
+<p><code>task.json</code> says what the model learns from and how it is scored. Data is downloaded on the
+<b>execution node and stays there</b>. It never passes through the controller, and the database never stores training
+text.</p>
+<pre><code>{
+  "data": {
+    "source": "huggingface",
+    "repo": "karpathy/climbmix-400b-shuffle",
+    "file_pattern": "shard_{index:05d}.parquet",
+    "text_column": "text",
+    "train_shards": [0, 1, 2, 3, 4],
+    "val_shard": 6542,
+    "cache_dir": "~/.cache/autonomous-frontier/climbmix"
+  },
+  "tokenizer": { "file": "tokenizers/tokenizer_8192.zip", "vocab_size": 8192 },
+  "evaluation": { "tokens": 2097152 },
+  "metric": "public_val_bpb",
+  "goal": "min"
+}</code></pre>
+<table>
+  <tr><th>Field</th><th>Meaning</th></tr>
+  <tr><td><code>repo</code>, <code>file_pattern</code></td><td>a Hugging Face dataset made of parquet shards, and how its files are named</td></tr>
+  <tr><td><code>text_column</code></td><td>the column that holds the text</td></tr>
+  <tr><td><code>train_shards</code>, <code>val_shard</code></td><td>shards 0&ndash;4 are used for training and the last shard, 6542, for validation, so the model is scored on text it never saw</td></tr>
+  <tr><td><code>cache_dir</code></td><td>where the shards and the unpacked tokenizer are kept on each node; downloaded once</td></tr>
+  <tr><td><code>tokenizer</code></td><td>the tokenizer file and its vocabulary size (see <a href="#tc-transformer" style="color:inherit">Transformer 101</a>)</td></tr>
+  <tr><td><code>evaluation.tokens</code></td><td>how many validation tokens the score is computed on</td></tr>
+  <tr><td><code>metric</code>, <code>goal</code></td><td>the score the run prints and whether lower or higher is better</td></tr>
+</table>
+<p>To train on other text, point <code>repo</code>, <code>file_pattern</code> and <code>text_column</code> at another
+parquet dataset, public or private (set <code>HF_TOKEN</code> in the node's <code>activate</code> command for private
+ones). Support for plain text and JSON Lines files already on the node is planned.</p>
+<pre><code>./af.sh dgx prepare</code></pre>
+</section>
+
+<section id="time">
+<h1>Training time and settings</h1>
+<p><code>TIME_BUDGET</code> is the training time in seconds (1,800 in the baseline). Compilation and warm-up are not
+counted, so a run on a chip that compiles first gets the same training time as one that does not. The baseline also stops
+after <code>NUM_STEPS</code> optimizer steps (1,000) if that comes first; raise it with <code>--set NUM_STEPS=100000</code>
+to train purely by time.</p>
+<table>
+  <tr><th>To</th><th>Do</th></tr>
+  <tr><td>Set it for every run</td><td><code>"settings": {"TIME_BUDGET": 1800}</code> in <code>af.json</code></td></tr>
+  <tr><td>Set it for one run</td><td><code>./af.sh dgx train 30min</code></td></tr>
+  <tr><td>Change any other setting for one run</td><td><code>./af.sh dgx train --set MATRIX_LR=0.03 --set DEPTH=12</code></td></tr>
+  <tr><td>Count compilation in the training time</td><td><code>./af.sh trn2 train 5min --include-compile-time</code></td></tr>
+</table>
+<h2>Compilation time</h2>
+<p>By default (<code>SKIP_COMPILE_TIME = True</code> in <code>train.py</code>) the training clock starts after the first
+steps, when compilation and warm-up are done. <code>./af.sh trn2 train 5min</code> therefore means five minutes of
+actual training, however long Trainium spends compiling. Add <code>--include-compile-time</code> for a plain wall clock.
+Every run records <code>compile_seconds</code>, so you can see how much time compilation took; on Trainium it drops
+sharply on the second run, once the compiled code is cached.</p>
+<p>Times can be written as <code>90s</code>, <code>5min</code>, <code>30m</code>, <code>1h</code> or <code>2hours</code>.
+Each run's real settings are stored, so <code>./af.sh q tried TIME_BUDGET</code> shows how training time affected the score.</p>
+</section>
+
+<section id="models">
+<h1>Models and inference</h1>
+<p>Every run saves its model as <code>runs/&lt;run&gt;/final.pt</code> on its node, next to the exact
+<code>train.py</code> that defines it. <code>./af.sh status</code> prints the location when a run finishes.</p>
+<table>
+  <tr><th>Command</th><th>What it does</th></tr>
+  <tr><td><code>./af.sh dgx models</code></td><td>List saved models on the node, best first, with score and size</td></tr>
+  <tr><td><code>./af.sh dgx model latest</code></td><td>Where a model is. Use <code>best</code>, <code>latest</code> or a run name</td></tr>
+  <tr><td><code>./af.sh dgx generate "text"</code></td><td>Inference with the node's best model</td></tr>
+  <tr><td><code>./af.sh dgx model latest inference "text"</code></td><td>Inference with the latest model</td></tr>
+  <tr><td><code>./af.sh dgx get model best</code></td><td>Copy it to <code>models/&lt;run&gt;/</code> on your laptop</td></tr>
+  <tr><td><code>./af.sh dgx clean models</code></td><td>Delete models except the best 3; asks first</td></tr>
+</table>
+<h2>How inference works</h2>
+<p><code>generate.py</code> runs on the node. It rebuilds the model from that run's own <code>train.py</code>, loads
+<code>final.pt</code> through that run's own <code>load_for_eval</code>, and writes one token at a time with the
+tokenizer from <code>prepare.py</code>. Every step feeds the model a window of the same length, padded on
+the right, and reads the prediction at the last real byte. Because attention only looks backwards, the padding does not
+change the result, and the fixed shape lets Trainium compile once instead of once per length.</p>
+<p class="muted">After a few minutes of training the baseline writes English-shaped text whose meaning drifts. Longer
+training and agent-driven tuning improve it.</p>
+</section>
+
+<section id="agents">
+<h1>Working with Claude Code and Codex</h1>
+<p>The project folder contains <code>AGENTS.md</code> (read by Codex) and <code>CLAUDE.md</code> (read by Claude Code).
+They give the agent one loop:</p>
+<ol>
+  <li><b>Ask the database</b> what has been tried: <code>q best</code>, <code>q untried</code>, <code>q tried LR</code>.</li>
+  <li><b>Write one hypothesis</b>, small enough that the result will mean something.</li>
+  <li><b>Make one change</b>: a setting with <code>--set</code>, or an edit to <code>train.py</code>.</li>
+  <li><b>Run it</b> with a message saying what it tests, as a background command.</li>
+  <li><b>Record what was learned</b> with <code>./af.sh note</code>, then start again.</li>
+</ol>
+<p>Start the agent in the project folder and give it a goal, for example "lower public_val_bpb on the DGX". While a run trains,
+the agent is not called, so waiting costs no tokens. The harness wakes it when the run ends.</p>
+</section>
+
+<!-- ================================================================ training concepts -->
+<section id="tc-pytorch">
+<h1>PyTorch 101</h1>
+<p>PyTorch is the library almost all of today's model training is written in, including our <code>train.py</code>. It
+looks like ordinary Python, but four ideas make it different.</p>
+
+<h2>1. Tensors instead of Python numbers</h2>
+<p>A <b>tensor</b> is an array of numbers of any shape: a vector, a matrix, or a batch of matrices. One tensor operation
+replaces a whole Python loop and runs as optimized native code.</p>
+<pre><code># plain Python: one number at a time, on the CPU
+total = [a * b for a, b in zip(xs, ys)]
+
+# PyTorch: the whole array in one call, on the CPU, a GPU or Trainium
+total = xs * ys</code></pre>
+
+<h2>2. Tensors live on a device</h2>
+<p>A tensor sits in host memory or in accelerator memory. <code>.to(device)</code> moves it, and every operation runs where
+its inputs are. The same code runs on <code>"cuda"</code> (NVIDIA), <code>"neuron"</code> (Trainium), <code>"mps"</code>
+(Apple) or <code>"cpu"</code>.</p>
+<pre><code>device = torch.device("cuda")      # or "neuron", "mps", "cpu"
+x = torch.randn(32, 512).to(device)
+y = x @ x.T                        # runs on the accelerator</code></pre>
+<h3>Asynchronous work, and why you sometimes have to wait</h3>
+<p>When Python reaches <code>y = x @ x</code> on an accelerator, PyTorch does not do the multiplication there and then.
+It puts the work in the device's <b>queue</b> and returns at once, so Python can queue the next operation while the chip
+is still busy. The chip works through the queue in order. This overlap is what keeps an accelerator fully busy: Python
+stays ahead, and the chip never waits for it.</p>
+<p>The catch is timing. A clock read right after a line measures how long it took to <i>queue</i> the work, not to do it.
+<code>synchronize()</code> makes Python wait until everything queued has finished:</p>
+<pre><code>import time, torch
+
+x = torch.randn(8192, 8192, device="cuda")
+for _ in range(3):
+    y = x @ x                     # warm-up: the first calls include setup
+torch.cuda.synchronize()
+
+t0 = time.time()
+y = x @ x                         # queued on the GPU; Python moves on at once
+t1 = time.time()
+torch.cuda.synchronize()          # now wait until the GPU has finished
+t2 = time.time()
+print(f"line returned after {1000 * (t1 - t0):.2f} ms")
+print(f"work finished after {1000 * (t2 - t0):.1f} ms")</code></pre>
+<pre class="out"><code>line returned after 0.01 ms
+work finished after 55.1 ms</code></pre>
+<p class="muted">Measured on a DGX Spark (GB10). The line "finished" in a hundredth of a millisecond; the multiplication
+took 55 ms.</p>
+<table>
+  <tr><th></th><th>NVIDIA</th><th>Trainium</th><th>Apple</th></tr>
+  <tr><td>Wait for the device</td><td><code>torch.cuda.synchronize()</code></td><td><code>torch.neuron.synchronize()</code></td><td><code>torch.mps.synchronize()</code></td></tr>
+</table>
+<h3>Hidden waits</h3>
+<p>Anything that needs a <i>value</i> on the host waits for the queue to finish first: <code>loss.item()</code>,
+<code>print(tensor)</code>, <code>tensor.cpu()</code>, <code>tensor.tolist()</code>, or an <code>if</code> on a tensor.
+Each one stalls Python until the chip catches up, and while Python waits, nothing new is queued. Inside a training loop,
+a <code>loss.item()</code> on every step can noticeably slow training.</p>
+<p>That is why the baseline <code>train.py</code> synchronizes once per optimizer step and prints the loss only every
+10 steps.</p>
+
+<h2>3. Autograd: gradients for free</h2>
+<p>When a tensor has <code>requires_grad=True</code>, PyTorch records every operation applied to it. Calling
+<code>.backward()</code> on a result walks that record backwards and computes the gradient of the result with respect to
+each input. This is the backward pass, and you never write the derivatives yourself.</p>
+<pre><code>import torch
+
+w = torch.tensor(3.0, requires_grad=True)
+x = torch.tensor(2.0)
+y = w * x + 1          # forward: y = 7
+y.backward()           # backward: dy/dw = x
+print(y.item(), w.grad)</code></pre>
+<pre class="out"><code>7.0 tensor(2.)</code></pre>
+<p>The record is built fresh on every run of the code (a <i>dynamic graph</i>), so ordinary Python <code>if</code> and
+<code>for</code> work inside a model. Wrap code that does not need gradients, such as evaluation, in
+<code>with torch.no_grad():</code> to save memory and time.</p>
+
+<h2>4. Eager by default, compiled when you ask</h2>
+<p>By default PyTorch runs each operation as soon as Python reaches it (<b>eager mode</b>): easy to debug, but every small
+operation is a separate call to the chip. <code>torch.compile</code> traces the model, fuses operations and generates
+optimized code for the whole graph.</p>
+<pre><code>model = torch.compile(model)                     # NVIDIA: generates Triton kernels
+model = torch.compile(model, backend="neuron")   # Trainium: the Neuron compiler</code></pre>
+<p>Compilation costs time on the first steps and pays off over a long run. On Trainium even eager mode compiles each
+operation on first use; see <a href="#tc-stack" style="color:inherit">From Python to the chip</a>.</p>
+
+<h2>The packages you use most</h2>
+<table>
+  <tr><th>Package</th><th>For</th><th>Most used</th></tr>
+  <tr><td><code>torch</code></td><td>tensors and math</td><td><code>tensor</code>, <code>zeros</code>, <code>randn</code>, <code>arange</code>, <code>cat</code>, <code>stack</code>, <code>@</code> (matmul), <code>softmax</code>, <code>no_grad</code>, <code>save</code>/<code>load</code></td></tr>
+  <tr><td><code>torch.nn</code></td><td>layers with weights</td><td><code>Module</code>, <code>Linear</code>, <code>Embedding</code>, <code>LayerNorm</code>, <code>ModuleList</code>, <code>Dropout</code></td></tr>
+  <tr><td><code>torch.nn.functional</code> (<code>F</code>)</td><td>operations without weights</td><td><code>relu</code>, <code>gelu</code>, <code>cross_entropy</code>, <code>softmax</code>, <code>scaled_dot_product_attention</code></td></tr>
+  <tr><td><code>torch.optim</code></td><td>optimizers</td><td><code>AdamW</code>, <code>SGD</code>, learning-rate schedulers</td></tr>
+  <tr><td><code>torch.utils.data</code></td><td>loading data in batches</td><td><code>Dataset</code>, <code>DataLoader</code></td></tr>
+  <tr><td><code>torch.distributed</code></td><td>training on several devices</td><td><code>init_process_group</code>, <code>all_reduce</code>, DDP</td></tr>
+</table>
+<h2>Tensor methods you will see everywhere</h2>
+<table>
+  <tr><th>Method</th><th>Does</th></tr>
+  <tr><td><code>x.shape</code></td><td>the size of each dimension, e.g. <code>(32, 512)</code></td></tr>
+  <tr><td><code>x.view(...)</code>, <code>x.reshape(...)</code></td><td>the same numbers in a different shape</td></tr>
+  <tr><td><code>x.transpose(1, 2)</code>, <code>x.T</code></td><td>swap dimensions</td></tr>
+  <tr><td><code>x.contiguous()</code></td><td>lay the numbers out in order in memory (needed after some transposes)</td></tr>
+  <tr><td><code>x.to(device)</code>, <code>x.float()</code>, <code>x.bfloat16()</code></td><td>move it, or change its number type</td></tr>
+  <tr><td><code>x.item()</code></td><td>a one-number tensor as a Python number (waits for the device)</td></tr>
+</table>
+</section>
+
+<section id="tc-nn">
+<h1>Building a network with nn.Module</h1>
+<p>A network in PyTorch is a class that inherits from <code>nn.Module</code>. You create its layers in
+<code>__init__</code> and say how data flows through them in <code>forward</code>. PyTorch then finds every weight
+automatically, so one call hands them all to the optimizer, moves them to a device, or saves them.</p>
+<h2>A complete example</h2>
+<p>The network below learns whether two numbers have the same sign. It has two layers and 82 weights.</p>
+<pre><code>import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+class TinyNet(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.hidden = nn.Linear(2, 16)    # 2 inputs -&gt; 16 hidden units
+        self.out = nn.Linear(16, 2)       # 16 hidden units -&gt; 2 classes
+
+    def forward(self, x):
+        return self.out(F.relu(self.hidden(x)))
+
+torch.manual_seed(0)
+x = torch.randn(512, 2)                       # 512 examples, 2 numbers each
+y = (x[:, 0] * x[:, 1] &gt; 0).long()            # label 1 if the signs match
+
+model = TinyNet()
+opt = torch.optim.AdamW(model.parameters(), lr=1e-2)
+for step in range(300):
+    loss = F.cross_entropy(model(x), y)       # forward pass and loss
+    opt.zero_grad()                           # clear old gradients
+    loss.backward()                           # backward pass
+    opt.step()                                # update the weights
+
+acc = (model(x).argmax(dim=1) == y).float().mean()
+print(f"loss {loss.item():.3f}  accuracy {acc:.2f}")</code></pre>
+<pre class="out"><code>loss 0.044  accuracy 1.00</code></pre>
+<h2>The four lines in every training loop</h2>
+<table>
+  <tr><th>Line</th><th>Does</th></tr>
+  <tr><td><code>loss = F.cross_entropy(model(x), y)</code></td><td>forward pass, then measure how wrong the predictions are</td></tr>
+  <tr><td><code>opt.zero_grad()</code></td><td>gradients add up by default, so clear last step's</td></tr>
+  <tr><td><code>loss.backward()</code></td><td>autograd fills <code>.grad</code> for every weight</td></tr>
+  <tr><td><code>opt.step()</code></td><td>the optimizer moves every weight using its gradient</td></tr>
+</table>
+<p>Our <code>train.py</code> has exactly these four lines. Everything else in it, from the model to the data sampling and
+the learning-rate schedule, makes them faster or better. The same pattern scales from 82 weights to billions.</p>
+<h2>Useful things nn.Module does for you</h2>
+<ul>
+  <li><code>model.parameters()</code>: every weight, for the optimizer.</li>
+  <li><code>model.to(device)</code>: moves every weight at once.</li>
+  <li><code>model.train()</code> / <code>model.eval()</code>: switches layers like dropout between training and evaluation.</li>
+  <li><code>model.state_dict()</code>: all weights by name, which is what <code>torch.save</code> writes into <code>final.pt</code>.</li>
+  <li>Modules nest: our <code>GPT</code> holds a list of <code>Block</code> modules, each holding <code>Linear</code> layers.</li>
+</ul>
+</section>
+
+<section id="tc-mathfn">
+<h1>Key math in training</h1>
+<p>A handful of functions appear in every model and training loop. Each one is short, and knowing what it does explains
+most of what you see in <code>train.py</code> and in the loss curve.</p>
+
+<h2>Softmax: scores into probabilities</h2>
+<p>A model outputs raw scores (<i>logits</i>), one per possible next token. Softmax turns them into probabilities that are
+all positive and add up to 1:</p>
+<div class="formula">softmax(z)<sub>i</sub> = e<sup>z<sub>i</sub></sup> / &Sigma;<sub>j</sub> e<sup>z<sub>j</sub></sup></div>
+<p>Larger scores get exponentially more probability. Softmax is used twice in a transformer: in <b>attention</b>, to turn
+query&ndash;key scores into mixing weights, and at the <b>output</b>, to turn logits into next-token probabilities.</p>
+<pre><code>import torch
+scores = torch.tensor([2.0, 1.0, 0.1])
+print(torch.softmax(scores, dim=0))</code></pre>
+<pre class="out"><code>tensor([0.6590, 0.2420, 0.0990])</code></pre>
+
+<h3>The safety trick: subtract the maximum</h3>
+<p><code>e<sup>1000</sup></code> does not fit in a floating-point number. Because softmax gives the same result if you subtract
+the same number from every score, implementations subtract the largest score first, so the biggest exponent is
+<code>e<sup>0</sup> = 1</code>:</p>
+<pre><code>big = torch.tensor([1000.0, 999.0, 998.0])
+naive = torch.exp(big) / torch.exp(big).sum()
+stable = torch.exp(big - big.max()) / torch.exp(big - big.max()).sum()
+print(naive, stable)</code></pre>
+<pre class="out"><code>tensor([nan, nan, nan]) tensor([0.6650, 0.2450, 0.0900])</code></pre>
+<p><code>torch.softmax</code> does this for you. This running maximum is also the key idea behind
+<a href="#tc-flash" style="color:inherit">flash attention</a>.</p>
+
+<h3>Temperature</h3>
+<p>Dividing the scores by a temperature <i>T</i> before softmax sharpens (<i>T</i> &lt; 1) or flattens (<i>T</i> &gt; 1)
+the distribution. <code>./af.sh dgx generate --temperature 0.8</code> uses this when sampling text.</p>
+<table>
+  <tr><th>Temperature</th><th>Probabilities for scores 2.0, 1.0, 0.1</th></tr>
+  <tr><td>0.5</td><td>0.864, 0.117, 0.019 &mdash; confident, repetitive text</td></tr>
+  <tr><td>1.0</td><td>0.659, 0.242, 0.099</td></tr>
+  <tr><td>2.0</td><td>0.502, 0.304, 0.194 &mdash; varied, less coherent text</td></tr>
+</table>
+
+<h2>Cross-entropy and bits per byte</h2>
+<p>The loss is the negative log of the probability the model gave to the token that actually came next:</p>
+<div class="formula">loss = &minus; log p(correct token)</div>
+<p>If the right byte got probability 0.659, the loss is 0.417; if it got 0.01, the loss is 4.6. Averaged over many
+positions, this is what <code>F.cross_entropy</code> computes (it applies softmax internally, with the safety trick).
+Dividing by <code>log 2</code> turns the natural-log units into <b>bits</b>: 0.417 becomes 0.602 bits.</p>
+<p>The score is <b>bits per byte</b> (<code>public_val_bpb</code>): the total loss over the validation text, in bits,
+divided by its length in bytes. Because it is measured per byte rather than per token, models with different tokenizers
+can be compared. A model that guessed uniformly among 256 byte values would score 8 bits; the baseline gets under 1 after
+a full training run. Lower means the model is less surprised by real text.</p>
+
+<h2>Activation functions</h2>
+<p>Between linear layers sits a non-linear function; without it, stacked linear layers would collapse into one.</p>
+<table>
+  <tr><th>Function</th><th>Formula</th><th>At &minus;2, &minus;1, 0, 1, 2</th></tr>
+  <tr><td>ReLU</td><td>max(0, x)</td><td>0, 0, 0, 1, 2</td></tr>
+  <tr><td>ReLU&sup2; (in the baseline's MLP)</td><td>max(0, x)&sup2;</td><td>0, 0, 0, 1, 4</td></tr>
+  <tr><td>GELU</td><td>x &middot; &Phi;(x), a smooth ReLU</td><td>&minus;0.046, &minus;0.159, 0, 0.841, 1.954</td></tr>
+</table>
+
+<h2>Layer normalization</h2>
+<p>Rescales each position's vector so its numbers have mean 0 and variance 1, then applies a learned scale and shift:</p>
+<div class="formula">LayerNorm(x) = &gamma; &middot; (x &minus; mean(x)) / &radic;(var(x) + &epsilon;) + &beta;</div>
+<p>It keeps values in a stable range as they pass through many layers. <b>RMSNorm</b>, common in newer models, skips the
+mean: x / rms(x) &middot; &gamma;. The baseline uses RMSNorm without a learned scale (<code>norm()</code> in
+<code>train.py</code>), before attention, before the MLP, and on the queries and keys.</p>
+
+<h2>Dot product and the 1/&radic;d scale</h2>
+<p>Attention compares a query and a key with a dot product: multiply matching entries and add them up. The sum of
+<i>d</i> products grows with <i>d</i>, which would push softmax into extreme 0-or-1 weights, so scores are divided by
+&radic;<i>d</i>:</p>
+<div class="formula">score = q &middot; k / &radic;d</div>
+
+<h2>Logit soft-capping</h2>
+<p>Some models squash the output logits into a fixed range before the loss, which keeps training stable:</p>
+<div class="formula">capped = c &middot; tanh(z / c)</div>
+<p>Small logits pass almost unchanged; large ones flatten out near &plusmn;<i>c</i>. The baseline uses it with
+<code>LOGIT_SOFTCAP = 15.0</code>.</p>
+
+<h2>Gradient clipping</h2>
+<p>If the gradient's overall length (norm) exceeds a limit <i>c</i>, it is shrunk to length <i>c</i>, keeping its
+direction. This stops one unusual batch from throwing the weights off:</p>
+<div class="formula">if &#8214;g&#8214; &gt; c: &nbsp; g &larr; g &middot; c / &#8214;g&#8214;</div>
+<p>In <code>train.py</code>: <code>GRAD_CLIP</code> (0.0, off, in the baseline) and <code>clip_grad_norm_</code>.</p>
+
+<h2>The AdamW update</h2>
+<p>For every weight <i>w</i> with gradient <i>g</i>, at step <i>t</i>:</p>
+<div class="formula">m &larr; &beta;<sub>1</sub> m + (1 &minus; &beta;<sub>1</sub>) g &nbsp;&nbsp;&nbsp; (average gradient: momentum)<br>
+v &larr; &beta;<sub>2</sub> v + (1 &minus; &beta;<sub>2</sub>) g&sup2; &nbsp;&nbsp;&nbsp; (average squared gradient: typical size)<br>
+w &larr; w &minus; lr &middot; ( m&#770; / (&radic;v&#770; + &epsilon;) + &lambda; w )</div>
+<p>m&#770; and v&#770; are m and v corrected for starting at zero. &lambda; is the weight decay. In <code>train.py</code>:
+in <code>setup_optimizer</code>, AdamW updates the embeddings (betas 0.8, 0.995), the output layer (0.8, 0.96) and the
+scalars (0.9, 0.95); the weight matrices use Muon with <code>WEIGHT_DECAY = 0.10</code>.</p>
+
+<h2>The learning-rate schedule</h2>
+<p>Every learning rate rises linearly over the first <code>WARMUP_STEPS</code> (20) steps and then stays at its full
+value (<code>lr_multiplier</code> in <code>train.py</code>). Muon's momentum ramps from 0.85 to 0.95 over 300 steps
+(<code>muon_momentum</code>). A common next experiment is a decay at the end, often written as a cosine:</p>
+<div class="formula">lr = LR &middot; ( f + (1 &minus; f) &middot; &frac12; (1 + cos(&pi; &middot; progress)) ), &nbsp;&nbsp; f = MIN_LR_FRAC</div>
+<p>Large steps early make fast progress; small steps at the end settle the weights. Tying the schedule to the share of
+the time budget used, rather than to a step count, keeps it right whatever the step speed.</p>
+</section>
+
+<section id="tc-transformer">
+<h1>Transformer 101</h1>
+<p>The transformer is the architecture behind today's language models, and the model in <code>train.py</code>. It reads a
+sequence of tokens and, at every position, predicts the next one.</p>
+<div class="flow">
+  <div class="node head"><b>Tokens</b><span class="r">text cut into pieces from a fixed vocabulary (bytes: 256; BPE: 8,192 or more)</span></div>
+  <div class="node chip"><b>Embedding + position</b><span class="r"><code>nn.Embedding</code>: each token and position becomes a vector</span></div>
+  <div class="loop">
+    <div class="looplabel">one block, repeated DEPTH times</div>
+    <div class="node chip"><b>Attention</b><span class="r">each position gathers information from earlier ones</span></div>
+    <div class="node chip"><b>MLP</b><span class="r">each position is processed on its own</span></div>
+  </div>
+  <div class="node chip"><b>Output layer</b><span class="r">a score for every possible next token</span></div>
+</div>
+
+<h2>Tokens and vocabulary</h2>
+<p>A model cannot read text directly. A <b>tokenizer</b> cuts the text into pieces called <b>tokens</b> and gives each
+piece a number. The set of all pieces it knows is the <b>vocabulary</b>, and its size decides the model's first and last
+layers.</p>
+<table>
+  <tr><th>Tokenizer</th><th>Vocabulary</th><th>A token is</th></tr>
+  <tr><td>Bytes (our example)</td><td>256</td><td>one byte of UTF-8 text; nothing to train or install</td></tr>
+  <tr><td>BPE, small</td><td>8,192</td><td>a common piece of a word, learned from text</td></tr>
+  <tr><td>BPE, GPT-2</td><td>50,257</td><td>a common word or word piece</td></tr>
+  <tr><td>BPE, large models</td><td>100,000 and more</td><td>whole words, many languages and code</td></tr>
+</table>
+<p><b>BPE</b> (byte-pair encoding) builds its vocabulary by starting from single bytes and repeatedly merging the pair
+of pieces that occurs most often in a sample of text, until it has the size you asked for. An 8,192-entry BPE vocabulary
+splits a sentence like this:</p>
+<pre class="out"><code>"Training a language model on AWS Trainium is efficient."   55 bytes -&gt; 15 tokens
+'T' 'raining' ' a' ' language' ' model' ' on' ' A' 'W' 'S' ' T' 'rain' 'ium' ' is' ' efficient' '.'</code></pre>
+<p>Common words are one token; rare words such as "Trainium" are spelled out in several pieces.</p>
+
+<h2>What vocabulary size changes</h2>
+<p>Measured on 2 MB of ClimbMix validation text:</p>
+<table>
+  <tr><th>Tokenizer</th><th>Tokens for 2 MB of text</th><th>Bytes per token</th><th>Text in a 512-token window</th><th>Embedding + output weights at width 384</th></tr>
+  <tr><td>Bytes, 256</td><td>2,000,000</td><td>1.00</td><td>about 512 bytes</td><td>0.2 M</td></tr>
+  <tr><td>BPE, 8,192</td><td>499,112</td><td>4.01</td><td>about 2,050 bytes</td><td>6.3 M</td></tr>
+  <tr><td>BPE, 50,257</td><td>430,835</td><td>4.64</td><td>about 2,380 bytes</td><td>38.6 M</td></tr>
+</table>
+<ul>
+  <li><b>More text per step.</b> With 4 bytes per token, the same sequence length covers four times as much text, so the
+      model sees longer context and trains on more text per step.</li>
+  <li><b>Bigger first and last layers.</b> The embedding and the output layer each have <i>vocabulary &times; width</i>
+      weights, and the output layer computes a score for every vocabulary entry at every position. With a large
+      vocabulary and a small model, these two layers can dominate the parameter count and the time.</li>
+  <li><b>Fair comparison.</b> Loss per token is not comparable across tokenizers, because tokens hold different amounts
+      of text. <b>Bits per byte</b> divides by the bytes of text instead, so a byte model and a BPE model can be compared
+      directly. That is why the score is <code>public_val_bpb</code>.</li>
+</ul>
+<p>The baseline uses this 8,192-entry BPE tokenizer with ClimbMix, the setup of our month of Trainium2 training. The
+tokenizer file and its vocabulary size are set in <code>task.json</code>; <code>train.py</code> reads the size from
+<code>prepare.py</code>.</p>
+
+<h2>Embeddings</h2>
+<p>An <b>embedding</b> turns each token number into a vector of numbers that the model learns (its width is
+<code>DEPTH &times; ASPECT_RATIO</code> in the baseline). Attention by itself does not know order, so the baseline adds
+position with <b>rotary embeddings</b>: it rotates each query and key by an angle that depends on its position, so the
+score between two tokens depends on how far apart they are.</p>
+
+<h2>Attention: queries, keys and values</h2>
+<p>Attention lets each position look back at earlier positions and decide which ones matter. Every position's vector is
+turned into three vectors by three learned matrices:</p>
+<table>
+  <tr><th>Vector</th><th>Role</th><th>Intuition</th></tr>
+  <tr><td><b>Q</b>uery</td><td>what this position is looking for</td><td>the question</td></tr>
+  <tr><td><b>K</b>ey</td><td>what each position offers</td><td>the label on each folder</td></tr>
+  <tr><td><b>V</b>alue</td><td>the information each position passes on</td><td>the folder's contents</td></tr>
+</table>
+<p>For each position, its query is compared with every key (a dot product). The scores are scaled by
+<code>1/&radic;d</code>, turned into weights that add up to 1 with softmax, and used to mix the values. A <b>causal
+mask</b> blocks positions from looking ahead, since the model must predict the next token without seeing it.</p>
+<pre><code>import math, torch
+import torch.nn.functional as F
+
+torch.manual_seed(0)
+T, d = 4, 8                                   # 4 positions, vectors of 8 numbers
+x = torch.randn(T, d)
+Wq, Wk, Wv = (0.3 * torch.randn(d, d) for _ in range(3))
+
+q, k, v = x @ Wq, x @ Wk, x @ Wv               # queries, keys, values
+scores = q @ k.T / math.sqrt(d)                # how well each query matches each key
+mask = torch.triu(torch.ones(T, T, dtype=torch.bool), diagonal=1)
+scores = scores.masked_fill(mask, float("-inf"))   # no looking ahead
+weights = torch.softmax(scores, dim=-1)         # each row adds up to 1
+out = weights @ v                               # mix the values
+
+print(weights.round(decimals=2))
+ref = F.scaled_dot_product_attention(q[None], k[None], v[None], is_causal=True)[0]
+print("same as F.scaled_dot_product_attention:", torch.allclose(out, ref, atol=1e-6))</code></pre>
+<pre class="out"><code>tensor([[1.0000, 0.0000, 0.0000, 0.0000],
+        [0.4300, 0.5700, 0.0000, 0.0000],
+        [0.3900, 0.5400, 0.0700, 0.0000],
+        [0.1300, 0.1700, 0.5600, 0.1400]])
+same as F.scaled_dot_product_attention: True</code></pre>
+<p>Row 3 shows the fourth position paying most attention to the third. The zeros above the diagonal are the causal mask.
+In practice you call <code>F.scaled_dot_product_attention</code>, which gives the same result with a much faster kernel.</p>
+
+<h2>Multiple heads</h2>
+<p>The vectors are split into heads of <code>HEAD_DIM</code> numbers and attention runs on each head separately. Different
+heads learn to follow different relationships, and their results are joined back together.</p>
+
+<h2>The rest of a block</h2>
+<ul>
+  <li><b>MLP:</b> two linear layers with an activation (ReLU&sup2; in the baseline) between them, applied to each position.
+      Together with attention, this is where most of the computation and most of the weights are.</li>
+  <li><b>Residual connections:</b> each block adds its result to its input (<code>x = x + attention(x)</code>) instead of
+      replacing it. This keeps information and gradients flowing through many layers.</li>
+  <li><b>Layer normalization:</b> keeps the numbers in each vector at a stable scale before attention and the MLP.</li>
+</ul>
+
+<h2>Where this is in train.py</h2>
+<table>
+  <tr><th>Concept</th><th>In the baseline <code>train.py</code></th></tr>
+  <tr><td>token embedding</td><td><code>wte</code> in <code>GPT</code> (vocabulary padded to a multiple of 64)</td></tr>
+  <tr><td>positions</td><td>rotary embeddings: <code>apply_rotary_emb</code>, precomputed <code>cos</code> and <code>sin</code></td></tr>
+  <tr><td>Q, K, V</td><td><code>c_q</code>, <code>c_k</code>, <code>c_v</code> in <code>CausalSelfAttention</code>; queries and keys are normalized</td></tr>
+  <tr><td>attention with the causal mask</td><td><code>F.scaled_dot_product_attention(q, k, v, is_causal=True)</code></td></tr>
+  <tr><td>heads</td><td><code>HEAD_DIM</code>; <code>view(b, t, n_head, head_dim)</code> splits the vectors</td></tr>
+  <tr><td>MLP</td><td><code>c_fc</code>, ReLU&sup2; (<code>relu_squared</code>), <code>c_proj</code> in <code>MLP</code></td></tr>
+  <tr><td>residuals and normalization</td><td><code>x = x + ...</code> and <code>norm()</code> (RMSNorm) in <code>Block</code>, plus learned <code>resid_lambda</code> and <code>x0_lambda</code></td></tr>
+  <tr><td>depth and width</td><td><code>DEPTH</code>; width = <code>DEPTH &times; ASPECT_RATIO</code> rounded to whole heads</td></tr>
+  <tr><td>output scores</td><td><code>lm_head</code>: 8,192 scores per position, soft-capped at <code>LOGIT_SOFTCAP</code></td></tr>
+</table>
+<p>These are the settings an agent changes most often. <code>./af.sh q tried DEPTH</code> shows what has been tried.</p>
+</section>
+
+<section id="tc-flash">
+<h1>Flash attention</h1>
+<p>Flash attention computes exactly the same result as ordinary attention, but much faster and with far less memory. It is
+the clearest example of the rule on the <a href="#tc-memory" style="color:inherit">memory page</a>: avoid moving data
+between main memory and the chip.</p>
+
+<h2>The problem</h2>
+<p>Ordinary attention builds a score for every pair of positions: a <i>T</i> &times; <i>T</i> matrix for each sequence and
+head. It writes that matrix to main memory, reads it back for softmax, writes the probabilities, and reads them again to
+mix the values.</p>
+<table>
+  <tr><th>Batch &times; heads &times; T &times; T</th><th>Float32 score matrix, one layer</th></tr>
+  <tr><td>32 &times; 6 &times; 512 &times; 512 (our example)</td><td>201 MB</td></tr>
+  <tr><td>32 &times; 6 &times; 4,096 &times; 4,096</td><td>12.9 GB</td></tr>
+</table>
+<p>The cost grows with the square of the sequence length, and almost all of it is memory traffic, not arithmetic.</p>
+
+<h2>The idea: tiles and a running softmax</h2>
+<ol>
+  <li>Split the keys and values into blocks small enough to stay in on-chip memory (SBUF on Trainium, shared memory on NVIDIA).</li>
+  <li>For a block of queries, visit the key blocks one at a time and compute just that tile of scores.</li>
+  <li>Keep, per row, a <b>running maximum</b> and a <b>running sum</b> of the exponentials, as in the
+      <a href="#tc-mathfn" style="color:inherit">softmax safety trick</a>. When a new block brings a larger maximum,
+      rescale what was summed so far.</li>
+  <li>At the end, divide by the running sum. The full <i>T</i> &times; <i>T</i> matrix never exists in memory.</li>
+</ol>
+<pre><code>import math, torch
+torch.manual_seed(0)
+T, d, block = 8, 4, 2
+q, k, v = torch.randn(T, d), torch.randn(T, d), torch.randn(T, d)
+
+# ordinary attention: build the whole T x T score matrix
+s = q @ k.T / math.sqrt(d)
+s = s.masked_fill(torch.triu(torch.ones(T, T, dtype=torch.bool), 1), float("-inf"))
+reference = torch.softmax(s, dim=-1) @ v
+
+# flash style: visit the keys one block at a time, never holding the full matrix
+out = torch.zeros(T, d)
+m = torch.full((T, 1), float("-inf"))   # running maximum score of each row
+l = torch.zeros(T, 1)                   # running sum of exp(score - maximum)
+rows = torch.arange(T)[:, None]
+for j in range(0, T, block):
+    sj = q @ k[j:j + block].T / math.sqrt(d)
+    sj = sj.masked_fill(torch.arange(j, j + block)[None, :] &gt; rows, float("-inf"))
+    m_new = torch.maximum(m, sj.max(dim=1, keepdim=True).values)
+    scale = torch.exp(m - m_new)        # rescale what was summed so far
+    p = torch.exp(sj - m_new)
+    l = l * scale + p.sum(dim=1, keepdim=True)
+    out = out * scale + p @ v[j:j + block]
+    m = m_new
+out = out / l
+print("largest difference:", (out - reference).abs().max().item())</code></pre>
+<pre class="out"><code>largest difference: 1.1920928955078125e-07</code></pre>
+<p>The difference is floating-point rounding: the result is exact, not an approximation. A real kernel does the same
+thing with large tiles, in parallel, on chip.</p>
+
+<h2>The backward pass</h2>
+<p>Ordinary attention stores the probability matrix for the backward pass. Flash attention stores only the per-row
+maximum and sum, and recomputes each tile of scores during the backward pass. Recomputing costs some arithmetic, which
+is cheap, and saves memory traffic, which is expensive.</p>
+
+<h2>Using it</h2>
+<table>
+  <tr><th></th><th>NVIDIA (including DGX Spark)</th><th>Trainium</th></tr>
+  <tr><td>How</td><td><code>F.scaled_dot_product_attention</code> picks a flash or memory-efficient kernel automatically</td><td>an NKI flash-attention kernel, called from PyTorch</td></tr>
+  <tr><td>Needs</td><td>bf16 or fp16 inputs, supported shapes</td><td>shapes that fit the kernel's tiles</td></tr>
+</table>
+<p>To make sure PyTorch uses the flash kernel on NVIDIA, request it explicitly. It raises an error if it cannot be used,
+instead of silently falling back to a slower kernel. We checked that it runs on the DGX Spark's GB10 with the example's
+shapes in bf16:</p>
+<pre><code>from torch.nn.attention import sdpa_kernel, SDPBackend
+
+with sdpa_kernel(SDPBackend.FLASH_ATTENTION):
+    y = F.scaled_dot_product_attention(q, k, v, is_causal=True)</code></pre>
+
+<h2>What it did for us on Trainium2</h2>
+<p>Replacing the attention forward pass with a custom NKI flash-attention kernel raised the best run's throughput from
+292,533 to 304,291 tokens per second (+4%) with the same 277M-parameter model. A follow-up that also fused the
+rotary-position step and normalization into the kernel reached 315,844. More tokens in the same time budget lowered the
+validation score each time.</p>
+</section>
+
+<section id="tc-anatomy">
+<h1>Anatomy of a training script</h1>
+<p>Every training script, ours included, has the same four parts. Some of the work runs on the accelerator; the rest is
+Python that tells the accelerator what to do next. Knowing which is which tells you where speed comes from.</p>
+<div class="tree">
+  <div class="node root"><b>train.py</b><span>the file you and the agent edit</span></div>
+  <div class="cols4">
+    <div class="col">
+      <div class="node head"><b>Runtime setup</b><span>device, processes</span></div>
+      <div class="node py"><code>detect_device_type()</code></div>
+      <div class="node py"><code>init_runtime()</code>, <code>synchronize()</code></div>
+      <div class="node py">multi-device start<br><span>(torchrun, DDP)</span></div>
+    </div>
+    <div class="col">
+      <div class="node head"><b>Model</b><span>transformer + loss</span></div>
+      <div class="node chip"><code>GPT.forward</code></div>
+      <div class="node chip">attention, MLP<br><span>(<code>Block.forward</code>)</span></div>
+      <div class="node chip">soft-capped cross-entropy</div>
+    </div>
+    <div class="col">
+      <div class="node head"><b>Optimizer</b><span><code>MuonAdamW</code></span></div>
+      <div class="node py">parameter groups<br><span>(<code>setup_optimizer</code>)</span></div>
+      <div class="node chip"><code>opt.step()</code></div>
+      <div class="node chip">gradient sync<br><span>(<code>sync_gradients</code>)</span></div>
+    </div>
+    <div class="col">
+      <div class="node head"><b>Training loop</b><span><code>main()</code></span></div>
+      <div class="node py">data loading<br><span>(<code>make_dataloader</code>)</span></div>
+      <div class="node py">LR and momentum<br><span>(<code>lr_multiplier</code>, <code>muon_momentum</code>)</span></div>
+      <div class="node py">evaluate + save</div>
+    </div>
+  </div>
+  <div class="legend"><span class="sw chip"></span> runs on the accelerator &nbsp;&nbsp; <span class="sw py"></span> Python on the host CPU</div>
+</div>
+<p>The shaded parts are where almost all the time goes, and where kernels and compilers make the difference. The white
+parts are cheap, but they can still stall the chip: if the host is slow to prepare the next batch, the accelerator waits.</p>
+<table>
+  <tr><th></th><th>Trainium</th><th>NVIDIA CUDA / DGX Spark</th></tr>
+  <tr><td>Device in PyTorch</td><td><code>torch.device("neuron")</code></td><td><code>torch.device("cuda")</code></td></tr>
+  <tr><td>Using every core / GPU</td><td><code>torchrun --nproc_per_node=4</code> (4 logical cores)</td><td><code>torchrun --nproc_per_node=&lt;GPUs&gt;</code> (GB10: one GPU)</td></tr>
+  <tr><td>Waiting for the device</td><td><code>torch.neuron.synchronize()</code></td><td><code>torch.cuda.synchronize()</code></td></tr>
+</table>
+</section>
+
+<section id="tc-stack">
+<h1>From Python to the chip</h1>
+<p>Your Python code never touches the chip directly. Each line passes through the same layers on both platforms; only the
+bottom half differs.</p>
+<div class="stack">
+  <div class="sh">AWS Trainium</div><div class="sh">NVIDIA (DGX Spark / data-center GPUs)</div>
+  <div class="node head"><b>Your Python code</b><span><code>model(x)</code>, <code>loss.backward()</code></span></div>
+  <div class="node head"><b>Your Python code</b><span>identical</span></div>
+  <div class="arrow"></div><div class="arrow"></div>
+  <div class="node chip"><b>PyTorch C++ core</b><span>ATen operations, autograd, dispatch</span></div>
+  <div class="node chip"><b>PyTorch C++ core</b><span>identical</span></div>
+  <div class="arrow"></div><div class="arrow"></div>
+  <div class="node chip"><b>Neuron compiler</b><span>graphs and NKI kernels &rarr; NEFF binary</span></div>
+  <div class="node chip"><b>Kernel libraries and compilers</b><span>cuBLAS, cuDNN; nvcc, Triton (torch.compile)</span></div>
+  <div class="arrow"></div><div class="arrow"></div>
+  <div class="node chip"><b>Neuron runtime + driver</b><span>loads programs, launches them, moves data</span></div>
+  <div class="node chip"><b>CUDA runtime + driver</b><span>launches kernels; NCCL for multi-GPU</span></div>
+  <div class="arrow"></div><div class="arrow"></div>
+  <div class="node chip"><b>Trainium chip</b><span>NeuronCores, SBUF, PSUM, HBM</span></div>
+  <div class="node chip"><b>NVIDIA GPU</b><span>SMs, shared memory, HBM &mdash; or, on GB10, unified memory</span></div>
+</div>
+<h2>The difference that matters</h2>
+<ul>
+  <li><b>NVIDIA</b> ships a large library of ready-made kernels. Most PyTorch operations map to one at once, so training starts
+      immediately. <code>torch.compile</code> is optional and fuses operations into new Triton kernels.</li>
+  <li><b>Trainium</b> compiles: the Neuron compiler turns your operations, for each tensor shape, into a program for the
+      NeuronCores. The first steps are slow, the result is cached, and fixed shapes avoid recompiling.</li>
+  <li><b>DGX Spark</b> pairs an Arm CPU and a Blackwell GPU in one GB10 chip with 128 GB of memory they share. There is no
+      separate GPU memory and no copy across a PCIe bus, so models far larger than a typical desktop GPU's memory fit.</li>
+</ul>
+</section>
+
+<section id="tc-step">
+<h1>One training step</h1>
+<p>The baseline <code>train.py</code> does the following. Steps 6 to 12 repeat until <code>TIME_BUDGET</code> or
+<code>NUM_STEPS</code> runs out.</p>
+<div class="flow">
+  <div class="node head"><b>1. Pick the device, start the processes</b><span class="r"><code>detect_device_type()</code>, <code>init_runtime()</code></span></div>
+  <div class="node head"><b>2. Load the tokenizer</b><span class="r"><code>ensure_tokenizer()</code> in <code>prepare.py</code></span></div>
+  <div class="node head"><b>3. Build the model</b><span class="r"><code>GPT(build_config())</code>, <code>init_weights()</code></span></div>
+  <div class="node head"><b>4. Compile it (optional)</b><span class="r"><code>torch.compile</code> with <code>--compile</code></span></div>
+  <div class="node head"><b>5. Data and optimizer</b><span class="r"><code>make_dataloader()</code>, <code>setup_optimizer()</code></span></div>
+  <div class="loop">
+    <div class="looplabel">training loop: 6 to 12 repeat until the time budget or step count is used</div>
+    <div class="node chip"><b>6. Forward pass and loss</b><span class="r"><code>model(x, y)</code>, once per micro-batch</span></div>
+    <div class="node chip"><b>7. Backward pass</b><span class="r"><code>loss.backward()</code>; gradients add up over micro-batches</span></div>
+    <div class="node py"><b>8. Next micro-batch</b><span class="r"><code>next(train_loader)</code></span></div>
+    <div class="node chip"><b>9. Sync gradients</b><span class="r"><code>sync_gradients()</code>, across devices</span></div>
+    <div class="node py"><b>10. Learning rate and momentum</b><span class="r"><code>lr_multiplier()</code>, <code>muon_momentum()</code></span></div>
+    <div class="node chip"><b>11. Optimizer step</b><span class="r"><code>optimizer.step()</code></span></div>
+    <div class="node py"><b>12. Check loss and time</b><span class="r"><code>synchronize()</code>, <code>TIME_BUDGET</code>, <code>SKIP_COMPILE_TIME</code></span></div>
+  </div>
+  <div class="node head"><b>13. Save</b><span class="r"><code>save_checkpoint()</code> &rarr; <code>final.pt</code> in the run folder</span></div>
+  <div class="node head"><b>14. Evaluate</b><span class="r"><code>evaluate_bpb()</code> in <code>prepare.py</code> &rarr; <code>public_val_bpb</code></span></div>
+</div>
+<p>One optimizer step covers <code>TOTAL_BATCH_SIZE</code> tokens. Each device processes <code>DEVICE_BATCH_SIZE</code>
+sequences at a time, and steps 6 to 8 repeat (<i>gradient accumulation</i>) until the whole batch is done. With several
+devices, step 9 averages their gradients: on NVIDIA this uses NCCL, on Trainium the Neuron collective operations. Training
+more tokens per second mostly means making steps 6, 7 and 11 faster.</p>
+</section>
+
+<section id="tc-math">
+<h1>Forward pass, loss and backward pass</h1>
+<h2>Forward pass</h2>
+<p>The model reads a batch of input bytes and produces, for every position, a score (a <i>logit</i>) for each of the
+256 possible next bytes. Almost all of the arithmetic is matrix multiplication: in attention and in the MLP of every layer.</p>
+<h2>Loss</h2>
+<p>The scores become probabilities with softmax, and the loss is the cross-entropy: the negative log of the probability
+the model gave to the byte that actually came next. A perfect prediction costs 0; a confident wrong one costs a lot.
+Dividing by <code>log(2)</code> turns it into <b>bits per byte</b>, the score <code>public_val_bpb</code> reports on held-out
+text. Lower is better.</p>
+<h2>Backward pass</h2>
+<p><code>loss.backward()</code> applies the chain rule from the loss back through every layer and computes a
+<i>gradient</i> for every weight: the direction that would reduce the loss. It costs roughly twice the forward pass,
+and it needs the forward pass's intermediate results (activations), which is why training uses far more memory than
+inference.</p>
+<h2>Precision</h2>
+<table>
+  <tr><th></th><th>Trainium</th><th>NVIDIA</th></tr>
+  <tr><td>Fast path for matrix math</td><td>bf16 on the Tensor engine</td><td>bf16 (or TF32) on Tensor Cores</td></tr>
+  <tr><td>In the example</td><td colspan="2"><code>torch.autocast(..., dtype=torch.bfloat16)</code>; the loss is computed in float32 for accuracy</td></tr>
+</table>
+</section>
+
+<section id="tc-dtypes">
+<h1>Number formats: FP32, BF16, FP8</h1>
+<p>Every weight, activation and gradient is stored in a number format. Fewer bits means less memory, less data to move,
+and faster math on the chip's matrix units. Too few bits means rounding errors that hurt training. Choosing the format
+for each part of the computation is one of the cheapest large speed-ups available.</p>
+
+<h2>What the bits mean</h2>
+<p>A floating-point number has a <b>sign</b>, an <b>exponent</b> (how large or small it can be: the <i>range</i>) and a
+<b>mantissa</b> (how many digits it keeps: the <i>precision</i>).</p>
+<table>
+  <tr><th>Format</th><th>Bits: sign, exponent, mantissa</th><th>Digits kept</th><th>Range</th><th>Used for</th></tr>
+  <tr><td><b>FP32</b></td><td>1, 8, 23 (32 bits)</td><td>about 7</td><td>up to ~10<sup>38</sup></td><td>master weights, optimizer state, loss, sums</td></tr>
+  <tr><td>TF32</td><td>1, 8, 10 (NVIDIA math mode)</td><td>about 3</td><td>same as FP32</td><td>FP32 matrix multiply on NVIDIA Tensor Cores</td></tr>
+  <tr><td><b>BF16</b></td><td>1, 8, 7 (16 bits)</td><td>about 2&ndash;3</td><td>same as FP32</td><td>matrix math and activations in training</td></tr>
+  <tr><td>FP16</td><td>1, 5, 10 (16 bits)</td><td>about 3</td><td>up to 65,504</td><td>older mixed precision; needs loss scaling</td></tr>
+  <tr><td><b>FP8</b></td><td>1, 4, 3 (E4M3) or 1, 5, 2 (E5M2)</td><td>1 or less</td><td>small</td><td>matrix math on newer chips, with per-tensor scaling</td></tr>
+</table>
+<p><b>BF16</b> is the usual training format today because it keeps FP32's range: very small gradients and very large
+activations do not overflow or vanish, so it needs none of the loss-scaling tricks FP16 needs. It gives up precision
+instead, which the model tolerates in most places, but not all.</p>
+
+<h2>Each chip is fastest in its native formats</h2>
+<p>We measured one 4,096 &times; 4,096 matrix multiply in each format:</p>
+<table>
+  <tr><th>Chip</th><th>FP32</th><th>TF32</th><th>BF16</th><th>BF16 vs FP32</th></tr>
+  <tr><td>DGX Spark (GB10)</td><td>18.3 TFLOP/s</td><td>40.5 TFLOP/s</td><td>85.7 TFLOP/s</td><td><b>4.7&times; faster</b></td></tr>
+  <tr><td>Trainium2, one logical NeuronCore</td><td>37.7 TFLOP/s</td><td>&ndash;</td><td>137.1 TFLOP/s</td><td><b>3.6&times; faster</b></td></tr>
+</table>
+<p class="muted">One operation, measured after warm-up; a whole training step gains less, because not everything in it
+is matrix math. On NVIDIA, <code>torch.backends.cuda.matmul.allow_tf32 = True</code> lets FP32 matrix multiplies use TF32.</p>
+
+<h2>Mixed precision: each part in the right format</h2>
+<table>
+  <tr><th>Keep in BF16</th><th>Keep in FP32</th></tr>
+  <tr><td>inputs to matrix multiplies (attention, MLP)<br>activations passed between layers</td>
+      <td>master copy of the weights the optimizer updates<br>optimizer state (AdamW's averages)<br>the loss and softmax<br>sums over many values (accumulations)</td></tr>
+</table>
+<p>In PyTorch, <code>torch.autocast(device_type, dtype=torch.bfloat16)</code> applies this automatically: matrix multiplies
+run in BF16 and precision-sensitive operations stay in FP32. Our <code>train.py</code> uses it, and computes the loss in FP32
+with <code>logits.float()</code>.</p>
+
+<h2>Why sums must stay in FP32: a real example</h2>
+<p>During our Trainium2 training, the output layer's gradient was accumulated in BF16. A known-answer test added
+&minus;1/<i>N</i> to a value <i>N</i> times; the exact answer is &minus;0.99988:</p>
+<table>
+  <tr><th>Additions</th><th>BF16 result</th><th>FP32 result</th></tr>
+  <tr><td>512</td><td>&minus;0.5</td><td>&minus;0.9998779296875 (exact)</td></tr>
+  <tr><td>32,768</td><td>&minus;0.0078125</td><td>&minus;0.9998779296875 (exact)</td></tr>
+</table>
+<p>With only about 2&ndash;3 digits, once the running total is large, each small addition rounds away to nothing.
+Moving that accumulation to FP32 fixed it for about 0.7% extra time per step.</p>
+
+<h2>FP8 and quantization</h2>
+<ul>
+  <li><b>FP8 training</b> runs matrix multiplies in 8 bits with a scale factor per tensor. On chips with native FP8 units
+      the peak rate is up to twice that of BF16. It needs care: our FP8 MLP experiment on Trainium2 did not improve the score.</li>
+  <li><b>Quantization</b> stores a trained model's weights in fewer bits (8-bit integers, FP8, or 4 bits) to make it
+      smaller and faster to run. It is mostly used for inference, after training, and trades a little accuracy for
+      memory and speed.</li>
+</ul>
+<p>Both rest on the same idea: use the fewest bits each number can tolerate.</p>
+
+<h2>Faster is better only if the extra steps help</h2>
+<p>In one of our runs, storing weights in BF16 let training process 7.7% more tokens in the same 30 minutes, yet the score
+did not improve: the data was already being repeated, and more passes over the same text added little. Speed-ups pay off
+when the extra training is useful.</p>
+</section>
+
+<section id="tc-optim">
+<h1>Optimizers: AdamW and Muon</h1>
+<p>The optimizer turns gradients into weight updates. It runs once per step and touches every parameter.</p>
+<h2>AdamW</h2>
+<p>AdamW keeps two running averages per parameter: the mean of recent gradients (momentum) and the mean of their squares
+(their typical size). Each update moves a weight by its momentum divided by its typical size, so every parameter gets a
+sensible step. <b>Weight decay</b> gently pulls weights toward zero; it is applied to matrices but not to biases or
+norm scales, which is why the example has two parameter groups.</p>
+<p>Those two averages are kept in float32, so the optimizer state is twice the size of the model in full precision.</p>
+<h2>Muon</h2>
+<p>Muon is used for the 2-D weight matrices of the transformer. It orthogonalizes each matrix update with a few
+Newton&ndash;Schulz iterations, which tends to train faster per step. Embeddings, the output layer and scalars stay on
+AdamW. During our month of Trainium2 training, our best models used Muon for the matrices and AdamW for the rest.</p>
+<h2>Why the optimizer step can be slow</h2>
+<p>The update does little arithmetic per parameter but reads and writes the weight, its gradient and its optimizer state.
+It is limited by memory traffic, not compute. Doing all parameters in one fused operation, instead of one small
+operation per tensor, cut our optimizer time by about 14% on Trainium2 with identical results.</p>
+<table>
+  <tr><th></th><th>Trainium</th><th>NVIDIA</th></tr>
+  <tr><td>Fused update</td><td>fused or NKI optimizer kernel</td><td><code>torch.optim.AdamW(fused=True)</code> or <code>foreach=True</code></td></tr>
+</table>
+</section>
+
+<section id="tc-memory">
+<h1>Data movement and memory</h1>
+<p>A chip can multiply numbers far faster than it can fetch them from main memory. For many operations the time goes to
+<b>moving data</b>, not computing. Reducing trips between main memory and on-chip memory is often the biggest speed-up
+available.</p>
+<h2>The memory hierarchy</h2>
+<table>
+  <tr><th>Level</th><th>Trainium2</th><th>NVIDIA GPU</th><th>DGX Spark (GB10)</th></tr>
+  <tr><td>Main memory: large, slow</td><td>HBM, 96 GB per chip</td><td>HBM (data-center GPUs)</td><td>128 GB unified memory shared with the CPU</td></tr>
+  <tr><td>On-chip, shared</td><td>&ndash;</td><td>L2 cache</td><td>L2 cache</td></tr>
+  <tr><td>On-chip working memory</td><td>SBUF, 24 MiB per NeuronCore, managed by software</td><td colspan="2">shared memory / L1 per SM, managed by the kernel</td></tr>
+  <tr><td>Accumulators</td><td>PSUM, holds matrix-multiply results</td><td colspan="2">registers</td></tr>
+  <tr><td>Compute</td><td>Tensor, Vector, Scalar, GpSimd engines</td><td colspan="2">Tensor Cores and CUDA cores</td></tr>
+</table>
+<h2>Compute-bound and memory-bound work</h2>
+<ul>
+  <li><b>Matrix multiplication</b> reuses each number many times once it is on chip: it is <i>compute-bound</i>, and fast.</li>
+  <li><b>Element-wise work</b> (activations, normalization, softmax, the optimizer update) touches each number once:
+      it is <i>memory-bound</i>. Five such operations in a row read and write main memory five times.</li>
+</ul>
+<p><b>Fusion</b> combines a chain of operations so the data is loaded once, processed on chip, and written once. This is
+what compilers do automatically and what custom kernels do by hand.</p>
+<h2>A real example: the output logits</h2>
+<p>A batch of 28 sequences of 1,024 tokens with an 8,192-token vocabulary produces a logits tensor of
+28 &times; 1,024 &times; 8,192 values: 0.94 GB once converted to float32. Producing it in bf16, converting it, applying a
+soft cap and computing the loss as separate steps writes and rereads that tensor several times per step. Computing the loss in chunks, or in
+one fused kernel, avoids most of that traffic.</p>
+<h2>On each platform</h2>
+<ul>
+  <li><b>Trainium:</b> SBUF is managed explicitly, so a kernel decides what stays on chip. Keeping a tile in SBUF across
+      several operations is the main lever.</li>
+  <li><b>NVIDIA:</b> FlashAttention is the classic example: it computes attention without ever writing the full
+      sequence-by-sequence score matrix to memory. <code>F.scaled_dot_product_attention</code> uses it when it can. See <a href="#tc-flash" style="color:inherit">Flash attention</a>.</li>
+  <li><b>DGX Spark:</b> unified memory removes CPU&ndash;GPU copies, but it is shared and slower than HBM, so avoiding
+      unnecessary memory traffic matters even more.</li>
+</ul>
+</section>
+
+<section id="tc-matmul">
+<h1>Fast matrix math</h1>
+<p>Matrix multiplication is most of a transformer's arithmetic, and both platforms have dedicated hardware for it.</p>
+<table>
+  <tr><th></th><th>Trainium</th><th>NVIDIA</th></tr>
+  <tr><td>Hardware</td><td>Tensor engine: a 128&times;128 systolic array</td><td>Tensor Cores in every SM</td></tr>
+  <tr><td>Fast types</td><td>bf16 (and lower precisions where supported)</td><td>bf16, fp16, TF32; fp8 on newer GPUs</td></tr>
+  <tr><td>Shapes</td><td>dimensions in multiples of 128 fill the array</td><td>multiples of 8 or 16 (64 is safest) fill the Tensor Cores</td></tr>
+  <tr><td>Hidden cost</td><td>layout changes (transposes) the compiler inserts around matrix multiplies</td><td>non-contiguous tensors that force a copy</td></tr>
+</table>
+<h2>What to do</h2>
+<ul>
+  <li>Use bf16 for the matrix math (<code>torch.autocast</code>), and keep the loss in float32.</li>
+  <li>Choose model widths and head sizes that are multiples of 128: they suit both platforms.</li>
+  <li>Make each multiply big: one large matrix multiply runs much better than many small ones. Combining the query, key and
+      value projections into one is a common example.</li>
+  <li>Keep tensors contiguous before attention and matrix multiplies. On Trainium, a strided slice passed to attention
+      even failed to compile in our tests; making the tensors contiguous fixed it.</li>
+</ul>
+</section>
+
+<section id="tc-fusion">
+<h1>Kernel fusion</h1>
+<p>A <b>kernel</b> is one program the accelerator runs, such as one matrix multiply or one element-wise operation. In
+eager PyTorch, each operation is its own kernel: it reads its inputs from main memory, computes, and writes its result
+back.</p>
+<p><b>Kernel fusion</b> merges several operations into one kernel. The data is read once, every operation is applied while
+it is on chip, and the result is written once. For memory-bound work this is often the largest speed-up there is.</p>
+<div class="stack">
+  <div class="sh">Not fused: 5 kernels</div><div class="sh">Fused: 1 kernel</div>
+  <div class="node py"><b>read x &rarr; x &times; 1.5 &rarr; write</b></div>
+  <div class="node chip"><b>read x once</b></div>
+  <div class="node py"><b>read &rarr; tanh &rarr; write</b></div>
+  <div class="node chip"><b>tanh(1.5x) &middot; sigmoid(x) + 0.5x on chip</b></div>
+  <div class="node py"><b>read x &rarr; sigmoid &rarr; write</b></div>
+  <div class="node chip"><b>write the result once</b></div>
+  <div class="node py"><b>read, read &rarr; multiply &rarr; write</b></div><div></div>
+  <div class="node py"><b>read, read &rarr; add &rarr; write</b></div><div></div>
+</div>
+<h2>Measured</h2>
+<pre><code>def chain(x):
+    return torch.tanh(x * 1.5) * torch.sigmoid(x) + x * 0.5
+
+fused = torch.compile(chain)      # the compiler fuses the chain into one kernel</code></pre>
+<pre class="out"><code>5 element-wise ops on 64M values: eager 8.20 ms, torch.compile (fused) 1.15 ms, 7.1x faster</code></pre>
+<p class="muted">DGX Spark (GB10), BF16 tensor of 64 million values.</p>
+
+<h2>Three ways to get fused kernels</h2>
+<table>
+  <tr><th>Level</th><th>NVIDIA</th><th>Trainium</th><th>Effort</th></tr>
+  <tr><td>1. Library kernels</td><td>cuBLAS, cuDNN, FlashAttention via <code>F.scaled_dot_product_attention</code></td><td>Neuron's built-in kernels</td><td>none: call the PyTorch function</td></tr>
+  <tr><td>2. Compiler fusion</td><td><code>torch.compile</code> generates Triton kernels</td><td>the Neuron compiler fuses graphs</td><td>one line, but compile time and limits</td></tr>
+  <tr><td>3. Hand-written kernels</td><td>Triton or CUDA C++</td><td>NKI</td><td>high: needs the hardware details</td></tr>
+</table>
+<p>"Kernel engineering", "custom kernels" and "hand-written kernels" all mean level 3: writing the computation yourself, for
+one chip, instead of leaving it to the framework or compiler. NKI is not a set of ready-made kernels; it is the language
+for writing your own on Trainium, as Triton and CUDA are on NVIDIA. See <a href="#tc-kernels" style="color:inherit">Kernel engineering</a>.</p>
+</section>
+
+<section id="tc-data">
+<h1>Data sampling</h1>
+<p>How you feed data decides how much of the chip's work is useful learning.</p>
+<ul>
+  <li><b>Do not waste positions on padding.</b> Padding tokens cost the same compute as real text and teach nothing.
+      Packing documents back to back fills every position. In our Trainium2 training this was the largest single
+      improvement: with the same model, validation went from 1.0193 to 0.9883 bits per byte.</li>
+  <li><b>Hold out validation data</b> the model never trains on, and evaluate on the same slice every time, so scores
+      are comparable between runs. <code>prepare.py</code> does this for every data source.</li>
+  <li><b>Keep sampling reproducible.</b> The example draws batches from a seeded generator, so two runs that differ only
+      in one setting see the same data.</li>
+  <li><b>Keep the chip fed.</b> Batches are cut from a memory-mapped file on the host; if preparing a batch takes longer
+      than a step, the accelerator idles.</li>
+  <li><b>Keep shapes fixed.</b> On Trainium every new batch shape triggers a compilation, so batch size and sequence
+      length stay constant. On NVIDIA variable shapes are allowed, but fixed shapes still help <code>torch.compile</code>.</li>
+</ul>
+</section>
+
+<section id="tc-profile">
+<h1>Profiling: where the time goes</h1>
+<p>Before optimizing, measure. Three levels, from cheap to detailed:</p>
+<h2>1. Throughput</h2>
+<p>Tokens per second and seconds per step tell you whether a change made training faster. The example prints
+<code>steps</code>, <code>tokens_M</code>, <code>train_seconds</code> and <code>compile_seconds</code>, and
+<code>af</code> stores them for every run:</p>
+<pre><code>./af.sh sql "SELECT r.name, r.node_subtype, m.value AS tokens_M FROM runs r JOIN metrics m ON m.run=r.name AND m.key='tokens_M' ORDER BY m.value DESC"</code></pre>
+<h2>2. Timing sections of the step</h2>
+<p>Accelerators run asynchronously: a Python line returns before the work is done. Call <code>synchronize()</code> before
+reading the clock, or the time lands on whichever later line happens to wait.</p>
+<h2>3. A profiler</h2>
+<table>
+  <tr><th></th><th>Trainium</th><th>NVIDIA</th></tr>
+  <tr><td>Timeline of a step</td><td>Neuron profiler (<code>neuron-profile</code>): per-engine activity and data transfers</td><td>Nsight Systems: <code>nsys profile python train.py</code></td></tr>
+  <tr><td>Inside one kernel</td><td>Neuron profiler, instruction level</td><td>Nsight Compute (<code>ncu</code>)</td></tr>
+  <tr><td>From PyTorch</td><td colspan="2"><code>torch.profiler</code> with <code>record_function("...")</code> labels</td></tr>
+  <tr><td>Live utilization</td><td><code>neuron-top</code>, <code>neuron-monitor</code></td><td><code>nvidia-smi</code></td></tr>
+</table>
+<p>Look for the largest block in the timeline: an idle engine waiting for data, a long memory-bound operation, or time
+spent outside the step altogether.</p>
+</section>
+
+<section id="tc-kernels">
+<h1>Kernel engineering: custom kernels</h1>
+<p>A <b>kernel</b> is one program that runs on the accelerator, such as one matrix multiply or one fused normalization.</p>
+<h2>Built in</h2>
+<ul>
+  <li><b>NVIDIA:</b> PyTorch calls vendor kernels (cuBLAS for matrix math, cuDNN, FlashAttention). <code>torch.compile</code>
+      generates fused Triton kernels for chains of element-wise work.</li>
+  <li><b>Trainium:</b> the Neuron compiler generates the program for each operation, and Neuron provides tuned kernels for
+      common ones.</li>
+</ul>
+<h2>Custom</h2>
+<table>
+  <tr><th></th><th>Trainium</th><th>NVIDIA</th></tr>
+  <tr><td>Language</td><td>NKI (Neuron Kernel Interface), in Python</td><td>Triton (Python) or CUDA C++</td></tr>
+  <tr><td>Unit of work</td><td>tiles of up to 128 partitions, loaded into SBUF explicitly</td><td>thread blocks working in shared memory</td></tr>
+  <tr><td>Matrix multiply results</td><td>accumulate in PSUM</td><td>accumulate in registers</td></tr>
+</table>
+<h2>When a custom kernel is worth it</h2>
+<ul>
+  <li>A chain of memory-bound operations the compiler does not fuse, such as the loss over a large vocabulary.</li>
+  <li>Attention, where keeping tiles on chip avoids writing large intermediate matrices.</li>
+  <li>The optimizer update, which touches every parameter.</li>
+</ul>
+<p>In our Trainium2 training, custom kernels for attention, the loss and the optimizer, together with other changes,
+raised throughput from about 266,000 to about 333,000 tokens per second, while the model itself also grew.</p>
+<h2>The basics of kernel engineering</h2>
+<ol>
+  <li><b>Profile first.</b> Find the operation where the time goes; see <a href="#tc-profile" style="color:inherit">Profiling</a>.</li>
+  <li><b>Is it memory-bound or compute-bound?</b> Count the bytes moved and the arithmetic done. Element-wise chains,
+      normalization, softmax and optimizer updates are memory-bound: fusion helps. Large matrix multiplies are
+      compute-bound: the library is usually already near the limit.</li>
+  <li><b>Tile.</b> Split the work into blocks that fit in on-chip memory (SBUF on Trainium, shared memory on NVIDIA),
+      sized to the hardware: 128 partitions on Trainium, warps of 32 threads on NVIDIA.</li>
+  <li><b>Keep data on chip.</b> Load a tile once and apply every operation to it before writing back.</li>
+  <li><b>Use native formats.</b> BF16 or FP8 for the multiply, FP32 for sums.</li>
+  <li><b>Lay out data for the hardware.</b> Avoid transposes and strided access the hardware handles poorly.</li>
+</ol>
+<h2>Before you trust one</h2>
+<ul>
+  <li><b>Know the hardware:</b> the memory hierarchy, tile sizes and engines on the <a href="#tc-memory" style="color:inherit">memory page</a>.</li>
+  <li><b>Check correctness</b> against the plain PyTorch version on the same inputs, forward and backward, before trusting its speed.</li>
+  <li><b>Watch compile cost:</b> heavily unrolled kernels can take very long to compile. One of ours hung the VM during compilation.</li>
+  <li><b>Measure on the real chip.</b> A kernel that is faster in isolation can be slower inside the full step.</li>
+</ul>
+</section>
+
+<section id="tc-ladder">
+<h1>How a model gets better</h1>
+<p>A training script improves in steps that get harder and more specific to the chip. Knowing which step you are on
+tells you what to try next, and when to profile instead of guessing.</p>
+<div class="flow">
+  <div class="node py"><b>1. Tune settings</b><span class="r">learning rate, weight decay, schedule, batch size &mdash; cheap, any chip</span></div>
+  <div class="node py"><b>2. Change the model and data</b><span class="r">width, depth, attention variants, data packing</span></div>
+  <div class="node chip"><b>3. Use the chip's native precision</b><span class="r">BF16 or FP8 where it is safe, FP32 where it matters</span></div>
+  <div class="node chip"><b>4. Improve the optimizer and loop</b><span class="r">better optimizer, fused updates, less communication</span></div>
+  <div class="node chip"><b>5. Write custom kernels</b><span class="r">fusion and tiling by hand, for one chip</span></div>
+</div>
+<h2>What each step looked like for us on Trainium2</h2>
+<table>
+  <tr><th>Step</th><th>Example from our records</th></tr>
+  <tr><td>1. Settings</td><td>Muon weight decay 0.02 scored 1.0422; raising it to 0.05 gave 1.0556, clearly worse</td></tr>
+  <tr><td>2. Model and data</td><td>removing padding: 1.0193 &rarr; 0.9883 with the same model, our largest single gain</td></tr>
+  <tr><td>3. Precision</td><td>moving one gradient sum from BF16 to FP32 fixed a real rounding error; storing weights in BF16 gave 7.7% more tokens</td></tr>
+  <tr><td>4. Optimizer and loop</td><td>fusing the optimizer update cut its time by about 14%; combining gradient communication helped too</td></tr>
+  <tr><td>5. Custom kernels</td><td>an NKI flash-attention kernel raised throughput 4%; an NKI rotary kernel was <i>slower</i> than the compiler's (1.90 ms against 0.49 ms) and was dropped</td></tr>
+</table>
+<h2>Why it gets harder</h2>
+<ul>
+  <li><b>Steps 1 and 2 run out.</b> After many runs, the settings near the best are explored and gains shrink below
+      run-to-run noise. <code>./af.sh q untried</code> shows what is left.</li>
+  <li><b>Steps 3 to 5 depend on the chip.</b> What is fast on a GB10 can be slow on Trainium and the reverse, so the work
+      starts with understanding the hardware: its native formats, its memory hierarchy, its engines.</li>
+  <li><b>Profile before step 5.</b> A custom kernel only helps where the time actually goes; the rotary kernel above shows
+      that a hand-written kernel can lose to the compiler.</li>
+  <li><b>Measure at full length.</b> A short screen can rank changes differently from a full run: one of our short runs
+      looked promising and then lost at the full 30 minutes.</li>
+</ul>
+</section>
+
+<section id="tc-lessons">
+<h1>Lessons from a month on Trainium2</h1>
+<p>We trained language models on AWS Trainium2 continuously for a month and recorded every run. These observations shaped
+AutonomousFrontier.</p>
+<ol>
+  <li><b>Measure at the length you will train.</b> In 5-minute runs a 1,024-wide model looked worse than a 512-wide one
+      (1.2874 against 1.2371 bits per byte). Given 30 minutes, the wider model reached 1.0976. Short runs favor small models.</li>
+  <li><b>Measure on the hardware you will use.</b> One core is not four cores, and a GPU is not Trainium. Compare runs on
+      the same hardware, which is why every run records its node type.</li>
+  <li><b>Fix the data before the model.</b> Removing padding gave the largest single improvement.</li>
+  <li><b>Speed is quality.</b> With a fixed time budget, every extra token per second is more training. Reducing data
+      movement and fusing operations raised the score as surely as changing the model.</li>
+  <li><b>Keep shapes fixed on Trainium.</b> Compilation is per shape; stable shapes compile once.</li>
+  <li><b>Most experiments do not help.</b> Recording all of them, failures included, is what stops an agent from trying
+      the same idea twice.</li>
+</ol>
+</section>
+
+<!-- ================================================================ hardware -->
+<section id="cuda">
+<h1>NVIDIA CUDA (DGX Spark)</h1>
+<p>On NVIDIA GPUs, PyTorch calls pre-built CUDA kernels, so training starts at once with no compilation step.</p>
+<h2>DGX Spark in brief</h2>
+<ul>
+  <li>One NVIDIA GB10 Grace Blackwell chip: an Arm CPU and a Blackwell GPU sharing one pool of unified memory.</li>
+  <li>Because memory is shared, very large models fit, and data moves between CPU and GPU without copies over PCIe.</li>
+  <li>It is a desk-side machine, a good always-on execution node for a small team.</li>
+</ul>
+<h2>Node example</h2>
+<pre><code>"dgx-gb10": {
+  "type": "cuda",
+  "subtype": "gb10",
+  "ssh": "you@dgx-spark",
+  "path": "/home/you/autonomous-frontier",
+  "activate": "source /home/you/autonomous-frontier/.venv/bin/activate",
+  "python": "python"
+}</code></pre>
+<h2>Good to know</h2>
+<ul>
+  <li><code>./af.sh dgx check</code> reports other processes using the GPU. If the machine also serves other workloads,
+      timings are noisier, so compare runs made under similar load.</li>
+  <li>The environment needs a PyTorch build for the GPU's CUDA version, plus <code>pyarrow</code> for parquet data.</li>
+</ul>
+
+</section>
+
+<section id="neuron">
+<h1>AWS Trainium (Neuron)</h1>
+<p>Trainium is AWS's own chip for training neural networks. PyTorch reaches it through the Neuron SDK, which shows up
+as the device <code>neuron</code>.</p>
+<h2>Inside a Trainium2 chip</h2>
+<ul>
+  <li>A <code>trn2.3xlarge</code> instance has one Trainium2 chip with 96 GB of high-bandwidth memory (HBM).</li>
+  <li>The chip has 8 physical NeuronCores (NeuronCore-v3). With <code>NEURON_LOGICAL_NC_CONFIG=2</code>, pairs are
+      combined into 4 larger logical cores; with <code>=1</code> all 8 are used separately.</li>
+  <li>Each core has several engines that work in parallel: a 128&times;128 systolic <b>Tensor engine</b> for matrix
+      multiplication, a 128-lane <b>Vector engine</b>, a <b>Scalar engine</b> for activations, and a
+      <b>GpSimd engine</b> for custom code.</li>
+  <li>Each core has 24 MiB of on-chip scratchpad memory (SBUF) that software manages directly. Custom kernels are
+      written in NKI, the Neuron Kernel Interface.</li>
+</ul>
+<h2>Compilation: why the first steps are slow</h2>
+<p>Unlike CUDA, Neuron compiles code for each operation and tensor shape the first time it sees it. A run is quiet for a
+minute or two before the first log line. The compiled pieces are cached on the VM and reused while shapes stay the same.
+Training time does not start until compilation is done.</p>
+<div class="box"><b>Keep shapes fixed.</b> Every new tensor shape means a new compilation. That is why the example
+uses a fixed batch and sequence length, and why inference pads to a fixed window.</div>
+<h2>Using the whole chip</h2>
+<p>The baseline uses the whole chip: it runs one process per logical core with
+<code>torchrun --nproc_per_node=4</code> and splits each batch across them; set <code>"command"</code> in
+<code>af.json</code> accordingly.</p>
+<h2>Node example</h2>
+<pre><code>"aws-trn2": {
+  "type": "neuron",
+  "subtype": "trn2",
+  "ssh": "ubuntu@ec2-203-0-113-10.compute-1.amazonaws.com",
+  "path": "/home/ubuntu/autonomous-frontier",
+  "activate": "source ~/workspace/native_venv/bin/activate",
+  "python": "python"
+}</code></pre>
+<p>The environment path depends on the AMI you start from; use the PyTorch Neuron environment it provides.
+<code>./af.sh trn2 check</code> confirms the right one is active.</p>
+<h2>Good to know</h2>
+<ul>
+  <li>Cloud VMs come and go. When a VM is replaced, its address changes: update <code>ssh</code> in <code>af.json</code>.
+      Runs on a VM that disappeared are marked <code>lost</code>, never deleted.</li>
+  <li>Messages such as "Overriding a previously registered kernel" and "casting int64 to int32" are normal Neuron start-up output.</li>
+  <li>The example model is small, so on one core it is dominated by per-operation overhead and runs slower than on a GPU.
+      Larger models, all four cores and compiled steps change that picture.</li>
+</ul>
+</section>
+
+<section id="apple">
+<h1>Apple silicon</h1>
+<p>On M-series Macs, PyTorch runs on the GPU through its <code>mps</code> backend (Metal Performance Shaders). The Mac can
+be both controller and execution node: leave <code>ssh</code> out of its node entry. The baseline runs there in float32;
+on a MacBook Air M2 one optimizer step of 65,536 tokens took about 20 seconds, so the Mac suits trying changes on short
+runs before moving to a larger node.</p>
+<h2>In brief</h2>
+<ul>
+  <li>CPU and GPU share unified memory, so models up to the Mac's memory size fit without copies.</li>
+  <li>Good for trying ideas and small models locally before using a larger node.</li>
+  <li>Native <b>MLX</b> (Apple's own array framework) is planned. It needs its own MLX version of <code>train.py</code>; the
+      current scripts use PyTorch.</li>
+</ul>
+<h2>Node example</h2>
+<pre><code>"mac-m2": {
+  "type": "mps",
+  "subtype": "m2",
+  "path": "/Users/you/autonomous-frontier",
+  "activate": "source /Users/you/autonomous-frontier/.venv/bin/activate",
+  "python": "python3"
+}</code></pre>
+</section>
+
+<section id="rocm">
+<h1>AMD ROCm <span class="soon" style="font-size:0.867rem;border:1px solid currentColor;padding:0 5px;border-radius:3px">coming soon</span></h1>
+<p>Support for AMD GPUs through ROCm, AMD's open GPU software stack, is planned.</p>
+<p>PyTorch's ROCm builds reuse the familiar <code>torch.cuda</code> interface (implemented with HIP), so most PyTorch
+training code runs on AMD GPUs without changes. The work remaining on our side:</p>
+<ul>
+  <li>a <code>rocm</code> node type, so runs on AMD hardware are recorded separately from NVIDIA runs;</li>
+  <li>readiness checks that use AMD's tools (<code>rocm-smi</code>) for GPU use and memory;</li>
+  <li>testing the example model and inference end to end on AMD hardware.</li>
+</ul>
+<p>Until then, ROCm is untested and not supported.</p>
+</section>
+
+<!-- ================================================================ reference -->
+<section id="commands">
+<h1>Commands</h1>
+<p>The full list, with a Copy button for each command, is in the
+<a href="cli-reference.html" style="color:inherit">command reference</a>. The most used:</p>
+<table>
+  <tr><th>Command</th><th>What it does</th></tr>
+  <tr><td><code>./af.sh check</code></td><td>Readiness checklist for every node</td></tr>
+  <tr><td><code>./af.sh dgx prepare</code></td><td>Build the data on a node</td></tr>
+  <tr><td><code>./af.sh dgx train 5min</code></td><td>Start a run</td></tr>
+  <tr><td><code>./af.sh dgx tail</code></td><td>Follow the latest log live</td></tr>
+  <tr><td><code>./af.sh status</code></td><td>What is running; records finished runs</td></tr>
+  <tr><td><code>./af.sh dgx models</code></td><td>Saved models on a node</td></tr>
+  <tr><td><code>./af.sh dgx generate "text"</code></td><td>Inference with the best model</td></tr>
+  <tr><td><code>./af.sh dgx get model best</code></td><td>Copy a model to the laptop</td></tr>
+  <tr><td><code>./af.sh q tried LR</code></td><td>Every value of a setting tried, with scores</td></tr>
+</table>
+</section>
+
+<section id="config">
+<h1>af.json</h1>
+<table>
+  <tr><th>Field</th><th>Meaning</th></tr>
+  <tr><td><code>controller.name</code></td><td>A name for your laptop</td></tr>
+  <tr><td><code>controller.database</code></td><td>Database file (default <code>af.db</code>)</td></tr>
+  <tr><td><code>default_node</code></td><td>Node used when a command names none</td></tr>
+  <tr><td><code>execution_nodes.&lt;name&gt;.type</code></td><td><code>cuda</code>, <code>neuron</code> or <code>mps</code></td></tr>
+  <tr><td><code>.subtype</code></td><td>The exact hardware: <code>gb10</code>, <code>h100</code>, <code>trn2</code>, <code>m2</code></td></tr>
+  <tr><td><code>.ssh</code></td><td><code>user@host</code> or an alias from <code>~/.ssh/config</code>; leave out for the controller itself</td></tr>
+  <tr><td><code>.path</code></td><td>Execution path on the node</td></tr>
+  <tr><td><code>.activate</code></td><td>Command that activates the node's Python environment</td></tr>
+  <tr><td><code>.python</code></td><td>Interpreter to call after activation</td></tr>
+  <tr><td><code>data</code></td><td>Where the training text comes from (see <a href="#data" style="color:inherit">Your data</a>)</td></tr>
+  <tr><td><code>settings</code></td><td>Defaults for every run, e.g. <code>{"TIME_BUDGET": 120}</code></td></tr>
+  <tr><td><code>command</code></td><td>How a run starts on that node, e.g. <code>torchrun --standalone --nproc_per_node=4 {script}</code></td></tr>
+  <tr><td><code>script</code>, <code>files</code>, <code>command</code></td><td>Training script, helper files copied with it, how a run starts</td></tr>
+</table>
+<p><code>af.json</code> describes your machines and is not committed to Git; the repository ships
+<code>configs/af.json.original</code> and examples. Data, tokenizer and metric are in <code>task.json</code>; see
+<a href="#data" style="color:inherit">Your data</a>.</p>
+</section>
+
+<section id="trouble">
+<h1>Troubleshooting</h1>
+<table>
+  <tr><th>You see</th><th>What to do</th></tr>
+  <tr><td>execution node '...' is not defined in af.json</td><td>Add it under <code>execution_nodes</code>; copy from the matching <code>af.json.example.*</code></td></tr>
+  <tr><td>fill in ssh, path, activate for node '...'</td><td>Replace the <code>&lt;...&gt;</code> placeholders in <code>af.json</code></td></tr>
+  <tr><td>af.json is not valid JSON (line N, column M)</td><td>Fix the syntax at that position, often a missing comma or quote</td></tr>
+  <tr><td><code>FAIL ssh</code> in <code>check</code></td><td>Make sure <code>ssh user@host</code> works from the controller without a password</td></tr>
+  <tr><td><code>FAIL environment</code> or <code>FAIL accelerator</code></td><td>The <code>activate</code> command is wrong, or that environment's PyTorch does not see the accelerator</td></tr>
+  <tr><td><code>warn data not prepared</code></td><td>Run <code>./af.sh &lt;node&gt; prepare</code></td></tr>
+  <tr><td>waiting: node is offline</td><td>The VM is stopped or its address changed; update <code>ssh</code> when it is back</td></tr>
+  <tr><td>A long pause before the first log line on Trainium</td><td>Normal: Neuron is compiling. It is faster on the next run</td></tr>
+</table>
+</section>
+
+<section id="about">
+<h1>License and credits</h1>
+<p>AutonomousFrontier is created by Tarun Kumar Chawdhury and published by
+<b>DLYog Lab Research Services LLC</b> under the <b>Apache License 2.0</b>. See <code>LICENSE</code> and
+<code>NOTICE</code> in the repository.</p>
+<p>The approach grew out of a month of language-model training on AWS Trainium2 at DLYog Lab. AWS Trainium,
+Neuron, NVIDIA, DGX, CUDA, Apple, AMD and ROCm are trademarks of their respective owners.</p>
+<p class="muted">Copyright 2026 DLYog Lab Research Services LLC.</p>
+</section>
+
+<div class="pager"><a id="prev" href="#">&larr; Previous</a><a id="next" href="#">Next &rarr;</a></div>
+</article></main>
+
+<script>
+  var sections = Array.prototype.slice.call(document.querySelectorAll("section"));
+  var links = Array.prototype.slice.call(document.querySelectorAll("nav a"));
+
+  function show() {
+    var id = (location.hash || "#overview").slice(1);
+    var target = document.getElementById(id) || sections[0];
+    sections.forEach(function (s) { s.classList.toggle("shown", s === target); });
+    links.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + target.id); });
+    var i = sections.indexOf(target);
+    var prev = document.getElementById("prev"), next = document.getElementById("next");
+    prev.style.visibility = i > 0 ? "visible" : "hidden";
+    next.style.visibility = i < sections.length - 1 ? "visible" : "hidden";
+    if (i > 0) { prev.href = "#" + sections[i - 1].id; prev.textContent = "← " + sections[i - 1].querySelector("h1").textContent.replace("coming soon", "").trim(); }
+    if (i < sections.length - 1) { next.href = "#" + sections[i + 1].id; next.textContent = sections[i + 1].querySelector("h1").textContent.replace("coming soon", "").trim() + " →"; }
+    document.querySelector("main").scrollTop = 0;
+  }
+  window.addEventListener("hashchange", show);
+  show();
+
+  // Copy buttons on code blocks.
+  document.querySelectorAll("pre:not(.out)").forEach(function (pre) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = "Copy";
+    btn.addEventListener("click", function () {
+      var text = pre.querySelector("code").textContent;
+      function done() {
+        btn.textContent = "Copied"; btn.classList.add("done");
+        setTimeout(function () { btn.textContent = "Copy"; btn.classList.remove("done"); }, 1200);
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
+      } else { fallback(text); done(); }
+    });
+    pre.appendChild(btn);
+  });
+  function fallback(text) {
+    var area = document.createElement("textarea");
+    area.value = text; area.style.position = "fixed"; area.style.opacity = "0";
+    document.body.appendChild(area); area.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(area);
+  }
+</script>
+
+<script>
+  // Text size and theme, remembered in this browser.
+  (function () {
+    var root = document.documentElement, KEY = "af-help-display";
+    var prefs = { size: 15, theme: "light" };
+    try { Object.assign(prefs, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+    function apply() {
+      root.style.fontSize = prefs.size + "px";
+      root.setAttribute("data-theme", prefs.theme);
+      document.getElementById("theme").innerHTML = prefs.theme === "dark" ? "&#9728;" : "&#9790;";
+      document.getElementById("theme").title = prefs.theme === "dark" ? "Light mode" : "Dark mode";
+      try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch (e) {}
+    }
+    document.getElementById("font-down").onclick = function () { prefs.size = Math.max(12, prefs.size - 1); apply(); };
+    document.getElementById("font-up").onclick = function () { prefs.size = Math.min(22, prefs.size + 1); apply(); };
+    document.getElementById("theme").onclick = function () { prefs.theme = prefs.theme === "dark" ? "light" : "dark"; apply(); };
+    apply();
+  })();
+</script>
+</body>
+</html>

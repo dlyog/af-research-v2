@@ -1,0 +1,271 @@
+{
+ "format": "autonomousfrontier-table-of-knowledge/1",
+ "title": "Table of Knowledge: the neuron-trn2 recipe on one NVIDIA GB10",
+ "context": "AWS's aws-baseline task (GPT on ClimbMix web text, 8,192-entry BPE, validation bits per byte) trained for 30 minutes on one NVIDIA GB10 (DGX, one process), starting from the neuron-trn2 recipe learned on Trainium2.",
+ "source": {
+  "runs": 3,
+  "platform": "cuda",
+  "profile": "aws-baseline",
+  "hardware": [
+   "gb10"
+  ],
+  "metric": "public_val_bpb",
+  "goal": "min",
+  "period": [
+   null,
+   null
+  ]
+ },
+ "method": {
+  "evidence": "one 30-minute run per test, each by a fresh agent session in a new workspace"
+ },
+ "settings": [],
+ "code": [],
+ "recipe": {
+  "summary": "Start from the cuda-gb10 reference implementation: it is the neuron-trn2 reference with the changes below. The GB10 trains about 5.5 times fewer tokens than Trainium2 in 30 minutes, so it favours more, smaller steps.",
+  "components": [
+   {
+    "name": "Start from the neuron-trn2 recipe",
+    "what": "Data loader, model, embeddings, blocks, gate and sink, initialization, optimizer, schedule and numerics as in neuron-trn2 (af knowledge code-of NAME); its Trainium kernels are skipped automatically on CUDA.",
+    "confidence": "high"
+   },
+   {
+    "name": "CUDA attention",
+    "what": "Exact fused attention (F.scaled_dot_product_attention) with the learned sink as an extra key 0 with zero value, its logit carried in a padded head dimension, and a dummy query; 22% faster than the explicit softmax fallback, same maths.",
+    "platform": "cuda",
+    "effect": null,
+    "confidence": "high",
+    "code": "--- before\n+++ after\n@@ -27,4 +27,19 @@\n         k = k.transpose(1, 2)\n         v = v.transpose(1, 2)\n+        if x.device.type == \"cuda\":\n+            # GB10: fused SDPA instead of a materialized T x T softmax (memory-bound at 273 GB/s).\n+            # Same maths: the sink is key 0 with a zero value, its logit carried by an extra\n+            # head dimension (q: 1, k: sink/scale); a dummy query 0 keeps the causal mask aligned.\n+            d, pad = self.head_dim, 8\n+            scale = 1.0 / math.sqrt(d)\n+            ones = torch.ones(b, self.n_head, t, 1, dtype=q.dtype, device=q.device)\n+            qp = F.pad(torch.cat([q, ones], dim=-1), (0, pad - 1, 1, 0))\n+            kp = F.pad(k, (0, pad))\n+            sink_key = F.pad((self.sink / scale).to(k.dtype).view(1, -1, 1, 1), (d, pad - 1))\n+            kp = torch.cat([sink_key.expand(b, -1, -1, -1), kp], dim=2)\n+            vp = F.pad(v, (0, pad, 1, 0))\n+            y = F.scaled_dot_product_attention(qp, kp, vp, is_causal=True, scale=scale)[:, :, 1:, :d]\n+            y = y.transpose(1, 2).contiguous().view(b, t, c)\n+            return self.c_proj(self._gate(x, y)), v0\n         # explicit causal softmax with the zero-value sink column (same maths as the flash kernels)\n         att = torch.matmul(q, k.transpose(-1, -2)) * (1.0 / math.sqrt(self.head_dim))"
+   },
+   {
+    "name": "Batch for this GPU",
+    "what": "TOTAL, EARLY and FULL_TOTAL_BATCH_SIZE 65,536 (2-step accumulation of 32 sequences): more optimizer steps in 30 minutes. 131,072 is untested here.",
+    "confidence": "medium"
+   },
+   {
+    "name": "End-of-run reserve",
+    "what": "CHECKPOINT_RESERVE_SECONDS 10: with 3 the run overshot the 1,800 s budget by 5 s, mostly the checkpoint save.",
+    "confidence": "high"
+   }
+  ],
+  "settings": {
+   "SEED": 42,
+   "EMBEDDING_BETAS": [
+    0.8,
+    0.99
+   ],
+   "HEAD_BETAS": [
+    0.8,
+    0.96
+   ],
+   "ATTN_SINK_LR": 0.01,
+   "ATTN_GATE_LR": 0.001,
+   "SCALAR_BETAS": [
+    0.9,
+    0.95
+   ],
+   "BIGRAM_BETAS": [
+    0.85,
+    0.95
+   ],
+   "EMBEDDING_WEIGHT_DECAY": 0.001,
+   "HEAD_WEIGHT_DECAY": 0.01,
+   "SCALAR_WEIGHT_DECAY": 0.0,
+   "BIGRAM_WEIGHT_DECAY": 0.0035,
+   "ADAM_EPS": 1e-10,
+   "MUON_BETA2": 0.89,
+   "MUON_NS_STEPS": 5,
+   "MUON_MOMENTUM_START": 0.8,
+   "MUON_MOMENTUM_END": 0.89,
+   "MUON_MOMENTUM_WARMUP": 350,
+   "TOKENIZER_THREADS": 4,
+   "TOKENIZER_BATCH_SIZE": 128,
+   "COMPUTE_PRECISION": "bf16",
+   "SEQ_LEN": 1024,
+   "DEPTH": 5,
+   "ASPECT_RATIO": 180,
+   "HEAD_DIM": 128,
+   "DEVICE_BATCH_SIZE": 32,
+   "TOTAL_BATCH_SIZE": 65536,
+   "NUM_STEPS": 1000000,
+   "TIME_BUDGET": 1800,
+   "CHECKPOINT_RESERVE_SECONDS": 10.0,
+   "STARTUP_LAUNCH_MARGIN_SECONDS": 30.0,
+   "LOGIT_SOFTCAP": 15.0,
+   "EMBEDDING_LR": 0.2,
+   "UNEMBEDDING_LR": 0.002,
+   "MATRIX_LR": 0.05,
+   "SCALAR_LR": 0.3,
+   "WEIGHT_DECAY": 0.0125,
+   "ATTN_WEIGHT_DECAY": 0.01,
+   "WARMUP_STEPS": 20,
+   "GRAD_CLIP": 0.0,
+   "WARMDOWN_RATIO": 0.625,
+   "FINAL_LR_FRAC": 0.025,
+   "MLP_DIM": 10240,
+   "USE_BIGRAM_HASH": true,
+   "BIGRAM_VOCAB_SIZE": 524288,
+   "BIGRAM_DIM": 256,
+   "BIGRAM_LR": 0.5,
+   "BIGRAM_INIT_LAMBDA": 0.05,
+   "USE_SMEAR": false,
+   "SMEAR_INIT_LAMBDA": 0.05,
+   "USE_NONZERO_VO_INIT": true,
+   "VO_INIT_STD_MULT": 0.51718,
+   "QK_INIT_MULT": 0.55148,
+   "USE_QK_PAIR_MUON": true,
+   "USE_VALUE_RESIDUAL": false,
+   "ADAM_ACCUM_STEPS": 1,
+   "EARLY_TOTAL_BATCH_SIZE": 65536,
+   "FULL_TOTAL_BATCH_SIZE": 65536,
+   "BATCH_GROW_PROGRESS": 0.0,
+   "USE_SEQ_CURRICULUM": false,
+   "SHORT_SEQ_LEN": 1024,
+   "SHORT_DEVICE_BATCH_SIZE": 32,
+   "LONG_SEQ_LEN": 1024,
+   "LONG_DEVICE_BATCH_SIZE": 32,
+   "LONG_CONTEXT_PROGRESS": 0.0,
+   "WARM_BOTH_CONTEXTS_DURING_STARTUP": false,
+   "EVAL_SEQ_LEN": 1024,
+   "EVAL_DEVICE_BATCH_SIZE": 1,
+   "_NKI_PARTITION": 128,
+   "USE_NKI_CE_GRAD": true,
+   "_CE_FB": 1024,
+   "LOSS_VOCAB_CHUNK": 0,
+   "LOSS_ROW_CHUNK": 16384,
+   "USE_NKI_RELU2": false,
+   "_EMB_OOB": 1073741824.0,
+   "USE_NKI_EMBED_BWD": true,
+   "POLAR_EXPRESS_COEFFS": [
+    [
+     8.156554524902461,
+     -22.48329292557795,
+     15.878769915207462
+    ],
+    [
+     4.042929935166739,
+     -2.808917465908714,
+     0.5000178451051316
+    ],
+    [
+     3.8916678022926607,
+     -2.772484153217685,
+     0.5060648178503393
+    ],
+    [
+     3.285753657755655,
+     -2.3681294933425376,
+     0.46449024233003106
+    ],
+    [
+     2.3465413258596377,
+     -1.7097828382687081,
+     0.42323551169305323
+    ]
+   ],
+   "USE_FUSED_MUON": true,
+   "OPT_OWNERS_4": [
+    0,
+    0,
+    2,
+    2,
+    1,
+    2,
+    0,
+    3,
+    1,
+    3,
+    3,
+    2
+   ]
+  },
+  "setting_notes": {
+   "EMBEDDING_WEIGHT_DECAY": "Weight decay on the token embeddings.",
+   "HEAD_WEIGHT_DECAY": "Weight decay on the lm_head (output projection).",
+   "BIGRAM_WEIGHT_DECAY": "Weight decay applied to the bigram table.",
+   "ADAM_EPS": "Epsilon in the AdamW denominator. Guards against division by a near-zero second moment; smaller means the update tracks the raw gradient ratio more closely.",
+   "MUON_BETA2": "Second-moment decay in Muon's per-row scaling. Analogous to Adam's beta2.",
+   "MUON_NS_STEPS": "Polar-Express / Newton-Schulz iterations used to orthogonalize the Muon update. Capped by the coefficient table \u2014 values above its length are silently ignored.",
+   "MUON_MOMENTUM_START": "Muon momentum at step 0, ramped linearly toward MUON_MOMENTUM_END.",
+   "MUON_MOMENTUM_WARMUP": "Steps over which Muon momentum ramps from START to END. Has no effect when START equals END.",
+   "TOKENIZER_THREADS": "Host threads used for tokenization. Affects input-pipeline throughput only, not the model.",
+   "SEQ_LEN": "Training sequence length. The trusted scorer evaluates at 1024, so training at a different length is a train/eval mismatch as well as a throughput change.",
+   "DEPTH": "Number of transformer blocks. A shape axis \u2014 closed in earlier sessions.",
+   "ASPECT_RATIO": "Sets model width relative to depth \u2014 larger means a wider residual stream for the same number of blocks. A shape axis: changing it changes the parameter count.",
+   "DEVICE_BATCH_SIZE": "Micro-batch per NeuronCore. Together with sequence length and world size it sets how many tokens each forward pass processes.",
+   "TOTAL_BATCH_SIZE": "Tokens per optimizer step. Trades gradient noise against steps completed inside the fixed budget.",
+   "LOGIT_SOFTCAP": "Tanh softcap applied to output logits: logit = cap * tanh(logit/cap). Bounds logit magnitude and stabilises the loss.",
+   "EMBEDDING_LR": "AdamW learning rate for the token embedding table.",
+   "UNEMBEDDING_LR": "AdamW learning rate for the lm_head. Distinct from INIT_HEAD_STD: lowering the init helped, lowering this hurt.",
+   "MATRIX_LR": "Muon learning rate for 2D weight matrices \u2014 the main learning rate of the model.",
+   "SCALAR_LR": "AdamW learning rate for scalar parameters \u2014 residual lambdas, gates and similar.",
+   "WEIGHT_DECAY": "Muon weight decay on 2D matrices. The model sees ~1.5 passes over the data, so it is underfitting-limited rather than overfitting-limited.",
+   "WARMUP_STEPS": "Steps of linear learning-rate warmup from zero. Sharp optimum at 20.",
+   "WARMDOWN_RATIO": "Fraction of training spent decaying the learning rate. The remainder is held at peak.",
+   "FINAL_LR_FRAC": "Learning-rate multiplier floor at the end of warmdown, as a fraction of peak. The LR decays to this and holds.",
+   "MLP_DIM": "Hidden width of the MLP. A shape axis and a large share of both parameters and matmul time.",
+   "BIGRAM_VOCAB_SIZE": "Number of buckets in the bigram hash table. Larger means fewer collisions but more parameters and memory traffic.",
+   "BIGRAM_DIM": "Width of the hashed-bigram feature embedding added to the token representation.",
+   "BIGRAM_LR": "AdamW learning rate for the bigram hash table. Separate from the matrix LR because the table is sparse and huge.",
+   "BIGRAM_INIT_LAMBDA": "Initial mixing weight of the bigram feature into the residual stream. Controls how much the model leans on bigrams before it learns to.",
+   "VO_INIT_STD_MULT": "Multiplier on the initial scale of the attention value/output projections.",
+   "EARLY_TOTAL_BATCH_SIZE": "Tokens per optimizer step before batch growth. Equal to FULL when growth is disabled.",
+   "FULL_TOTAL_BATCH_SIZE": "Tokens per optimizer step after batch growth.",
+   "BATCH_GROW_PROGRESS": "Fraction of training at which the batch grows from EARLY_TOTAL_BATCH_SIZE to FULL_TOTAL_BATCH_SIZE. 0.0 disables growth, so the batch is constant.",
+   "SHORT_DEVICE_BATCH_SIZE": "Per-device micro-batch in the short-sequence stage.",
+   "LONG_DEVICE_BATCH_SIZE": "Per-device micro-batch in the long-sequence stage."
+  }
+ },
+ "path": [
+  {
+   "step": "1",
+   "change": "First knowledge (no recipe): compile, 32 sequences per device, a background loader",
+   "effect": -0.1294
+  },
+  {
+   "step": "2",
+   "change": "Recipe and measured path as text: the agent re-implemented the recipe without the kernels",
+   "effect": -0.1925
+  },
+  {
+   "step": "3",
+   "change": "neuron-trn2 reference implementation, plus exact fused-SDPA attention and a 65,536-token batch",
+   "effect": -0.2232
+  }
+ ],
+ "lessons": [
+  {
+   "text": "On one NVIDIA GB10, start from this table's reference (the neuron-trn2 recipe adapted to CUDA): the Trainium kernels do not apply, but the recipe's data loader, model, optimizer and schedule transfer and gave the largest GPU gains.",
+   "evidence": "GB10 tests 1-3",
+   "confidence": "high",
+   "status": "draft",
+   "platform": "cuda"
+  },
+  {
+   "text": "On NVIDIA GB10 (cuda, one GPU) the neuron-trn2 reference runs as-is but its CUDA attention fallback materializes the T x T softmax; replacing it with fused SDPA (sink = extra key 0 with zero value, its logit carried in a padded head dim, plus a dummy query 0) is exact and 22% faster (42.8k -> 52.4k tok/s). Even so GB10 trains about 5.5x fewer tokens than trn2 in 30 min (~94M).",
+   "evidence": "a recorded GB10 test",
+   "confidence": "medium",
+   "status": "draft",
+   "platform": "cuda"
+  },
+  {
+   "text": "GB10 30-min: neuron-trn2 recipe + fused SDPA attention + TOTAL batch 65,536 (EARLY/FULL_TOTAL_BATCH_SIZE) reached 1.0905 BPB (baseline 1.3137) in 1,312 steps / 86M tokens. Untested: whether 131,072 (the trn2 value, ~720 steps here) is better or worse. The script's charged-time estimate overshot 1800 s by 5 s at CHECKPOINT_RESERVE_SECONDS 3; use ~10 on this node.",
+   "evidence": "a recorded GB10 test",
+   "confidence": "medium",
+   "status": "draft",
+   "platform": "cuda"
+  }
+ ],
+ "changed_from": {
+  "reference": "neuron-trn2",
+  "settings": {
+   "TOTAL_BATCH_SIZE": 65536,
+   "CHECKPOINT_RESERVE_SECONDS": 10.0,
+   "EARLY_TOTAL_BATCH_SIZE": 65536,
+   "FULL_TOTAL_BATCH_SIZE": 65536
+  },
+  "code": [
+   "CausalSelfAttention.forward (changed)"
+  ]
+ }
+}

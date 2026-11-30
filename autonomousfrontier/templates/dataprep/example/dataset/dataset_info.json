@@ -1,0 +1,24 @@
+{
+  "format": "parquet shards with a 'text' column (Hugging Face datasets layout)",
+  "file_pattern": "shard_{index:05d}.parquet",
+  "text_column": "text",
+  "train_shards": [
+    0
+  ],
+  "val_shard": 1,
+  "documents": {
+    "train": 9,
+    "validation": 1
+  },
+  "chunks": {
+    "train": 37,
+    "validation": 10
+  },
+  "characters": {
+    "train": 93655,
+    "validation": 2249
+  },
+  "validation_sources": [
+    "research-loop.md"
+  ]
+}

@@ -1,0 +1,21 @@
+# Copyright 2026 DLYog Lab Research Services LLC
+# SPDX-License-Identifier: Apache-2.0
+cff-version: 1.2.0
+message: "If you use AutonomousFrontier in your research, please cite it as below."
+title: "AutonomousFrontier: Persistent SQL Memory for Autonomous Machine Learning Research"
+type: software
+authors:
+  - family-names: Chawdhury
+    given-names: Tarun Kumar
+    affiliation: DLYog Lab Research Services LLC
+repository-code: "https://github.com/dlyog/af-research-v2"
+license: Apache-2.0
+version: 0.4.0
+date-released: "2026-11-29"
+keywords:
+  - autonomous research
+  - research agents
+  - experiment tracking
+  - machine-learning memory
+  - Claude Code
+  - Codex

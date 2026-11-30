@@ -1,0 +1,39 @@
+{
+  "copyright": "Copyright 2026 DLYog Lab Research Services LLC",
+  "spdx_license_identifier": "Apache-2.0",
+  "source": "Original offline-analysis/experiments.db, read-only",
+  "original_database_sha256": "d1fed291010b1ffec4331a2e86d915d1add7a195cb9bd7c57adc155489ab5fb7",
+  "frozen_snapshot_sha256": "799c2746e84cfabac81f9868258f2b63f1defa6de4767619babbb3995efa03f0",
+  "logical_tables": {
+    "experiments": {
+      "rows": 415,
+      "logical_sha256": "b80ec8fc79a2e918f768a2f56c4d02bf959f58b0ab0f373e0878b81fbb31f0fa"
+    },
+    "lineage": {
+      "rows": 385,
+      "logical_sha256": "8f6991f8a91d1b74e037263a651ec0ac96b46aeba67cc413be3369a9cfb2be80"
+    },
+    "code_blocks_vs_parent": {
+      "rows": 4219,
+      "logical_sha256": "fefeb1e46b0b570559f58cd66bdc333a37577f17a4c735343cb6c0441b234e22"
+    },
+    "diagnostics": {
+      "rows": 229,
+      "logical_sha256": "b8b4b51e1e9ba03d7874fdfee9a8022e39125cb21e256f00092afaa1b1eeb10d"
+    }
+  },
+  "logical_tables_match": true,
+  "knowledge_sha256": "6d9d91e1dd0b9257347dfab653688343755187c3dd38411e7c15f5b71095590d",
+  "curation_source_files": {
+    "offline-analysis/README.md": "a7099795a934c0a8529f4124666fb3ee9e391cfe9177d4dc2819f3a17cc23887",
+    "submissions/10/train.py": "4e07d7bdcd87782c0514013a3242222055c58807ae6a21ace2fd80a4f805079a",
+    "submissions/11/train.py": "b7680865c291cbd0bb54587c1ecd5bce84e120ec412933bf111047194a295c0e"
+  },
+  "interpretation": "Frozen SQLite snapshot differs in storage bytes; the four extraction/provenance tables match exactly. No original input was modified.",
+  "historical_costs": {
+    "full_run_training_seconds_known": 744632.0,
+    "full_run_missing_training_duration": 0,
+    "short_run_count": 16,
+    "limitations": "Reported full-run training durations only; compiler, failures, diagnostics, short screens and agent usage are not included. No amortization claim."
+  }
+}

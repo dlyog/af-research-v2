@@ -1,0 +1,7 @@
+{
+  "platform": "cuda",
+  "hardware": "gb10",
+  "description": "AWS's aws-baseline task (GPT on ClimbMix web text, 8,192-entry BPE, validation bits per byte) trained for 30 minutes on one NVIDIA GB10 (DGX, one process), starting from the neuron-trn2 recipe learned on Trainium2.",
+  "table": "table.json",
+  "reference": "reference/train.py"
+}

@@ -1,0 +1,34 @@
+/* Copyright 2026 DLYog Lab Research Services LLC. SPDX-License-Identifier: Apache-2.0 */
+.hero.compact { display: block; }
+.hero .lede { max-width: 960px; }
+.notice { margin-top: 20px; padding: 16px 20px; border: 1px solid #e7c490; border-radius: 12px; background: var(--warn-bg); }
+.tab { border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font: inherit; padding: 8px 2px; cursor: pointer; }
+.tab.active { color: var(--fg); border-bottom-color: var(--fg); }
+.tab-content { margin-top: 24px; }
+.filters { display: flex; gap: 14px; align-items: end; margin: 16px 0; flex-wrap: wrap; }
+.filters label { min-width: 140px; font-size: 14px; color: var(--muted); }
+.grow { flex: 1; }
+.field { box-sizing: border-box; }
+.pager { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+.pager .count { margin-right: auto; }
+button:disabled { cursor: default; opacity: .45; }
+.tiles { margin-bottom: 28px; }
+.tag { padding: 4px 9px; border-radius: 999px; font-size: 12px; background: var(--info-bg); white-space: nowrap; }
+.tag.inferred { background: var(--warn-bg); }
+.row-link { color: var(--fg); background: none; border: 0; text-decoration: underline; cursor: pointer; font: inherit; padding: 0; text-align: left; }
+#detail, #source-panel { margin-top: 24px; }
+#detail h2 { margin-top: 0; }
+#detail details { margin-top: 16px; }
+#detail summary { font-weight: 600; cursor: pointer; }
+#detail .table-wrap { max-height: 460px; margin-top: 12px; }
+#source-text, .json { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--soft); border-radius: 12px; padding: 18px; font: 13px/1.65 ui-monospace, SFMono-Regular, monospace; }
+#source-text { max-height: 650px; overflow: auto; white-space: pre; }
+.result td { max-width: 650px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.result { margin-top: 14px; }
+.editor { box-sizing: border-box; }
+.schema summary { cursor: pointer; }
+.schema button { background: none; border: 0; color: var(--fg); padding: 6px 0; cursor: pointer; font: inherit; }
+.schema ul li { font-size: 12px; }
+#error { color: var(--red); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+@media (max-width: 750px) { .topbar nav { flex-wrap: wrap; gap: 10px; } .filters label { width: 100%; } }

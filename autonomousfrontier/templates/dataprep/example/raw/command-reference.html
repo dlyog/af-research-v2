@@ -1,0 +1,243 @@
+<!-- Copyright 2026 DLYog Lab Research Services LLC. SPDX-License-Identifier: Apache-2.0 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>af command reference</title>
+<style>
+  :root { --bg: #fff; --fg: #000; --chip: #e6e6e6; --line: #999; --soft: #f2f2f2; }
+  html[data-theme="dark"] { --bg: #121212; --fg: #e8e8e8; --line: #444; --soft: #222; --chip: #2c2c2c; color-scheme: dark; }
+  .toolbar { position: fixed; top: 10px; right: 14px; z-index: 10; display: flex; gap: 6px; }
+  .toolbar button { font: 600 0.87rem/1 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; min-width: 34px; height: 30px;
+                    background: var(--bg); color: var(--fg); border: 1px solid var(--fg); border-radius: 4px; cursor: pointer; }
+  .toolbar button:hover { background: var(--fg); color: var(--bg); }
+
+  body { background: var(--bg); color: var(--fg); font: 1rem/1.5 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+         max-width: 1300px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 1.73rem; margin: 0 0 4px; }
+  h2 { font-size: 1.27rem; margin: 36px 0 8px; border-bottom: 1px solid var(--fg); padding-bottom: 4px; }
+  p { margin: 6px 0 12px; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; }
+  th, td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: var(--soft); font-weight: 600; }
+  td.cmd { width: 44%; }
+  code { font: 0.9rem/1.4 Menlo, Consolas, "Liberation Mono", monospace; }
+  td code { white-space: nowrap; }
+  td.cmd code { white-space: pre-wrap; word-break: break-word; }
+  .row { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; }
+  button.copy { flex: none; font: 0.8rem sans-serif; background: var(--bg); color: var(--fg); border: 1px solid var(--fg);
+                border-radius: 3px; padding: 2px 8px; cursor: pointer; }
+  button.copy:hover { background: var(--fg); color: var(--bg); }
+  button.copy.done { background: var(--fg); color: var(--bg); }
+  pre { border: 1px solid var(--line); padding: 10px; overflow-x: auto; margin: 8px 0 16px; }
+  .note { font-size: 0.9rem; }
+  nav a { color: var(--fg); margin-right: 12px; }
+</style>
+</head>
+<body>
+<div class="toolbar" role="toolbar" aria-label="Display">
+  <button type="button" id="font-down" title="Smaller text" aria-label="Smaller text">A&minus;</button>
+  <button type="button" id="font-up" title="Larger text" aria-label="Larger text">A+</button>
+  <button type="button" id="theme" title="Dark mode" aria-label="Toggle dark mode">&#9790;</button>
+</div>
+
+<h1>af command reference</h1>
+<p>AutonomousFrontier. Every command runs on the controller (your laptop) from the project folder.
+<code>./af</code> and <code>./af.sh</code> are the same command.</p>
+<nav>
+  <a href="#pattern">The pattern</a><a href="#node">On a node</a><a href="#all">Across nodes</a>
+  <a href="#ask">Asking the database</a><a href="#words">Plain words</a><a href="#config">af.json</a>
+</nav>
+
+<h2 id="pattern">The pattern</h2>
+<pre><code>./af.sh &lt;node&gt; &lt;action&gt; [what]</code></pre>
+<p><b>node</b> is an execution node from <code>af.json</code>, named by any part of its name, type or
+subtype: <code>dgx</code>, <code>gb10</code>, <code>dgx-gb10</code>, <code>trn2</code>, <code>neuron</code>, <code>aws</code>.
+<b>action</b> is what to do there. <b>what</b> picks a model: <code>best</code> (default), <code>latest</code>,
+or a run name such as <code>r003</code>.</p>
+
+<h2 id="node">On a node</h2>
+<table>
+  <tr><th>Command</th><th>What it does</th></tr>
+  <tr><td class="cmd"><code>./af.sh dgx check</code></td>
+      <td>Readiness checklist: SSH, environment, Python and torch, accelerator matches <code>type</code>,
+          path writable, free disk, data prepared, other jobs on the accelerator.</td></tr>
+  <tr><td class="cmd"><code>./af.sh dgx prepare</code></td>
+      <td>Download or read the data on the node and build <code>train.bin</code> / <code>val.bin</code>. No training.</td></tr>
+  <tr><td class="cmd"><code>./af.sh dgx train</code></td>
+      <td>Start a run with the settings in <code>af.json</code>. Returns right away.</td></tr>
+  <tr><td class="cmd"><code>./af.sh dgx train 5min -m "first test"</code></td>
+      <td>Train for 5 minutes. <code>-m</code> is an optional description, like a commit message.</td></tr>
+  <tr><td class="cmd"><code>./af.sh dgx train --set LR=2e-3 -m "higher learning rate"</code></td>
+      <td>Change a setting from the top of <code>train.py</code> for this run only.</td></tr>
+  <tr><td class="cmd"><code>./af.sh trn2 train 5min --include-compile-time</code></td>
+      <td>Count compilation in the 5 minutes. By default it is excluded, so 5min means 5 minutes of training;
+          each run records <code>compile_seconds</code>.</td></tr>
+  <tr><td class="cmd"><code>./af.sh dgx run 5min</code></td>
+      <td>Like <code>train</code>, but waits and prints the score.</td></tr>
+  <tr><td class="cmd"><code>./af.sh dgx tail</code></td>
+      <td>Follow the latest run's log live. Stops by itself when the run ends.</td></tr>
+  <tr><td class="cmd"><code>./af.sh dgx log</code></td><td>Last lines of the latest run's log (<code>log r003</code> for one run).</td></tr>
+  <tr><td class="cmd"><code>./af.sh dgx models</code></td>
+      <td>Every saved model on the node, best first: score, size, when, message.</td></tr>
+  <tr><td class="cmd"><code>./af.sh dgx model best</code></td>
+      <td>Where a model is on the node, and the commands to try or copy it. Also <code>model latest</code>, <code>model r003</code>.</td></tr>
+  <tr><td class="cmd"><code>./af.sh dgx generate "The history of"</code></td>
+      <td>Inference: continue the prompt with the node's best model. <code>--run r003</code> picks another;
+          <code>--tokens 500</code> writes more.</td></tr>
+  <tr><td class="cmd"><code>./af.sh dgx get model best</code></td>
+      <td>Copy a model to the controller, into <code>models/&lt;run&gt;/</code>: <code>final.pt</code>, the
+          <code>train.py</code> that defines it, and <code>run.json</code> with its score and settings.</td></tr>
+  <tr><td class="cmd"><code>./af.sh dgx space</code></td><td>Disk use: prepared data, each run's model, free disk.</td></tr>
+  <tr><td class="cmd"><code>./af.sh dgx clean models</code></td>
+      <td>Delete models except the best 3. Lists them and asks first. The database keeps every run.</td></tr>
+  <tr><td class="cmd"><code>./af.sh dgx clean models --keep 1</code></td><td>Keep only the best model.</td></tr>
+  <tr><td class="cmd"><code>./af.sh dgx clean data</code></td><td>Also delete the prepared data (rebuild with <code>prepare</code>).</td></tr>
+  <tr><td class="cmd"><code>./af.sh dgx stop r003</code></td><td>Stop a running run. It stays in the database as failed.</td></tr>
+  <tr><td class="cmd"><code>./af.sh dgx restart r003</code></td><td>Run r003's exact script again as <code>r003-2</code>.</td></tr>
+</table>
+<p class="note">Replace <code>dgx</code> with <code>trn2</code> (or any node name) for the same action on another machine.</p>
+
+<h2 id="all">Across all nodes</h2>
+<table>
+  <tr><th>Command</th><th>What it does</th></tr>
+  <tr><td class="cmd"><code>cp configs/af.json.original af.json</code></td>
+      <td>Make your settings file, then replace every <code>&lt;...&gt;</code> with your values.</td></tr>
+  <tr><td class="cmd"><code>./af.sh nodes</code></td><td>List the controller and the execution nodes.</td></tr>
+  <tr><td class="cmd"><code>./af.sh check</code></td><td>Readiness checklist for every node at once.</td></tr>
+  <tr><td class="cmd"><code>./af.sh status</code></td>
+      <td>What is running on every node: elapsed time and last log line. Records finished runs and
+          prints where each model was saved. Offline nodes get one line.</td></tr>
+  <tr><td class="cmd"><code>./af.sh watch</code></td><td><code>status</code>, refreshed every 10 seconds. Ctrl-C to quit.</td></tr>
+  <tr><td class="cmd"><code>./af.sh space</code></td><td>Disk use on every node.</td></tr>
+  <tr><td class="cmd"><code>./af.sh sync</code></td><td>Record finished runs without waiting (<code>wait</code> blocks until they finish).</td></tr>
+  <tr><td class="cmd"><code>./af.sh checkout best</code></td>
+      <td>Put the best run's exact <code>train.py</code> back on disk (refuses if you have unrun edits; add <code>--force</code>).</td></tr>
+</table>
+
+<h2 id="ask">Asking the database</h2>
+<table>
+  <tr><th>Command</th><th>What it does</th></tr>
+  <tr><td class="cmd"><code>./af.sh q best</code></td><td>Best runs so far (<code>-n 20</code> for more).</td></tr>
+  <tr><td class="cmd"><code>./af.sh q recent</code></td><td>Latest runs, each with its change in score against its parent run.</td></tr>
+  <tr><td class="cmd"><code>./af.sh q tried LR</code></td>
+      <td>Every value of a setting tried so far, with its best and mean score.</td></tr>
+  <tr><td class="cmd"><code>./af.sh q tried TIME_BUDGET</code></td><td>Which training times have been tried, and how they scored.</td></tr>
+  <tr><td class="cmd"><code>./af.sh q untried</code></td>
+      <td>Settings of the best run, least explored first: where to look next.</td></tr>
+  <tr><td class="cmd"><code>./af.sh q changes r004 --diff</code></td>
+      <td>Exactly what changed in one run: settings, and code with a diff.</td></tr>
+  <tr><td class="cmd"><code>./af.sh q block Block.forward</code></td>
+      <td>Every run that changed a function or method, and whether it helped.</td></tr>
+  <tr><td class="cmd"><code>./af.sh q failed</code></td><td>Failed runs with the end of their logs.</td></tr>
+  <tr><td class="cmd"><code>./af.sh q show r004</code></td><td>Everything about one run: score, metrics, changes, notes.</td></tr>
+  <tr><td class="cmd"><code>./af.sh q schema</code></td><td>The database tables, for writing your own SQL.</td></tr>
+  <tr><td class="cmd"><code>./af.sh sql "SELECT name, node_subtype, metric FROM runs ORDER BY metric"</code></td>
+      <td>Any read-only SQL query.</td></tr>
+  <tr><td class="cmd"><code>./af.sh note r004 "higher LR diverged after 1k steps"</code></td>
+      <td>Attach a conclusion to a run.</td></tr>
+  <tr><td class="cmd"><code>sqlite3 af.db</code></td><td>Open the database directly; it is one ordinary SQLite file.</td></tr>
+</table>
+
+<h2 id="words">Plain words after <code>train</code> and <code>run</code></h2>
+<table>
+  <tr><th>Word</th><th>Meaning</th></tr>
+  <tr><td><code>90s</code> <code>5min</code> <code>30m</code> <code>1h</code> <code>2hours</code></td>
+      <td>Training time for this run (sets <code>TIME_BUDGET</code>; <code>af.json</code> is unchanged).</td></tr>
+  <tr><td><code>dgx</code> <code>gb10</code> <code>trn2</code> <code>aws</code> <code>cuda</code> <code>neuron</code> <code>mac</code></td>
+      <td>Which node: any part of a node's name, its type, or its subtype in <code>af.json</code>.</td></tr>
+  <tr><td><code>training</code> <code>on</code> <code>for</code></td>
+      <td>Ignored, so <code>./af.sh start training 30min on dgx</code> works as well as <code>./af.sh dgx train 30min</code>.</td></tr>
+</table>
+<p class="note">Anything else is an error that lists the words <code>af</code> understands, so a typo is never taken silently.</p>
+
+<h2 id="config">af.json</h2>
+<table>
+  <tr><th>Field</th><th>Meaning</th></tr>
+  <tr><td><code>controller.name</code>, <code>controller.database</code></td><td>Your laptop's name; the database file (default <code>af.db</code>).</td></tr>
+  <tr><td><code>default_node</code></td><td>Node used when a command names none.</td></tr>
+  <tr><td><code>execution_nodes.&lt;name&gt;.type</code></td><td><code>cuda</code>, <code>neuron</code>, <code>mps</code> or <code>cpu</code>. Checked by <code>check</code>.</td></tr>
+  <tr><td><code>.subtype</code></td><td>The exact hardware: <code>gb10</code>, <code>h100</code>, <code>trn2</code> ...</td></tr>
+  <tr><td><code>.ssh</code></td><td><code>user@host</code> or an alias from <code>~/.ssh/config</code>. Leave out to run on the controller.</td></tr>
+  <tr><td><code>.path</code></td><td>Folder on the node where <code>af</code> keeps data, runs, logs and models.</td></tr>
+  <tr><td><code>.activate</code></td><td>Command that activates the node's existing Python environment.</td></tr>
+  <tr><td><code>.python</code></td><td>Interpreter to call after activation (default <code>python</code>).</td></tr>
+  <tr><td><code>command</code></td><td>How a run starts on that node, e.g. <code>torchrun --standalone --nproc_per_node=4 {script}</code>.</td></tr>
+  <tr><td><code>settings</code></td><td>Defaults for every run, e.g. <code>{"TIME_BUDGET": 1800}</code>.</td></tr>
+  <tr><td><code>script</code>, <code>files</code></td><td>Training script, and helper files copied with it (<code>prepare.py</code>, <code>generate.py</code>, the tokenizer).</td></tr>
+</table>
+<h2 id="task">task.json</h2>
+<table>
+  <tr><th>Field</th><th>Meaning</th></tr>
+  <tr><td><code>data</code></td><td>Hugging Face parquet dataset: <code>repo</code>, <code>file_pattern</code>, <code>text_column</code>, <code>train_shards</code>, <code>val_shard</code>, <code>cache_dir</code></td></tr>
+  <tr><td><code>tokenizer</code></td><td>Tokenizer file, vocabulary size and checksums (8,192-entry BPE in the baseline)</td></tr>
+  <tr><td><code>evaluation.tokens</code></td><td>Validation tokens the score is computed on</td></tr>
+  <tr><td><code>metric</code>, <code>goal</code></td><td>The score the run prints and its direction (<code>public_val_bpb</code>, <code>min</code>)</td></tr>
+  <tr><td><code>checkpoint</code></td><td>The model file each run saves (<code>final.pt</code>)</td></tr>
+</table>
+
+<script>
+  // Add a Copy button to every command cell.
+  document.querySelectorAll("td.cmd").forEach(function (cell) {
+    var code = cell.querySelector("code");
+    var row = document.createElement("div");
+    row.className = "row";
+    cell.insertBefore(row, code);
+    row.appendChild(code);
+    var btn = document.createElement("button");
+    btn.className = "copy";
+    btn.type = "button";
+    btn.textContent = "Copy";
+    btn.addEventListener("click", function () { copy(code.textContent, btn); });
+    row.appendChild(btn);
+  });
+
+  function copy(text, btn) {
+    function done() {
+      btn.textContent = "Copied";
+      btn.classList.add("done");
+      setTimeout(function () { btn.textContent = "Copy"; btn.classList.remove("done"); }, 1200);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
+    } else {
+      fallback(text);
+      done();
+    }
+  }
+
+  // Works when the page is opened as a local file, where the clipboard API may be unavailable.
+  function fallback(text) {
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(area);
+  }
+</script>
+
+<script>
+  // Text size and theme, remembered in this browser.
+  (function () {
+    var root = document.documentElement, KEY = "af-help-display";
+    var prefs = { size: 15, theme: "light" };
+    try { Object.assign(prefs, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+    function apply() {
+      root.style.fontSize = prefs.size + "px";
+      root.setAttribute("data-theme", prefs.theme);
+      document.getElementById("theme").innerHTML = prefs.theme === "dark" ? "&#9728;" : "&#9790;";
+      document.getElementById("theme").title = prefs.theme === "dark" ? "Light mode" : "Dark mode";
+      try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch (e) {}
+    }
+    document.getElementById("font-down").onclick = function () { prefs.size = Math.max(12, prefs.size - 1); apply(); };
+    document.getElementById("font-up").onclick = function () { prefs.size = Math.min(22, prefs.size + 1); apply(); };
+    document.getElementById("theme").onclick = function () { prefs.theme = prefs.theme === "dark" ? "light" : "dark"; apply(); };
+    apply();
+  })();
+</script>
+</body>
+</html>

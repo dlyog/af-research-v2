@@ -1,0 +1,41 @@
+<!-- Copyright 2026 DLYog Lab Research Services LLC. SPDX-License-Identifier: Apache-2.0 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control Center</title>
+<link rel="stylesheet" href="/static/app.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header id="topbar" data-actions='<button class="pill dark" id="refresh">Refresh</button>'></header>
+<script src="/static/nav.js"></script>
+
+<main>
+  <section class="hero">
+    <div>
+      <div class="eyebrow">DASHBOARD</div>
+      <h1>Execution nodes</h1>
+      <p class="lede">Every machine in <code>af.json</code>, live: what it is doing, how busy its accelerator is,
+        and its node agent. The same data is available to scripts and agents at <code>/api/nodes</code>.</p>
+    </div>
+    <div class="summary">
+      <div class="summary-art"><span id="summary-title">Checking…</span></div>
+      <div class="summary-foot" id="summary-foot">&nbsp;</div>
+    </div>
+  </section>
+
+  <section class="grid" id="nodes"></section>
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box">
+    <div class="modal-head"><h2 id="modal-title"></h2><button class="close" id="modal-close" aria-label="Close">&times;</button></div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

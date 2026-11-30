@@ -1,0 +1,22 @@
+{
+  "profile": "aws-baseline",
+  "controller": {
+    "name": "my-laptop",
+    "database": "af.db"
+  },
+  "default_node": "aws-trn2",
+  "execution_nodes": {
+    "aws-trn2": {
+      "type": "neuron",
+      "subtype": "trn2",
+      "ssh": "ubuntu@ec2-203-0-113-10.compute-1.amazonaws.com",
+      "path": "/home/ubuntu/autonomous-frontier",
+      "activate": "<source the PyTorch Neuron venv of your AMI, e.g. source ~/workspace/native_venv/bin/activate>",
+      "python": "python",
+      "command": "NEURON_LOGICAL_NC_CONFIG=2 torchrun --standalone --nproc_per_node=4 {script}"
+    }
+  },
+  "settings": {
+    "TIME_BUDGET": 1800
+  }
+}

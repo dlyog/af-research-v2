@@ -1,0 +1,406 @@
+{
+ "format": "autonomousfrontier-table-of-knowledge/1",
+ "noise": 0.002,
+ "rerun_offset": 0.0,
+ "source": {
+  "runs": 90,
+  "platform": "neuron",
+  "profile": null,
+  "hardware": [
+   "trn2"
+  ],
+  "metric": "public_val_bpb",
+  "goal": "min",
+  "period": [
+   "2026-10-04",
+   "2026-10-04"
+  ]
+ },
+ "method": {
+  "evidence": "a change counts only when it was the single change against its parent run; changes made together with others are counted under 'bundled' as weak evidence",
+  "effect": "metric change against the parent run, signed so that negative is better",
+  "rerun_offset": "+0.0000: how much worse a plain rerun of a parent scores, because parents are mostly the best run so far and partly lucky (given; no seed-only reruns in this history)",
+  "helped": "beat its parent by more than 0.002 (conservative: the parent had the luck)",
+  "hurt": "worse than a plain rerun would be (effect above +0.0020); in between: no better than a rerun, counted as neutral",
+  "effect_per_doubling": "least-squares slope of the effect on log2(new/old), numeric settings, 3+ changes",
+  "confidence": "high: 4+ isolated changes, 75%+ agreeing; medium: 2+, 66%+; else low"
+ },
+ "settings": [
+  {
+   "subject": "TOTAL_BATCH_SIZE",
+   "n": 9,
+   "helped": 7,
+   "hurt": 2,
+   "neutral": 0,
+   "median_effect": -0.060795,
+   "best_effect": -0.550444,
+   "lowered": {
+    "n": 9,
+    "helped": 7,
+    "hurt": 2,
+    "neutral": 0,
+    "median_effect": -0.060795,
+    "best_effect": -0.550444
+   },
+   "values_tried": [
+    8192.0,
+    65536.0
+   ],
+   "best_runs_values": [
+    16384.0,
+    65536.0
+   ],
+   "effect_per_doubling": 0.082526,
+   "bundled": 8,
+   "confidence": "high",
+   "finding": "Lowering it helped (7 helped, 2 hurt of 9; median -0.0608); best runs used 16384\u201365536."
+  },
+  {
+   "subject": "DEPTH",
+   "n": 6,
+   "helped": 5,
+   "hurt": 1,
+   "neutral": 0,
+   "median_effect": -0.041034,
+   "best_effect": -0.083331,
+   "lowered": {
+    "n": 6,
+    "helped": 5,
+    "hurt": 1,
+    "neutral": 0,
+    "median_effect": -0.041034,
+    "best_effect": -0.083331
+   },
+   "values_tried": [
+    6.0,
+    10.0
+   ],
+   "best_runs_values": [
+    6.0,
+    10.0
+   ],
+   "effect_per_doubling": 0.081986,
+   "bundled": 3,
+   "confidence": "high",
+   "finding": "Lowering it helped (5 helped, 1 hurt of 6; median -0.0410); best runs used 6\u201310."
+  },
+  {
+   "subject": "DEVICE_BATCH_SIZE",
+   "n": 6,
+   "helped": 6,
+   "hurt": 0,
+   "neutral": 0,
+   "median_effect": -0.102501,
+   "best_effect": -0.727454,
+   "raised": {
+    "n": 6,
+    "helped": 6,
+    "hurt": 0,
+    "neutral": 0,
+    "median_effect": -0.102501,
+    "best_effect": -0.727454
+   },
+   "values_tried": [
+    1.0,
+    16.0
+   ],
+   "best_runs_values": [
+    1.0,
+    16.0
+   ],
+   "effect_per_doubling": -0.106605,
+   "bundled": 3,
+   "confidence": "high",
+   "finding": "Raising it helped (6 helped, 0 hurt of 6; median -0.1025); best runs used 1\u201316."
+  },
+  {
+   "subject": "UNEMBEDDING_LR",
+   "n": 3,
+   "helped": 1,
+   "hurt": 2,
+   "neutral": 0,
+   "median_effect": 0.024771,
+   "best_effect": -0.072052,
+   "raised": {
+    "n": 3,
+    "helped": 1,
+    "hurt": 2,
+    "neutral": 0,
+    "median_effect": 0.024771,
+    "best_effect": -0.072052
+   },
+   "values_tried": [
+    0.006,
+    0.024
+   ],
+   "best_runs_values": [
+    0.006,
+    0.006
+   ],
+   "effect_per_doubling": 0.019511,
+   "bundled": 0,
+   "confidence": "medium",
+   "finding": "Raising it hurt (1 helped, 2 hurt of 3; median +0.0248); best runs used 0.006."
+  },
+  {
+   "subject": "MATRIX_LR",
+   "n": 13,
+   "helped": 8,
+   "hurt": 4,
+   "neutral": 1,
+   "median_effect": -0.002804,
+   "best_effect": -0.046105,
+   "raised": {
+    "n": 13,
+    "helped": 8,
+    "hurt": 4,
+    "neutral": 1,
+    "median_effect": -0.002804,
+    "best_effect": -0.046105
+   },
+   "values_tried": [
+    0.025,
+    0.2
+   ],
+   "best_runs_values": [
+    0.025,
+    0.06
+   ],
+   "effect_per_doubling": 0.028089,
+   "bundled": 7,
+   "confidence": "low",
+   "finding": "Raising it helped (8 helped, 4 hurt of 13; median -0.0028); best runs used 0.025\u20130.06."
+  },
+  {
+   "subject": "WARMDOWN_FRAC",
+   "n": 3,
+   "helped": 1,
+   "hurt": 1,
+   "neutral": 1,
+   "median_effect": -0.000783,
+   "best_effect": -0.005036,
+   "raised": {
+    "n": 3,
+    "helped": 1,
+    "hurt": 1,
+    "neutral": 1,
+    "median_effect": -0.000783,
+    "best_effect": -0.005036
+   },
+   "values_tried": [
+    0.4,
+    0.7
+   ],
+   "best_runs_values": [
+    0.5,
+    0.7
+   ],
+   "effect_per_doubling": 0.001366,
+   "bundled": 19,
+   "confidence": "low",
+   "finding": "Raising it was mixed (1 helped, 1 hurt of 3; median -0.0008); best runs used 0.5\u20130.7."
+  },
+  {
+   "subject": "WARMDOWN_RATIO",
+   "n": 1,
+   "helped": 0,
+   "hurt": 1,
+   "neutral": 0,
+   "median_effect": 0.101666,
+   "best_effect": 0.101666,
+   "lowered": {
+    "n": 1,
+    "helped": 0,
+    "hurt": 1,
+    "neutral": 0,
+    "median_effect": 0.101666,
+    "best_effect": 0.101666
+   },
+   "values_tried": [
+    0.0,
+    0.5
+   ],
+   "bundled": 11,
+   "confidence": "low",
+   "finding": "Lowering it hurt (0 helped, 1 hurt of 1; median +0.1017)."
+  },
+  {
+   "subject": "ASPECT_RATIO",
+   "n": 0,
+   "best_runs_values": [
+    64.0,
+    64.0
+   ],
+   "bundled": 2,
+   "confidence": "low",
+   "finding": "Only changed together with other things (2 runs): no isolated evidence."
+  },
+  {
+   "subject": "EXPECTED_STEPS",
+   "n": 0,
+   "bundled": 1,
+   "confidence": "low",
+   "finding": "Only changed together with other things (1 runs): no isolated evidence."
+  },
+  {
+   "subject": "FINAL_LR_FRAC",
+   "n": 0,
+   "best_runs_values": [
+    0.0,
+    0.0
+   ],
+   "bundled": 20,
+   "confidence": "low",
+   "finding": "Only changed together with other things (20 runs): no isolated evidence."
+  },
+  {
+   "subject": "NUM_STEPS",
+   "n": 0,
+   "best_runs_values": [
+    1000.0,
+    1000.0
+   ],
+   "bundled": 2,
+   "confidence": "low",
+   "finding": "Only changed together with other things (2 runs): no isolated evidence."
+  },
+  {
+   "subject": "SCHEDULE_STEPS",
+   "n": 0,
+   "bundled": 3,
+   "confidence": "low",
+   "finding": "Only changed together with other things (3 runs): no isolated evidence."
+  },
+  {
+   "subject": "WARMDOWN_LEVELS",
+   "n": 0,
+   "bundled": 2,
+   "confidence": "low",
+   "finding": "Only changed together with other things (2 runs): no isolated evidence."
+  },
+  {
+   "subject": "WARMUP_STEPS",
+   "n": 0,
+   "best_runs_values": [
+    20.0,
+    20.0
+   ],
+   "bundled": 3,
+   "confidence": "low",
+   "finding": "Only changed together with other things (3 runs): no isolated evidence."
+  }
+ ],
+ "code": [
+  {
+   "subject": "MuonAdamW",
+   "n": 0,
+   "bundled": 2,
+   "confidence": "low",
+   "finding": "Only changed together with other things (2 runs): no isolated evidence."
+  },
+  {
+   "subject": "MuonAdamW.__init__",
+   "n": 0,
+   "bundled": 5,
+   "confidence": "low",
+   "finding": "Only changed together with other things (5 runs): no isolated evidence."
+  },
+  {
+   "subject": "MuonAdamW._adamw_step",
+   "n": 0,
+   "bundled": 13,
+   "confidence": "low",
+   "finding": "Only changed together with other things (13 runs): no isolated evidence."
+  },
+  {
+   "subject": "MuonAdamW._device_scalars",
+   "n": 0,
+   "bundled": 1,
+   "confidence": "low",
+   "finding": "Only changed together with other things (1 runs): no isolated evidence."
+  },
+  {
+   "subject": "MuonAdamW._lr_tensor",
+   "n": 0,
+   "bundled": 1,
+   "confidence": "low",
+   "finding": "Only changed together with other things (1 runs): no isolated evidence."
+  },
+  {
+   "subject": "MuonAdamW._muon_step",
+   "n": 0,
+   "bundled": 13,
+   "confidence": "low",
+   "finding": "Only changed together with other things (13 runs): no isolated evidence."
+  },
+  {
+   "subject": "MuonAdamW.set_lr_multiplier",
+   "n": 0,
+   "bundled": 4,
+   "confidence": "low",
+   "finding": "Only changed together with other things (4 runs): no isolated evidence."
+  },
+  {
+   "subject": "MuonAdamW.step",
+   "n": 0,
+   "bundled": 3,
+   "confidence": "low",
+   "finding": "Only changed together with other things (3 runs): no isolated evidence."
+  },
+  {
+   "subject": "_scalar",
+   "n": 0,
+   "bundled": 1,
+   "confidence": "low",
+   "finding": "Only changed together with other things (1 runs): no isolated evidence."
+  },
+  {
+   "subject": "lr_multiplier",
+   "n": 0,
+   "bundled": 25,
+   "confidence": "low",
+   "finding": "Only changed together with other things (25 runs): no isolated evidence."
+  },
+  {
+   "subject": "main",
+   "n": 0,
+   "bundled": 23,
+   "confidence": "low",
+   "finding": "Only changed together with other things (23 runs): no isolated evidence."
+  }
+ ],
+ "lessons": [
+  {
+   "text": "On short runs, throughput and model size dominate: raising the per-device batch (1 to 4 to 16, without gradient accumulation) and lowering depth (10 to 8 or 6) gave the largest gains on all three datasets (WikiText 1.77 to 1.28, code 2.02 to 1.11, TinyStories 0.81 to 0.61 BPB). Learning-rate tuning alone gained far less.",
+   "evidence": "the best agent sessions on each dataset",
+   "confidence": "high",
+   "status": "draft"
+  },
+  {
+   "text": "On Neuron, a learning rate that changes every step as a Python float makes the step recompile: step time rose from about 1.2 s to 3.5-5 s once a warmdown began. Keep the learning rate (and any per-step scalar) in a device tensor, and watch step time in af log for recompiles.",
+   "evidence": "found independently in four agent sessions and in a 30-minute run",
+   "confidence": "high",
+   "status": "draft"
+  },
+  {
+   "text": "TOTAL_BATCH_SIZE must stay divisible by DEVICE_BATCH_SIZE x sequence length x world size (4 processes on trn2.3xlarge at LNC=2); larger per-device batches change tensor shapes and recompile once.",
+   "evidence": "failed and fixed runs in the sessions",
+   "confidence": "medium",
+   "status": "draft"
+  },
+  {
+   "text": "With one 180-second run, identical reruns of the baseline differed by at most 0.003 BPB: gains below that are not distinguishable from noise.",
+   "evidence": "two identical reruns per dataset",
+   "confidence": "high",
+   "status": "draft"
+  },
+  {
+   "text": "Agents follow human feedback faithfully: in sessions told to avoid shape changes, they never tried the batch and depth changes that gave the largest gains. Guidance should name what matters, not rule out untested directions.",
+   "evidence": "the sessions with restrictive feedback vs those without",
+   "confidence": "medium",
+   "status": "draft"
+  }
+ ],
+ "context": "The aws-baseline model (AWS Neuron starter-kit train.py: depth 10, width 640, batch 1 per device with gradient accumulation, eager mode) trained for 180 seconds per run on one trn2.3xlarge (Trainium2, LNC=2), on three new datasets: TinyStories, WikiText-103 and Python code. 90 runs by 12 Claude Code sessions, October 2026. Lessons transfer best to short runs of small models.",
+ "title": "Table of Knowledge: short runs of a small model on new data, Trainium2"
+}
