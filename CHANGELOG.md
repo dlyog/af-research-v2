@@ -12,8 +12,8 @@ First public release.
   hypotheses for DGX and Apple silicon).
 - `af history sql | serve | build`: query or browse that history read-only, without a
   workspace. `af sql --database FILE` queries any historical SQLite file read-only.
-- The study code and evidence behind the research (`study/`) and the demo build scripts
-  (`demo/`).
+- The study code and evidence behind the research (`study/`). The demo video is on
+  YouTube: https://youtu.be/IFIL-WXEPYE
 
 ## 0.3.0 (2026-10-03)
 

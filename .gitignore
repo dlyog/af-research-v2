@@ -255,3 +255,7 @@ demo/*.mp4
 demo/qa/
 demo/*.srt
 conda-meta/
+
+# Local notes, not part of the release
+youtube.md
+demo/
