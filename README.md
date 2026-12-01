@@ -17,7 +17,7 @@ Created by Tarun Kumar Chawdhury (DLYog Lab Research Services LLC), from a month
 continuous language-model training on AWS Trainium2.
 
 **Watch the demo:** https://youtu.be/IFIL-WXEPYE<br>
-**The campaign story:** https://youtu.be/gtcJSlZ42v0<br>
+**Our experiments in detail:** https://youtu.be/gtcJSlZ42v0<br>
 **Read the paper:** [DLYOG-TR-2026-008](https://www.dlyog.com/papers/AutonomousFrontierSQLMemory)
 
 > **Human Conceptualized, AI Assisted.** The idea, the experiments and the research direction
